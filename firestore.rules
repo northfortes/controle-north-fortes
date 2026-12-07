@@ -1,0 +1,49 @@
+// =====================================================================
+//  REGRAS DE SEGURANÇA DO BANCO DE DADOS — Sistema North Fortes
+//  Onde usar: Firebase Console → Firestore Database → aba "Regras".
+//  Apague o que estiver lá, cole TODO este arquivo e clique em "Publicar".
+//  Elas garantem que só usuários logados e liberados vejam os dados,
+//  e que cada perfil só altere o que lhe cabe.
+// =====================================================================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado()   { return request.auth != null; }
+    function meuPerfil(){ return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data; }
+    function ativo()    { return logado() && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) && meuPerfil().ativo == true; }
+    function perfil(p)  { return ativo() && meuPerfil().perfil in p; }
+
+    // e-mail interno do administrador padrão (ADMIN_INICIAL no código: admin-north)
+    function adminInicial() { return logado() && request.auth.token.email == 'admin-north@northfortes.app'; }
+    function semBootstrap() { return !exists(/databases/$(database)/documents/sistema/bootstrap); }
+
+    // marca de "sistema já configurado"
+    match /sistema/{doc} {
+      allow read: if true;
+      allow create: if adminInicial() && semBootstrap();
+      allow update, delete: if perfil(['admin']);
+    }
+    // usuários: cada um lê o próprio perfil; só o admin cria/edita. Só o admin-north se autocria, uma única vez.
+    match /usuarios/{uid} {
+      allow read: if logado() && (request.auth.uid == uid || ativo());
+      allow create: if perfil(['admin']) ||
+        (adminInicial() && request.auth.uid == uid && request.resource.data.perfil == 'admin' && semBootstrap()) ||
+        // autocadastro pelo site: entra sempre como "consulta", DESATIVADO e PENDENTE — só o admin libera
+        (logado() && !adminInicial() && request.auth.uid == uid && request.resource.data.perfil == 'consulta'
+         && request.resource.data.ativo == false && request.resource.data.pendente == true);
+      allow update, delete: if perfil(['admin']);
+    }
+    match /config/{doc}      { allow read: if ativo(); allow write: if perfil(['admin']); }
+    match /lancamentos/{doc} { allow read, write: if perfil(['admin']); }
+    match /projetos/{doc}    { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
+    match /rdos/{doc}        { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
+    match /pendencias/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
+    match /documentos/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','almoxarife']); }
+    match /materiais/{doc}     { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
+    match /movimentacoes/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
+    match /almoxarifados/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
+    match /cautelas/{doc}      { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
+    match /colaboradores/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
+    match /contadores/{doc}    { allow read, write: if perfil(['admin','almoxarife']); }
+  }
+}
