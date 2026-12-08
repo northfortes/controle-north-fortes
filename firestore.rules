@@ -46,11 +46,10 @@ service cloud.firestore {
     match /colaboradores/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /contadores/{doc}    { allow read, write: if perfil(['admin','almoxarife']); }
 
-    // Painel de Obras: administrador e técnico/engenharia criam e lançam; só o administrador exclui a obra
+    // Painel de Obras: somente o administrador vê, cria, lança e exclui
     match /obras/{obraId} {
-      allow read, create, update: if perfil(['admin','tecnico']);
-      allow delete: if perfil(['admin']);
-      match /{sub}/{doc} { allow read, write: if perfil(['admin','tecnico']); }
+      allow read, write: if perfil(['admin']);
+      match /{sub}/{doc} { allow read, write: if perfil(['admin']); }
     }
   }
 }

@@ -117,7 +117,7 @@ Envie o endereço do site para a equipe. Cada pessoa pode ganhar acesso de duas 
 
 ## Painel de Obras
 
-A aba **Painel de Obras** (menu Operação) é um painel completo por obra, igual ao painel do Sítio Castro. Só **Administrador** e **Técnico / Engenharia** veem essa aba.
+A aba **Painel de Obras** (menu Operação) é um painel completo por obra, igual ao painel do Sítio Castro. Somente o **Administrador** vê e usa essa aba.
 
 **Ao abrir a aba**, você escolhe entre:
 - **abrir o painel de uma obra existente**: os cards mostram avanço físico × previsto, contrato, gasto, lucro projetado e situação (No prazo / Atrasada);
@@ -130,7 +130,7 @@ A aba **Painel de Obras** (menu Operação) é um painel completo por obra, igua
 2. **Lançamentos e controle**: avanço físico por etapa com Curva S, gasto × meta × receita, resultado por etapa (meta e receita editáveis na tabela), lançar gasto, recebimentos e aditivos, lista de gastos com CSV, e materiais do almoxarifado enviados à obra (se ela estiver vinculada a um projeto). Inclui também lixeira e cópias de segurança.
 3. **Equipe e estrutura**: organograma da obra (quem responde a quem) e a lista da equipe.
 
-Só o **Administrador** pode excluir uma obra (em Editar obra → Excluir obra, digitando o nome para confirmar).
+Para excluir uma obra: Editar obra → Excluir obra, digitando o nome para confirmar.
 
 > **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o Painel de Obras.
 
