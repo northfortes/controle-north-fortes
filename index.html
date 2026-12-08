@@ -661,6 +661,185 @@
     .ct-itens-table tbody tr{ display:table-row; padding:0; }
     .ct-itens-table tbody td{ display:table-cell; width:auto; padding:6px; }
   }
+
+  /* =====================================================================
+     PAINEL DE OBRAS (escopo #view-paineis) — mesmo painel do Sítio Castro,
+     no tema escuro do sistema
+     ===================================================================== */
+  #view-paineis{ --po-good:#3ecf8e; --po-bad:#ef5b5b; --po-warn:#e8a33d; --po-blue:#5b9bd9; --po-line:var(--border); }
+  #view-paineis .po-hidden{ display:none !important; }
+  #view-paineis .muted{ color:var(--gray); }
+  #view-paineis .small{ font-size:12px; }
+  #view-paineis .neg{ color:var(--po-bad); font-weight:600; } #view-paineis .pos{ color:var(--po-good); font-weight:600; } #view-paineis .warn{ color:var(--po-warn); font-weight:600; }
+  #view-paineis input[type=text], #view-paineis input[type=date], #view-paineis input[type=number], #view-paineis select{
+    background:var(--panel-2); border:1px solid var(--border); color:var(--white); border-radius:8px; padding:8px 9px; font:inherit; font-size:13px; width:100%; }
+  #view-paineis input:focus, #view-paineis select:focus{ outline:none; border-color:var(--gold); }
+  #view-paineis input.inl{ width:115px; text-align:right; padding:5px 7px; }
+  #view-paineis .toolbar select{ width:auto; min-width:170px; }
+  #view-paineis input.dt{ width:136px; padding:5px 7px; }
+  #view-paineis .po-btn{ border:0; border-radius:8px; padding:9px 15px; cursor:pointer; background:var(--panel-3); color:var(--white); font-weight:700; font:inherit; font-size:13px; font-weight:700; }
+  #view-paineis .po-btn.gold{ background:var(--gold); color:#111; }
+  #view-paineis .po-btn.ghost{ background:transparent; color:var(--gray); border:1px solid var(--border); padding:5px 10px; font-weight:600; }
+  #view-paineis .po-btn.ghost:hover{ color:var(--white); border-color:var(--gray-dim); }
+  #view-paineis .po-btn:disabled{ opacity:.45; cursor:not-allowed; }
+  #view-paineis .po-del{ background:transparent; border:0; color:var(--po-bad); cursor:pointer; padding:2px 7px; font-weight:800; font-size:14px; }
+  #view-paineis .po-del:disabled{ opacity:.35; cursor:not-allowed; }
+
+  /* ---------- lista de obras (tela de escolha) ---------- */
+  .po-choice{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+  .po-choice .opt{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; display:flex; gap:14px; align-items:center; }
+  .po-choice .opt .ic{ width:46px; height:46px; border-radius:12px; background:var(--gold-soft); color:var(--gold); display:flex; align-items:center; justify-content:center; font-size:22px; flex:none; }
+  .po-choice .opt b{ display:block; font-size:15px; margin-bottom:3px; }
+  .po-choice .opt span{ font-size:12.5px; color:var(--gray); }
+  .po-choice .opt .po-btn{ margin-left:auto; white-space:nowrap; }
+  .po-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:14px; }
+  .po-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; cursor:pointer; transition:border-color .15s, transform .15s; position:relative; overflow:hidden; }
+  .po-card::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold); }
+  .po-card.late::before{ background:var(--po-bad); } .po-card.done::before{ background:var(--po-good); } .po-card.arq{ opacity:.6; } .po-card.arq::before{ background:var(--gray-dim); }
+  .po-card:hover{ border-color:rgba(242,183,5,.45); transform:translateY(-1px); }
+  .po-card h4{ margin:0 0 2px; font-size:16px; font-family:var(--font-display); letter-spacing:.2px; }
+  .po-card .sub{ font-size:12px; color:var(--gray); margin-bottom:12px; }
+  .po-card .row2{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:12px; }
+  .po-card .row2 div span{ display:block; font-size:10.5px; color:var(--gray); text-transform:uppercase; letter-spacing:.4px; }
+  .po-card .row2 div b{ font-size:14px; font-variant-numeric:tabular-nums; }
+  .po-card .foot{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:11.5px; color:var(--gray-dim); }
+  .po-prog{ position:relative; height:9px; background:var(--panel-3); border-radius:6px; overflow:hidden; margin-top:6px; }
+  .po-prog i{ position:absolute; left:0; top:0; bottom:0; background:var(--gold); border-radius:6px; }
+  .po-prog b{ position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--white); }
+  .po-prog-lab{ display:flex; justify-content:space-between; font-size:12px; color:var(--gray); }
+
+  /* ---------- cabeçalho do painel ---------- */
+  .po-head{ background:#0d0d10; border:1px solid var(--border); border-radius:var(--radius); padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; margin-bottom:0; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  .po-head .ttl{ font-family:var(--font-display); font-size:20px; font-weight:800; letter-spacing:.3px; }
+  .po-head .ttl b{ color:var(--gold); }
+  .po-head .sub{ color:var(--gray); font-size:12.5px; margin-top:2px; }
+  .po-head .hr{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .po-pill{ padding:7px 13px; border-radius:999px; font-weight:800; font-size:12.5px; background:var(--panel-3); color:var(--white); white-space:nowrap; }
+  .po-pill.good{ background:#1f8a4c; } .po-pill.bad{ background:#c62828; }
+  .po-net{ display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:600; background:var(--panel-2); color:var(--gray); }
+  .po-net i{ width:8px; height:8px; border-radius:50%; background:#8a9099; display:inline-block; }
+  .po-net.on i{ background:#3ccf7a; } .po-net.on{ color:#e8f7ee; } .po-net.off i{ background:var(--po-bad); } .po-net.off{ color:#ffd9d6; } .po-net.saving i{ background:var(--gold); }
+  .po-tabs{ display:flex; gap:4px; background:#16161b; padding:0 14px; border:1px solid var(--border); border-top:0; border-bottom:3px solid var(--gold); overflow-x:auto; margin-bottom:16px; border-radius:0 0 var(--radius) var(--radius); }
+  .po-tabs button{ background:transparent; color:var(--gray); border:0; border-radius:0; padding:12px 18px; font-weight:800; letter-spacing:.3px; border-bottom:3px solid transparent; margin-bottom:-3px; white-space:nowrap; cursor:pointer; font:inherit; font-weight:800; font-size:13.5px; }
+  .po-tabs button[aria-selected=true]{ color:#111; background:var(--gold); border-bottom-color:var(--gold); }
+  .po-tabs button:hover:not([aria-selected=true]){ color:var(--white); background:var(--panel-2); }
+  .po-note{ background:rgba(242,183,5,.08); border:1px solid rgba(242,183,5,.35); color:#f5d980; padding:9px 13px; border-radius:9px; margin-bottom:12px; font-size:13px; }
+  .po-note.err{ background:rgba(239,91,91,.1); border-color:rgba(239,91,91,.4); color:#ffb4b4; }
+
+  /* ---------- KPIs / cartões (aba Lançamentos e controle) ---------- */
+  .po-kpis{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:16px; }
+  .po-kpi{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .po-kpi .lab{ color:var(--gray); font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; }
+  .po-kpi .val{ font-size:23px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .po-kpi .val.good{ color:var(--po-good); } .po-kpi .val.bad{ color:var(--po-bad); }
+  .po-kpi .det{ color:var(--gray); font-size:12px; margin-top:4px; line-height:1.45; }
+  .po-kpi .big{ font-size:34px; font-weight:800; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .po-pbar{ position:relative; height:12px; background:var(--panel-3); border-radius:6px; overflow:hidden; margin-top:8px; }
+  .po-pbar i{ position:absolute; left:0; top:0; bottom:0; background:var(--gold); border-radius:6px; }
+  .po-pbar b{ position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--white); }
+  .po-sec{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  .po-sec h2{ font-size:16px; margin:0 0 4px; font-family:var(--font-display); letter-spacing:.2px; }
+  .po-sec .lead{ color:var(--gray); margin:0 0 12px; font-size:13px; line-height:1.5; }
+  .po-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .po-two{ display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:1100px){ .po-two{ grid-template-columns:1.3fr 1fr; } }
+  .po-form{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end; }
+  .po-form label, .po-av-form label{ font-size:12px; color:var(--gray); display:block; margin-bottom:4px; }
+  .po-av-form{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; align-items:end; margin-bottom:12px; }
+  .po-pctin{ display:flex; gap:8px; align-items:center; } .po-pctin input[type=range]{ flex:1; accent-color:var(--gold); } .po-pctin output{ min-width:42px; text-align:right; font-weight:800; }
+  .po-ok{ color:var(--po-good); font-size:12.5px; margin-top:6px; min-height:16px; }
+  .po-tw{ overflow-x:auto; }
+  #view-paineis table.po-t{ width:100%; border-collapse:collapse; font-size:13px; }
+  #view-paineis table.po-t th, #view-paineis table.po-t td{ padding:8px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:middle; }
+  #view-paineis table.po-t th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--gray); background:var(--panel-2); position:sticky; top:0; }
+  #view-paineis table.po-t td.n, #view-paineis table.po-t th.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #view-paineis table.po-t tr.tot td{ font-weight:800; border-top:2px solid var(--gray-dim); }
+  #view-paineis table.po-t tbody tr:hover{ background:rgba(255,255,255,.02); cursor:default; }
+  #view-paineis table.po-t tr.del-row td{ color:var(--gray); }
+  .po-bar{ height:6px; background:var(--panel-3); border-radius:4px; overflow:hidden; min-width:60px; } .po-bar i{ display:block; height:100%; }
+  .po-st{ display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap; }
+  .po-st.ok{ background:rgba(62,207,142,.14); color:var(--po-good); } .po-st.late{ background:rgba(239,91,91,.15); color:var(--po-bad); }
+  .po-st.ahead{ background:rgba(91,155,217,.15); color:var(--po-blue); } .po-st.idle{ background:var(--panel-3); color:var(--gray); } .po-st.done{ background:#1f8a4c; color:#fff; }
+  .po-dual{ position:relative; height:16px; min-width:140px; }
+  .po-dual .tr{ position:absolute; left:0; right:0; top:5px; height:6px; background:var(--panel-3); border-radius:3px; }
+  .po-dual .ex{ position:absolute; left:0; top:3px; height:10px; background:var(--gold); border-radius:3px; }
+  .po-dual .pl{ position:absolute; top:0; bottom:0; width:2px; background:var(--white); }
+  .po-legend{ display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--gray); margin-top:8px; }
+  .po-legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .po-sw{ width:14px; height:10px; display:inline-block; border-radius:2px; }
+  #view-paineis details.lix summary{ cursor:pointer; font-weight:700; font-size:13px; }
+  #view-paineis svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .po-bkp{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+
+  /* ---------- dashboards ---------- */
+  .po-dfilt{ position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0 10px; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:10px; align-items:end; border-bottom:1px solid var(--border); }
+  .po-dfilt label{ font-size:10.5px; color:var(--gray); display:block; margin-bottom:4px; text-transform:uppercase; letter-spacing:.4px; }
+  #view-paineis .po-dfilt select, #view-paineis .po-dfilt input{ width:auto; min-width:140px; padding:7px 9px; }
+  .po-chips{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; flex:1; min-width:200px; }
+  .po-chip{ display:inline-flex; align-items:center; gap:6px; background:var(--gold-soft); border:1px solid rgba(242,183,5,.4); color:var(--gold); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:700; }
+  .po-chip button{ background:transparent; border:0; color:var(--gold); padding:0 2px; font-weight:900; cursor:pointer; }
+  .po-live{ font-size:12px; color:var(--gray); display:inline-flex; align-items:center; gap:6px; }
+  .po-live i{ width:8px; height:8px; border-radius:50%; background:#3ccf7a; display:inline-block; animation:poPulse 2s infinite; }
+  @keyframes poPulse{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  .po-dk{ display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin:12px 0 14px; }
+  .po-dk .t{ background:var(--panel); border:1px solid var(--border); border-radius:11px; padding:12px 14px; position:relative; overflow:hidden; }
+  .po-dk .t::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold); }
+  .po-dk .t.good::before{ background:var(--po-good); } .po-dk .t.bad::before{ background:var(--po-bad); } .po-dk .t.blue::before{ background:var(--po-blue); }
+  .po-dk .l{ font-size:10.5px; color:var(--gray); text-transform:uppercase; letter-spacing:.4px; }
+  .po-dk .v{ font-size:21px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .po-dk .d{ font-size:11.5px; color:var(--gray); margin-top:3px; line-height:1.4; }
+  .po-dk .v.good{ color:var(--po-good); } .po-dk .v.bad{ color:var(--po-bad); }
+  .po-dgrid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media(min-width:1180px){ .po-dgrid{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .po-dgrid .s2{ grid-column:span 2; } .po-dgrid .s3{ grid-column:1 / -1; } }
+  .po-dc{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 16px; min-width:0; }
+  .po-dc h3{ font-size:14px; margin:0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .po-dc .sub2{ font-size:12px; color:var(--gray); margin:3px 0 10px; }
+  .po-seg{ display:inline-flex; border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+  .po-seg button{ background:var(--panel-2); color:var(--gray); border:0; border-radius:0; padding:5px 11px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .po-seg button[aria-pressed=true]{ background:var(--gold); color:#111; }
+  .po-dleg{ display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--gray); margin-top:8px; }
+  .po-dleg span{ display:inline-flex; align-items:center; gap:6px; }
+  .po-dleg i{ width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .po-dleg i.ln{ height:3px; border-radius:2px; } .po-dleg i.dash{ height:0; border-top:2px dashed #8a8a96; border-radius:0; width:16px; }
+  .po-dc details summary{ cursor:pointer; font-size:12px; color:var(--gray); margin-top:8px; }
+  .po-alerts{ display:flex; flex-direction:column; gap:7px; font-size:13px; }
+  .po-alerts div{ padding:8px 11px; border-radius:9px; background:var(--panel-2); line-height:1.45; }
+  .po-alerts .a-bad{ background:rgba(239,91,91,.12); color:#ffb4b4; } .po-alerts .a-warn{ background:rgba(232,163,61,.12); color:#f5cf8f; } .po-alerts .a-ok{ background:rgba(62,207,142,.12); color:#9ee8c4; }
+  #view-paineis .clk{ cursor:pointer; }
+  .po-empty{ color:var(--gray); font-size:13px; padding:22px 0; text-align:center; }
+  #po-tip{ position:fixed; pointer-events:none; background:#000; border:1px solid var(--border); color:#fff; font-size:12px; padding:7px 9px; border-radius:7px; display:none; z-index:30000; max-width:270px; line-height:1.5; box-shadow:0 6px 20px rgba(0,0,0,.5); }
+
+  /* ---------- equipe e estrutura (organograma) ---------- */
+  .po-org{ overflow-x:auto; padding:10px 0 4px; }
+  .po-org ul{ padding-top:22px; position:relative; display:flex; justify-content:center; margin:0; padding-left:0; }
+  .po-org li{ list-style:none; text-align:center; position:relative; padding:22px 6px 0; }
+  .po-org li::before, .po-org li::after{ content:""; position:absolute; top:0; right:50%; border-top:2px solid var(--gray-dim); width:50%; height:22px; }
+  .po-org li::after{ right:auto; left:50%; border-left:2px solid var(--gray-dim); }
+  .po-org li:only-child::after, .po-org li:only-child::before{ display:none; }
+  .po-org li:only-child{ padding-top:0; }
+  .po-org li:first-child::before, .po-org li:last-child::after{ border:0 none; }
+  .po-org li:last-child::before{ border-right:2px solid var(--gray-dim); border-radius:0 6px 0 0; }
+  .po-org li:first-child::after{ border-radius:6px 0 0 0; }
+  .po-org ul ul::before{ content:""; position:absolute; top:0; left:50%; border-left:2px solid var(--gray-dim); width:0; height:22px; }
+  .po-org > ul{ padding-top:0; }
+  .po-org .nd{ display:inline-block; min-width:150px; max-width:200px; background:var(--panel-2); border:1px solid var(--border); border-top:3px solid var(--gold); border-radius:10px; padding:9px 12px; }
+  .po-org .nd b{ display:block; font-size:13px; }
+  .po-org .nd span{ display:block; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:.4px; font-weight:700; }
+  .po-org .nd small{ display:block; font-size:11px; color:var(--gray); margin-top:2px; }
+  .po-org .nd.top{ border-top-color:var(--po-good); }
+
+  /* ---------- modal de obra (criar / editar) ---------- */
+  .po-et-table input, .po-et-table select{ width:100%; background:var(--panel-3); border:1px solid var(--border); color:var(--white); padding:7px 8px; border-radius:7px; font-size:12.5px; font-family:inherit; }
+  .po-et-table input.num{ text-align:right; }
+  .po-tpl{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .po-head .po-btn{ white-space:nowrap; }
+  @media (max-width:760px){
+    .po-head > div:first-child{ flex-wrap:wrap; }
+    .po-head .ttl{ font-size:17px; }
+    .po-choice{ grid-template-columns:1fr; }
+    .po-grid{ grid-template-columns:1fr; }
+    #view-paineis input.inl{ width:90px; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -715,11 +894,12 @@
       <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAB6CAYAAADwDyfeAAA8mUlEQVR42u1debwcRbX+Ts/cmz0hQIAEkB2UNSw+RUHEBRQFREDZXXgsguIuoqgITxF4yJP3ZFFQlrBvIjsCsi+yCkSiQAKEPSSErHeZ7u/9UadM0eltZrpn5s7t+v36d5N7Z6qrq6vqbN/5DlC23BtJ0Z/jSO5LcrT+v1LOTtnKVrayla2VAsnTnyeTDEheS3LdUiiVrWxlK1vZ2iGMdifpq0AiyedJftpaUPZzZStb2cpWtrIV6apbleR0FUQ+yZr+ewnJbzifL62lspWtbGUrW6HW0QkqgKwgsoLJtmkkV9bPVsuZK1vZyla2shUlmG5QV50rkKi/s4LpCZLbWEFmrauyda+yoq7a8j2XraO8OuWa7GJ3nf77xgiryG1WUL1N8rCwhVW2spWtbGUrW14C6boIl12cUCLJ35AcW8aV6pvnspWtbGUrW/qheW0GgRR24d1JcrPShZfd/VXORNnK1l2tdBEV04KMnxN9Bz6AHQDcQnJ/EQlEhOWhGymMRjrzU67fspWtFEhlS3Ensc6vVlQoTQYwTRNqR5dCaTk4fQXAqSSPJ1kRkaAUSmUrW/e0EnKcw2FpBYeI0BEwaEAoBWo1fR/AFiT3ATA/1PdwbmMAbArgIwCmkvy2iDyvgipo9xxlEY4iEuSk9LRCUaGOmUXPS6c/h857RyuHcWsr69ibXZs5zF95xuW10RwtXkjelDGGFNV8J660RYm+e9fcjiB5lTM/z5P8ZLezX2jMrNKu53PuL10Aca6UMcjSQurGA1LUZWQlP0OSng1qVLa/vnKml2sDAJbCuJoHAKwL4GqSPwdwqr6Pioj4bVgTIwCs5rw/D8tc4nYd1AC8IiL99QhiV3Ml2QtgJQC9ofXCOteYu07d39P5Wz+AeSIy6AqnejRpHa+dlyBhHFH/jxt3lFbNiM/QeaYFIrIAxjVe97NoIvsYp0+JmLs0LT9qbHHWgaT8Hbq+KnqODwB4UURqEWMfDeA9Ov++/mToPj6AV913nfN5OUXXrOiYGVqDHoA5pUCqf3LtgUeSOwPYC8B3RWSB475boBN/H4CNAazYgIDyGnT9dV1zXaIkB0MuzrEAToFx4f1ARF5tpVBy7rU3gN/oxvYcoeS+z6UAdgPwt7TD0P07yY1gQC//oetpDQCjYg5p1imQktwniwG8SPJJAH8F8FcRme8ISmYY/+4AzggJv0ZcN/V8J/x8NQBzSc4A8BCAO0XkURuDTHJ16ZqbDOAaABvpwd8KSzVO0XWfz36mB8A7AD4O4J/2mZxn2wXAHyKEEZy9tBjApwA8Xa/SkWENbKDzN1nvX4lQiKoAflgKpPqkvCciPskxAI4C8DMA82FiPnAQcy8BWAjgFwD+q0GBJCXoZLn5oB7q7iFvF/X+MHG3b4rIHereYgvjSmP0PSe1cQBGZ93IJFcH8EMAXwQwqQ1zPgnA2ioMvwHgSZKnich57oGd0sc6AFbugPUzBcBmqjgsJHkdgBNEZEbCAWzX3AYAtu5wj5KXMD5PFbek82cCgJFFxO4AjAewCoCJafujFEj1acE+yQ8DOB7Ax/TPCyO+chmAtwA8qG6PRg/g8v0s3/pjNEkfBvBwrVpKZzbiYmqivZXgqrW/q6VZMI4w2ka12s2wLJWAEa6cVgACrEtlcwB/JDlVlbBaBqH0RpMu7LyfQ1Qx2A/AR0l+TUT+nLJO+gAs0e+xw8ANdjwDur6i2hxV5EbFuAol4bt5tPk6f2n7o1IeeNliRT7JiboJj1JtuKamp2tWB+rKeBTAo/p9vwmBVLbl52MwBaU4FsAZJDcH8EMReadFLjw/5EpBSkwgSRhtAuBi1cztOvPaPO9uft031U10lLquk9x3r4esWemA56A+yxSYNIvdROTOBKH0mh7q4ztQIGVZW0tD45aY70uBSiQz7I8yhyPFKqIeEDsBuBnAMSqMAidO4IeDtZawUDdprQlIYwmDRF1Jx55z2Byu1tImqlAUjRJjDsoPFQRwjCOMqh10ALpr/ggAR+oBnjS+RQVr340e4Db3bxyAk0iO0/mPAhLMATB3CO+ZWpvPksEI8EnkNigFUgwtjR5iq5D8DYAbYALKvuO+iLVmQtqi36SLoWz1WY429hbAxD5uJbmniPgFszuwyfFbBeYjAPYIBX87URsngB+QXCslQXmgAwVSOCH9PwDsr/PvJaA7O1lJTLLc/BysrGYFYha3uZQCKZSj4NDSfB4GWXSUaqmB46KL0hqTtAOUbruWH/wWYDIFwEUkjyFZtdBwFOOyy6N9DMuAD5JiKRZ9McUSXR3AniljrTlehHZdzACW2YdkjyqiEpEwOtjkc2Rd20U851BRbr1SIC3z3VMX47okLwRwBQzENs4qyqpZlFZO+1xjNq40AsAvVTBNsi68TnHZqUVuBeVUZINkey24JIMFv6sKej9BIevFsjQGrw2XZLAMtgbwPle4hqi73tHx9zQ4hnqQtfVcdk57EwRf0OZzKKtAlGopjP4dSK4AOBjAsQDWdF5kJYMm7hVk5ZTCrPk5caHhXwCwDsnDROTxNkDD09pKADbMsG4EwD0ArgQwz9GsERE8DgesGTog6BxYdi2P0QN6fxiQCBM8AxvBwMNfCyHu7M+ZAPZxYq/ifJcZEmPDCp9E8HBK6DkC5/cbADgQBr7OmIA+9Tk3BfBkzNz/AsCtavFJ6B7heaUTpwpg8sa+j3hQhP3dJTDhgapzHyYkAtt/9wBYAGB2ExRALHjPBqVAysj/pDDW4wHs6rhfsgqa0srsbIEUhoa/H8BNJL8lIpfmCA0PmvDT24NnApblakjMPTwYV/KeIvJ2gfP8e5I9AL6aopitrArca+4BagWTiCyBSYpsp9J5P4A/qRWRJBDWjErK1p+PA3i8wfuP03lME0g3ishFKKmDhjUz9wEATlUtL2iAHLUek7wENaDtQewAwKoALiS5MYDjRaSWg1BinZ+LEjjjsYyBIem7t4jI24rI8wuap0EAt+tB6iUI0R4dd6xV18aik9aSuR3AUwC2cay0qHkdm8JbKQ0mc4/O+PlxOleVRt5rDqkNRVtJqZ+pDnM33eYwtCZjHYhtI5s3acMGBeUWlBZStmTOKAUi0Hf9EwDvVWupWcqhIIeSL8zIhTZgc9yKyK+yeUUkF2b8Sk/BB2WzbPyDJN/MsH568mTCdqiHGMFrGDtXOv/+cNzb3jCHDr9XhZFfsiJ03fv1EoK5Nq5kOeiuJbmlHgaNMkEHEQSlhWmoLYp7ZS110dMliozXpbHbrKUf2GZQw7DPQxqVQ+Y1CzKDSwsJdcOr6bADPBERPI9LjtwGwM0k92uiGm2QU+Kp16J71TvXTJjvahdVcS76QGYHp3l46jL0VDFr6rL9ZEA6lnlIOS8CdlrmP4YnU4Ods2dgmIv/24kZBClxpVVgaGROItnbQDXaPKC1WZWQVq0NDrPK08NdAVyqCeQ1VcyavXx1dS7KmpxbLUu4d7TgKIVSY3MyGcCAiHyf5PMA/gcmFylIiSsJgB/AxJUOE5HX64gr1TKkCeTlFinXRXfuN7ZRCFcBHEPyDRg6pVooZcItqRJex4xJ2O5xSKJXyyL0q6V1VPgiCsp93vJNKwB6Nah8ltan+l+Y8hB+jNBwefB2A7AGySNE5KGUfCU67q00gZRXGedOs5DYJYjiYJifhfu2+8wtBRI62nddasJouLLsgMaCKiJyMclXAJwPYK0EoeTmK20F4DotZXFehnylrHxdecQc2UL3KJsRojEVlSMZuKMEvvP9hjwgCumfqACmtD1fK+hccJ9BOtwdzgJTLso8pA7QJEuh0noB7woHW9b8LpJ7APgjgC0S3HduXGmS1v/ZCMBPFT4cJ5T8FsaQWrW2mgbWqJBho+NP+X7qWtHk3qNhCgUyIUUDeHfxx3aQoLLNine7Y4FlDKkFbg22eXzoUpSdZK22a7nrlC7o0zC5Z59z4kaSElf6IYCNNF/ppVaWSG+zkuM1Oh4nB2cqgK/DxPB6HYLiASwr3NYH4Pci8oLzPftzVRhX0jiYmMQo590gpb6PB1Pg8GNpTOv68+UujiFJydQwPIKYaRpcaSGhLYwMEpFwWBGR10geCOB0AF9JqWbq5ivtAWADkoeLyH02rlTnhs8716PoQ0aa+Jx1020GwxGZ1mYBOMdhabff3xXAaQVbJaKC8R9tRs0Gwx0g5ZUCqWMPhjIPKee5s4mvIrIIwKF60EkKLNzNV9oUwPUkD7D5Slkz8JHdHVlPHIodEv9MGsfrWFaCouY8o6+XLeuwMuIJZwPnu36dV5CRtXw6gKcLmld2GJy/HSVNSqaGFi6A0grqvIx7SSDT9TTX4jsAvgbDmO2lbBwbV1oBwHkkf0VytOXBi6mVlbeSITnXXkIG92iza7vPmb9KqGyCe8V5a14NlVmo1Hl5GYXF+SKy1FaKRuclfbfKQCnqyiQQS1BD8ZaMn5cFayltOqhcQqchIyVL0UQVSnYuz9JcpfNh8pf8BESQ5wTGjwawlbrwZpIc0wIXOFtsOTOjdu9lLF/diDU2zwGgMOdnt/yVd6qSIQW6zdrtssuClPw7jOuyN2atScy7ZkT5Dzqeh16YWlOjS1BD8ZaNtIo6yAqinMolDPeyI3YuKyLyF0XgnQcDD04SSuLElT4J4A6NSVnXHtE9rtY8mCOsS66nQaG2UAVHJVSzqdnaPDZhcwaAb4jI4lA9p+F0Bto1fRSAe1WA+IiPDUqMQGLMXukFcB0MuCQJ3crSQupslB0j6qoEunlKoZSPYLJgh4dUKJ0D4MMZhJKNK60F4DIAD6RstqwAmCxcZ61E2WWxSIMMAqlRxW42gLdgStE3EpeJKvth3+t1AL4nIv/qkP0k7b63IhsHchbMNZJZ1kDgle42FJ1M1gzzM0Pa43cB3E9yZ6fKbdnyE0ozYFgarnJiRswQV5oM4PNoHiQUZOTqkw7bH35BhTNFRGbpOzkewM22KmoDrOpWs58PUx9pfwCf7yBh1BF5QOq2rJCUHC5Pf/Yiuc5XGUPKmaFZCtBmo/y1UwBsDuAykl8RkWs6ICemK7RIRyjNI3kAgLkwSDymWD5ejoJi0GELQIasd+mQGJKfw0G7HHLQqdb6KIBH1UuwKoD9AJyYUAE2bEW9BeDnAF4EMFNEpodro3XImvU6wZWtSWDMsa5WZpRhGUPq7HuEX2K/Ho4TYCqeHiwilw0zoZQEeW4qfuPAwvtIHgmD8DrOCc56OeTreCmUR4MZ+ulRTdbTzZ7X+hSnDAFzLAnSVEDfqdYaiMgbAE7T5z81g9AkTFLtaBG5LlTFNmiRZcQhsq+KSidgRivaqw7Viq+NVnHMUdt2USRFJdIFoXEO6oE2CGAMgD+oNnP5MLSUkt5npVFt00Hg+SLyc5JzAPxSlYCgwHL1gKGu6c8gXLdUDXawoHEEus+2SRDGbjB8SQ78aLFWprvPnb3/a5KrwKAdg5Tk3BEATtI9cqIjjFiyjXfU/Yceys41sa2W2MRB7LXgReZZ/K8vRGszGoZrjSJyxTARSoXHUSx1ja61M0jOgKEb2igF7NDsWnkHwBsA1kxZS3uRnA3gWgCLsTyxqwvZZYRlKSF4rhvs9xQR91EYyp+0uX4bwGsJzxbkGWOyCoMKph/DuO2+nUAD5c7BCSQXi8jpJCskWyWUslqJfhvvHxScB8Wuog5y8kYC5ceaICJ32Uls0BfsdXjMgwkL1hVKF5IcISLThoFQCjJCWJkHKajO5x0kdwNwAYAPNCGUIsflcLctVOG3DZLZsccAOBYGprvUEUiSYF0xwXphKImxF4ZYNmkN23vMhnFtJt2jCIXB3u+HACYC+HIKi7t9xlNIzheRC9RSGu5eBTQIEilC+R8aFpKbEEryEJiA5niSNwE4W0RudFwtUodgKpJctRWIKCuURqilNFJEzulyoeS3EvjggB3+RXJvABcC2CGFmLWZA+EvMAiwLPDx8Xq1wxK1f/+biCxJUAiDglB41HsOaLxvFIAvpgglm6T5fyQXthAUxLLWUqZ9UvGGiIuOMJDE4wGcDcNv1QMDB72B5OUktxERWmqYOstPcwgjzKxQqgI4S4EOfp3PP9yQkY0Kpdl66F3pCAw2uDEZswZvBfBcyrOGK3cWcUkG9Fo/gKtTBJefETnYDDR8CYD/BHC5kx+WpMCNA3AOyd3suy1jSB0hkMQbCvEikiMAnAngJyEN0XJt7Q2TMX8uyam2prvFwXdRMpukQI8rAM4kuZ99/jK/LFeh5CnKa38Av2rA1RHrSnQ0/tdh4lVZ+pUCrzSlwANwm+67JModFqloOPO2SIXSNU5+WJJQWhHA+SQ/2QKh5GV08UqXlp7I+vydy/btCKMV1E1yaKgWjjiEllbr+apukNNJrmsZmRMO5lbUH2ELedxsHfsTSE5yOdu6qPW2S9N0iFkHROQYmGB6fwpbeD2uG+r7OhvA9bq+ax2kOdOh8XkewNEiMqBucjZ5GAY5vJeFMLGkK50yFklCaQUYpOq2BQulThAIkhPTPBosBzNiyLJ9q3skILkugD+rBeQnMCp7zmafCOAbAO4m+RN7MBe4UNhCE97LGIeYhGV0/t0qkNimxMHAQeD9RhWlJc4ByEYFkpMIuhTAEQDugXHFinNgsIX5cy5ppsv/9jyA/UVkegYwEVuxjxyhtADAIQBucNx3TBBKa6iltGWBQqnSwmTmZgRSDcUJpJ4hKZBskFHLRl8FYPuMqCYJFVRbHYZu5G4NRqMLrAVBdn9tt9IKVSMOyvDlF3lohxB4F6hW/pajMEWNjVlLdmtcZDZMVdvTASxyEHASQhI2W6cmKn4Udgfaey8GMA3Ap5T7Lwuy1QsJ1LirmqMFO1/ddw84pKxxNXpqADYAcIXGof0czwnbT4/jRky6etDeOkcsUCBVMty7s2JIJKu6ILaBIT6c2gDE1mVdHoRhb/6pItAYWmzsYCuCZXE/xOXqWE09XHOl6uTRFE6x4sSVrgDwGQB36AEnoXFZQdVTh1DyRGSeiHwThlX8RAAPwtDfDEYIi0avqPhRAMMasQTATAAPAfg/AJ8UkQNF5Lk60iyCUC2juHc2KmdL6XUABwG4P+X5rSBcD8CVJLdOcfM3sofdNZE0B0W5zAace1Qi1qbnJN6jIGSshJ41an90BuzbgWvXSO4EUwZgcpNJiBIKbvZgWWJpq+uMlC0/dN2lMASZvY6bQUK+6jf0M4XXjnIOwL9prtIHAKwKYKSz0d06MTOyrItQzaYHATxIcjSMK3Z9mPjHWN3gFWQDJDDGsvIdNJwPExdbrPtlNoC3FcmGrKkVzt9fgYntruK4/cIJuSNhyh7ksl8c9N1zJHcH8BEYpg13v0oIKenrfPbkOA7bxxyYnLFVsTwgy3POqb/kjCS1938RphDlRGfPDDrvoaoJzjNzYsAJP/9CAN+HYcZnqPijez3QEcLIbjySB5F8h6b5bL7ZPmYoOMLer6L/PlT/Xmui71kkVwy7BJ17XFTnPQLn8x/QPnr058kpfdnvLiS5KRyqlbK1hs6qqL7b/R4ddgQMtWT6smFI+ePbumCcQmk/AvBfGYgs0URp3nbQckiOLruWBIiHwCGTWpa61eUE3MTsFHaDupmUQ1RZSLlHIQneNm7WhLBODarnbc06Lvp69n4hdELtmoM67l/onsn6/NUOyTE6BQYZxyaEUdBAKQAWQO/Tir6HrVDSDet38NiKBlMMuXfbzlpDnbJe2l1vaajcv9oBOUa/g4F1Bxno+ZMsFC+hiiWHYSynrCZbtrKVbUg1r01uuoDk6gCucHKMvAZKErvojXsAfBbA97AMJms1I7/AA1rQGYmxZStb2cqGMoZUZ8yI5DgAF8GQVNYaGEfgoFPmAjgJwOki0g/DbfcIDFJv7ZS8FBliEGsZ7jGkspWtbKWFlPeBuimA7ZwchXqtImv9XABgOxE5RUT6tcZJRctS7AoDI/QcOOtQszjYxHhLoVS2spWtFEgZBNL4BuJFgZNb9CyAL4nIl0RkhhVENlakCbZPA9gTxpU3GiVJaNnKVrayoXTZNa+9W9BCP4BzAZwoIi87MNswXDJQofQayc8B2H2IWgxSCqiyla1spUDqrHiIALgLwC9F5FYH104nR2MHADsDeEhErlXWh6qIzAPwx4hqk6V1hCGbgNrOuWk4XyNDnlKuCl8zUN821QiiM8dsYm6jCIelxUpp7DM4uVEcChDwhLnNfb6qQwC67AH4PYBvishSJ1vcJtSOBfBrGN6qEQBqJC8B8AMReZ1kVS2oIIb0r1OlUzOJsV3b2p1P0YQQZdF5SgmUXEEj9Z86hE4s6IQcsOGSSxclOHUtsHTZLWt3qzDq1forbi7T2jB083AQewcC2JLkYSJyvy3UF6GxzAuxJ9ejBUgLrJkSmLD8JtkZhnTXZYgOc7QxtMbF4WtjlEYeoUEHEfHWGkz88g4RqWWlrnGs+DUBrAPDaTZB++wN7UOJiK+6YwtCYw8cfrIBGA66OQCeE5EXNaaaiQjVQcFOhIm/jtF+vVD5jHDtnKhKuF4Kv16YFX0Ahn9wDoAXlO2czhwyZewrwFQGiEqOlwxVcPPYi/YeAwDuV9bxqPndAMCGMHxyjODVS7t3nMUXVd5EQmfcPADTFZGchUXHVp9eA4Y/cVyIkNWLOAvDZykj2N/FIcAWADNF5IXqEAFTjNKF6ccI1T61jlyq+U0B3EjySBG5yHLm6SRbmpfrAPwBhvwxaFC4tNJ95A9Htm9H+VgNwG9hmJnb1eYA+DCAZ5MO+hAt1k4wJSq2U2HUi+I9Cy+TvBXAmSLyWMaD3R4SG8MkrLdjDQ0AeIXkfQAuEJG/hOczam3omK9swdxmfYaPAbgvtEYsOvhQmHzJoABgGVPOqPkw+Zr3xa1fR3COBLAvgC8A2ESF0ZiYunTSxJlWUS/YoVUMGU9NbOynx9GC6SDxfNVCzyf5HhE5MTTZIiKLSX5N+2lUKEmB1o2U7AvLvetex9JphZUa1kpHp1W/dNbYBJiyEf8ZKolRFAWQOAffe/S+e5I8WUR+FVLKktpSAAv0AGKLBJNVonrVilwHwF4kzwJwrO7VpLEv0nH3ZhwzU2JM0sQaGURyKYfXURx7jKSMbYJT6iNp7W4A4CwVrK1o49tOrlqHtPcaqIZYcfKcfklyDZi40mJH4xYRGVChNADg8DqEEiOo9PNOumWDAqnbqJLssyxRl1SlIO0yy/tOtD4d5voqgFMBHBzKn0MLgA2uO28igBNJ9gI4IWNwf6HuB6+FAilq7CMBfAvAJJIHAxhIEEr9dZZ7j1JmJAeSZUmobO0KfGkx0CJV2DprdyxM/auPOWw40gpyaq+NCLI8rJC0vtzS5keotTRehVHFKYQ2AFOv5PQUXy5Kfrq2NiuQ2i0cmWbNw9TgOdBRWCotdKVKqB4YAfwYwE62flMGl1OtzWdDxRHk+wM4WOdVMigN7T7T0tZIb0yMp1VX3Ng8neN9AezkKFFeq8ZU7YJDSjIuFF8DtWNJflkReLZcuojIIIBvknwVwC/q0MKJzqsa260VY/thKsYip1hbIxZSVl7EzzjuxUpMf0EBe8GLUMoCHcvRJO8C0J/i/soytiCGSYR1jjfJ8nQPqyNIXiYic2PGznA57Jz2Sj3eBtdl5zdZ1JMFrd9agrJhY+u7IrlaQZCj8HeLNrbVQmp1s3GlnQHcRHJLFUbWUrL+9ZPUdddfR1lh6UCkHLup5IQl5QXwfIbnqxRw2cqso5NcHmqBjIbhaUyqiyQFjDEut8X+fnsAO+hh7qWsnSADMCnq/vWOt5JCrGzH+T4AuyXMqa9CN65MeFIJ9yxCPstl7zs6hRKNOd6z3rH1Rj2zI+RXgwEwJDHp1DvHSVeP01/bLKR2IdmsUJqqQulLInKLaynpv88hOQ8GabRSDqXU25GHJF1Ic+XDlCdP0gDnA7hQLaneEEw6SIkhBBGaOR2C3qq6DV9P4BokDMJzs4T3INrP3TCloysxfUkMfDYMb7cQ+G0Qj0C0pap3AHBLRmGTtDYfhEEcjoxwRwYJsdQgdA87rrVggBhJTC0fgklyj4Luvw3gdhgwRC3De7aQ4/X1EI5r82Gg/nTGGpUq4jsxrPkw8GqkpNswIYb3zwhLhHUCqoLQ81Z0XK8mWKtrA5iS4n14EobUeoQjuCTk2styHgX6DkYDeHgouOyyAAOkQaG0KoArSR5uYeE2IVCF0tUk39ANsEGK66Uoa4RNCCQOszpPduO+BOC76oJtRYJj1FrcwBGGXsQYFwI4QkSm5QyPXwvANCwjLvYi1sNaGeKRXopltwTAN0TkUSceJRnXHiNcZR6AVQCcqe6iOFf5eiE3+7/ZEERkHsn9nT0a53JiiIrsBADHROxvO4bbYWJYXoqL713Ki81TqzMp2d7zQQCfa5JhgjFzPmDHFDO2ETFywY7tUgBHwqAaq3WAQiSlll3fUEiMZUHavo0PjQVwDskVReR/HdPVCqX7SO6lm3yzJi2lPKwrltRDqXPQC2A8yflFCeYMh8zEFKH5qBVGlsUhj9iRiLxI8goVSHHrYVL4UG/AQuoBUA0n/jb6HtUf+wrJi1Ugxa3dsXpgLol5L/0NlMJJm/taPf3mlIdZFZElHbq/7hORd3QN9XcTl10nuICoLofTSW4IAwtfqsg7K5SeJLkbgIsBbBshlNhCZFwwzEENWTdUkHLgokUMKHEWbr89zBvhbYs+Xykq3AYzCOxKhqC7l/L3f6NUnWdpeC+qYFiYkO2PEENALGy5jnsGofywyHfZyPOlvNM0pbZXuQSDIqDhTa63EZbWKYf3vtyYql2ApJMm+7Vm49cBrEryqyKyyNEiKyLyAsnPq0vhcyH/vXSoy65bWxYEnTibph0bOE0DrjgsDnlu6iCDxl/JOP400EMtL4GqFlIW0uNEEEI943DumTb/XgFKTSXj/OcGY6/DiiWyVV5oVumNXDfVLkDZMaex+DDl1MeTPEBE3nKEkqcw8X0AnAyTsxQ4L8frsDykbkuMrWfteE45knbNQaWN8b3BHKznCtqTDNvfBre4lzKm3ig6qKKp01oRA230bFayVb8IAt2hQq4qLXgJLiz8GkXgzQwJpX6YXKV5AH6aJXO/TUwN6HKXXJpLaizJRY47RpAefGUM7JkaR/A7uPBlnsKyk13CLJBuqZXvUjJwd27snM+u685rQLl4G8CsOoRpEvPMPiRfgEGxumw4Xob9ZVF18wHMFpG5YfLfbhBIQQG5StsBuJXkISLyV+vPdYK4P9cE2t/CxKBapQ2XAikhy1x/rgFDmtvn5FyEFYc4sIj703eQRRcBOK0ODVnaCDRJo77KmntT9zNmYICI3XfqrutxBGZcrlHQBQLJS/n9JjD130ZEvE+vjvxH6h54CCZRe1GGNfwODLVRT8w8fRDA1SpYvBQXXlzy8lIAr5J8CMAZIvKwHVe1C7TivLUmK5TWA3C1xpSucYKMUKvp97oBj8oQAG4Hyg7DmIB1as59PlZnvJBttKCCHKybrJ/Jq1aV3VfvCUGMEeGODIZBIcweACvn2N/EOshmZwKYBWDzmBiWFUAjmhhPLwzJ6/sAfIbkd0RkGkmvWlZDTYSFrwDgQpLfVgH075LpamaeTfIxKAy1BYiu0kLKtnaCnAtE9uesWFWGeCViCRPFkhwPYLJappUQYIgpyZJUBfCIlDEugOHZG+oWEtGaPMIga2VaBXhURGQByRsBbBEiBEbOIC67LiYBOJvkKyLy125w2bFgWPgYnbApIvJz1+epZubDHXqodCvsW1ocw/FQv2tbOnh+mPGZpc77TYCpaTNVXTLVGIHEiAJ9ospfb8oz/N2Sw+ZYOdgbwuu8HqJaLyv4EMAZMLyfG8KgKSsFlHpxwWSjAXyP5APVNmbb5wVpLBJN5WoDx2nFz2+LyEJHKHkFltVmE1xYKONMTSssgRNPyvOQY5sFEnMUSFYxm03y6wAuB7BRkwSgUc8UAHikA1G6Rd3Tz/GcDepIG/BE5GWSh8HETqdEVGXOm/yXMDmeW3ttTEqVNmmcQROS/GAAl5BcwSlhERS0sKIWUj0omW6NN7EOzbBZkspqDM9cs6CGoI3z4+fgMnpXjMkp4/IkTJ7e3/VPtdBBlnbFARkEwDMA7ihg/tihZWTyINu1IJHeBoTSnTAlKC6EQelJA+S5UWS6cWtpBQBTh0oMiTlCUBtJOHNh4Z+BATscICKvWlh4QfEMGe5M33VajaKb5wcA3gSwIozLdYTjdvBi/OLhImtWKx8B4J6c5pUd4CbKA7K9XAzJUdBmaL7e1TBB60bziuhAimsAfqGlJ/L2SEgHruE3YJhh/NCakZAyzxgFVJxzrgfAdChXXJY4tyOUpgM4iORmMMi/NWFcs1ECJq4eVOCcn9vAMM7HPfc6Q8Vlx5xqgbwCQ1y4Z4MuQyuUdgRwA8kDReTpFKGUZ00jli65xERGu5mniUhfC8hUG7WKOQRicF4D8+M7QukAFUpr1SGU3JiS1cYHARwtIpcU5B6XDnpX/yYIFpHvoL0lX2whR4rIUwCeyiERdnUAD6hgizp/V612MP1LnlrMu1iKYaqOHtSg9uaWsLheE2jvKmCzsItRjCgwsTMAMJrkYE5MyeIwP2RttQ5HS7LAg8wKpcdIfgnAJTDouyx7TZzPLIHJn/m1iFzv1MPqhrmSDNRXvbqOckG1NTJ39jsqmKRJ5ZoA3oIp3RInkEZWh0gMKa/DV1QY/RiGvXtLRyOTBmDhawH4E8kjReRim6sUOryk5LJr6QFRU/r/dpKr+mnlVPLksKszMdUv+h04QukuknsDOBcG6BCXX2QPp+cBXAmTyX8vgIdFpL/g90h0nkCyXG9BG9dwHvllYWb1NMu7txvykOoRJoMAehwUyamI9mlmFao2V+k8khNE5ExbebYUSG0TSD0dAOUdSHn3ox1yVa9JAlhZdm6IT7Kagljzc+J/lIxC6T6Se8IgtrZIqSs2EsD1InKvK2TbZBm18/yrwLCMB2ot5b3vEy1+xyLK7Xn1GSQlhaLidQGood7Yle/kD+0F4HQnA5wNCqUeAL8l+ROnaJhXgOutFEjpbp9qBwikt2Pen/3/5iT3tdqnXTMNXoFeNZJrAzgwZWxLM7oUmQcJpwql6TBF7mbElL6wfa0O4M8kd9GDsdoBwoht6DMQkaUi4otITX/meaVZuEHO97NckCthWXXeqPUz0AkWkuSAsqsLTOFkJb9J8mgYJNVhGXjAklB7AHC85ip9w7oamowXlAKoMe3Sa/Ph9S8YdocRIUvF+tLHAThL3VlLYzjBJOS3DyOXfCdHylelaFuYktxR4A/73Rcz5M9JATGl6SQPUpfceyLcd3avTATwO5JfEJH7M6BYi4Zgs4X3tPO+GsnvOIqDC7dO8p6Ec4UYUVp+MYCb1EskbhkUPRd7AHweJs4zoGMIIvoMUtJUArybf280gF1gKnXHWe+zqx1QmlzalE1tN2UfyWNh4Iz71DmucNDOB3AIgMkkDxWR1/QFl9RBLQwItxHUYTft0wAehiHpZYQCRgDjAexRIFIrbo3eWQcxJ/LIc3OE0sNqGV4GQ4IbFkrW47A6gGkqlB4pWCgFbdhzTFnbq8OEE4pqX4RJYPYirNVV9N6rt2EPv+J1GHS36AJ9XiihzwYN3wLwNQC/DYJgMEYDqCdX6bMwCLxJqgG3w33QrUi7jhXKToJoH0weSRKVPx1LJ68rThjZg386gBszzGNQR7CfdQql+wF8BcA8RwBFucHXAXARyan2u+122eUILggyfibvy8+gTFQtMAjL2NXjrrgE5/Df3e/Eze9SAE966B7+smYOERGR+QC+7Xne0QDmxmwW1AEL30q1kP9o4hmktJBQL6Tab/M8WQTdRQDudhI745JLKzleSXWefJjk0vkqNJkC/gny3puOULoNJu1ifopQ2hDABSQ3KVAoSYcq5F5Bl6QQ1A6E+OvS+oq6wn93vxMleAWGFuper0vKTzS1+ByhNCgipwH4MkwAthmhFAD4qAqmRq1Cr0GBJMO4hLnfztibPehFZAGAbwF4VrXOrBpqnoXsfGcd/Q7A5SosmQGNWis4T+kGAF+FYfCOE0o+THrG1SQ3t4Uy0VqQjJ93qfkOiA37KQJpsEVnuu8kP58kIou8IWIZ+TkdQEyzlFQwXa8a3D+aEEpeg8i9onNIusFCinIF2KvWbkvScd09DuO+vdaxhlxaorA7xY9xlfh1umZcludBAL8B8F0LYsjgevJCgInwVQtV1G1UKF0D4ypfoveshe5jheOGMBySW1g3ewEHdJIbtIhzzW/jlba/Bgu+v0snNKBr84ahUg8pjW255nBeNS2UnAJ8Dw8MDBxaqVTO8zxv/YSkviLBGFKnu6oTAvtFtzcRnc/gRaAe2069IiL/UjTdF1XJ2RKGY69IZXBQ5+lBAGeKyO0ukipjH2NS9lSQk6V0sVo9vwMwKsGC2RjAdSR3FZG/55gwOiICwebed1QBtc4qMfdsVRuVcj6ObMH4lsAAf06xwkhEgmqHu+ksnNVvpYvGugZE5L6BgYEvA7jA87x1myCKbLWFxC4GM9wAk9My1rE4AufdvNnCgolZhdIgDGrsYhhY9rowQfuJeHe8IIqckiHLx4sgsrR7oAZgIYAXAMwQkRddd1OG+bB/fwPA8To+35lnax3Ng2FVaLq8h87PNJILYJLUw3B333nWsTp3f8/RbXajYxH0OF6Nmv7//gaEedo9HwBwDkxqQJTyKDEueyRAvaMYcIIIT5MP4J8J764fwAU6z/1Ynok9nMIQXqtR/bqfrQF4CYYW6hERGWwbLZQNSpLcjaYFXL75etm2iOT2CFGjaIa7kJxKsi+hPzr9PUVyQlafsDPeD/m+/6L2UWOxzT7DAMn36/179OeXQs8T992FJDeug06mbMWue2kHSkzv6w2F+SlXybDdG14Y4ocOyLZ3pbAd4CsALgVwsYg85sK07ec0O31xUcFEF6pKcq8gCM71PG+zBt13edRDGvZJtfr+vTQOMHQYHBzKEBKhYdbrumXGz1jGEBbEi8e8LFCH5wwZOd6Y83qSVt0v4z0L30YZqIOKDtkwaq9W2+ySCxwBZV/QYzCQ2T+JyMzwC9QHoJr7K8MkF/ZmTGZlg0LJ06S+PYMgONPzvI+j+FIQzaCxgm4VSPZwH8Jj5xAZa9DN92vnO+n0ddBOha7a5iJhFScp6k4VRH8WkYWOy8z64C3gYDxMbs8uAD4N4L1FH/JO8bFnSX4xCIJfe553UIOsDq0gVy0ph8pWtrINudYugTQfJpA4yxFE9zr1N3rUnKupq6MHwAdgqrXuBGBzZ+wtKfTnWEpzSR4WBMHLAH7oeZ4U6MLz0BhqT2AYdj0M72J+ZStb2UqBhDSk1CMAPgHgH0rbY0EKPZqcOqi/m6JCaD8AH4JxzSGEvvFaFVtxUFN9AH7s+34NwE8dpJfXIczDHoBBO96YOk1lK1vZyjZ8BVIoi/1uLKOYr6l1FCj/24dVEO0MwzobFkLSIPy6aYh4KDHvON/3l1YqlR/BMDjnKZSkgdwPcXJIjid5llqefihYyVI4la1sZUMJ8zMauwuDJTmK5M4kzyD5rxgYeNAghDogOahw7QdJjsoDauoW4hscHNzT9/2XUyDZ9cK++0huFYJ9H0CSvu9nnYt+kjcpXHy1MKS9hISXrWxlG3YWkgPVDVwEB8n3AtgVwBcAbB1K9gsSCPnS2IfDEPKq8zNPqKqoC+8qhZ+fBgOyyMtSiuL3gud5WeJmAYyL81N6zSJ5HYBpAB7X+Fz43ZRWU9nKVrbuE0gRB511G60DYEcAu8FkZq+I6LhQJSNaLix8wgf1IgAvwxRNux4m+ziXLH4L31ShdDPJlwH8N4yrsVmhxJiM56yQbi8knNcBcBSAgwE8QPLPMIW6nnPeTaUT83iGWE5UXfOXUx8WvLKcUuH0n6nPmPGkKisZ8sOylM6O64NZ3cxpz2s9M2n1lbIAgrLWaIrpK7MCmMe8JIypo/a7FLRBGbKEpgD4OIDdYcAJk2PoLeJKdoc/IzH8XW8BeEbRe8/AkKO+DuBlEZlTtCtS40urw1BvfKxBqiErQPoAbCsiT1iwB8m9AFwRk2uUNDfu593xvAbgNpjaPXeLyJLSaqrvfSdsdmY4xJvuo4XPJO1eCylVbjtVYZGkd5zH89TbT/hddsK7zc1CcpJWRTUG3xFCO8KAE7aHqRAZPhxdlxxDh6yrFYRL9y6CYXKYAcOL9CiA5wC8JCKz27GgRSS4/PLLKyLyCskjgyCY5nne1iH2ZdQJ+fZCAvkeABcC2AvxBInhOQzzYrmW12QABwI4AMDjJK8EcI2IzCitpkzKxxgYtKjNhXtdBfusOvoYqX1srOt8LoC7ROSfWQ4Lkr2q5I0GcLuI9LvcdboPt4IpXf5UXH+WT4zkZJj8vsmq5D0H4J44hc4pfT0Jhji21+FUG1TFqgpD2Pmo7o/IA1H72AqGQ67mcOctAPCkw3vGhHFMUGVwLjSVxPnbSJiSMJ7O8eKE/jaAYRmvhEqAQ5+xD8AdIrI0qg/nd1Sv0CcArOZwyd0iIouyKAGq5G4VUfRunnW/1yNUtM+tYEp7PCYiT3UlPxfJkSR3IXkOyZkR4ISaA1Jw/x8XpK+RfInkX0ieR/LbJHciuQXJlbIAJyznXau5mUhuQPKWCD69rKCGfpJbR1F5KH/fXiR/RHIaydtIPqvgjbg+w/NtrzA331skLye5O8nR4fc93HnH7PPrOnw0Yq7nkfwFyZVc4EtMHzuSvD+ij3dInprEu+iss3VIztXvnanr3XN4GH+qfzs/jhYm9EyzIsbzMsl9Ytaivc9XMqztr7nfiejjyITv3ulwO0oC7+Qn9fPTSY4N/W0T3Vd+wt6yc3FNBsDQhil9jCZ5LMk3Ir7/KMldkgBWzjv+ccq8fCgLUMuuR5Kr6nlBkn8nOS5urXa0hRRB4eOTrMIkre4Mw56wdUQZ3iwMtn0wLMWvwMR77gcwE8DzIvJGmnXmxpTaqc07uUrPktw3CILjPM/7mlOkzWvmMBQRisgTAJ4I/W0F1ejWBbAtgE0BrAITOxoT4w5lCA4vAFYCsLdeT5G8AsCVIvJMp1hNRW2crC42kh+G4VmcCMNafAVMbHJrmOKORwK4QJOo31UOw+ljOwBXwsRQp8NUF14I4P0wpSq+A2Ayya8AGIjQgF13dp/+/3AAM0XkFEVm+jDlFRhXusTRwlcAcCqAtQFcBeA6ACurq337hLilXQMPw8RPawDWA/A5vf9VMOzhFcucnZC+MFLv8xwMq3ugnoCPA9gBwPkkdxSRNxIsgopTFyuKRbtPLbC0fXghgBf1GT6i7/ZVmDi0D2COXgi9X3H2yGkADtU/XaG0aBM1dLEVgCtI7qnx5yTvjX2mWepi93Wu7LycpfMyN8VS8jTB/wswrPNUK2kXEbksvFY7bf+lWUNTSB6i2nlfyKoZSGHFfkMh2H8i+TOSXyT5YZIrdqLV0yw5Jcm9Sc525scPwdndy/6uj+Q2MRpYprkgOZ7kNiQ/r9bU1aqRv5bwbuz7GwxZTZeS3EOpm4ad1eRol6NJ3qvzcl14zZL8FMkPRm1cp49ekndoH/eRXDP0ucNUAyfJ/WOsCnvwTSL5fIgdfyfnfr/U358bt5b053pq3b1Dcl3n71WS76tzrtbRft5R11dWVv1v6VgvDbvPnGfcNcXK+rRjIY0L/W1Tkgt0b70/K5EoyaO1zxvreJZddS8Pkvxu6DNr6LlJkn9zxikpFtLFob9/gOQc3bM7Jj2Ps/ZGqnW2SD1ZAcnrO+VMrTZgDe0AYE8An1QpG4Zpu4WdfACzVdN4WbXJF9QCeklElqYhQGxgd6jFMNwEWhG5guRzMBRJ78sINKnUQ34YthZFJNAE5Ef0sp8bAZNsvDGAKaqRr6fW1PqqPYZjdiup1r43gCdI3qBW05OO1dSSpFsd/9iQJhcmumUdjNniaKDzE5BTNsayhVqgCwEcJyLz1BoJYEAgNyfEfmwfUwFsp1r8z0RkdqiPs0l+GgaJuoeumyAl3cFXDXp9AGeS3F1EntYYU5Z0ibc17rI+gBPUxfe0iLwKAxDKojXbeaw6aQdjdW14APyUteE7lpI7ac+SnKXW/vg6gFoSEZeVLKwnOuaKUycJAKp6BgZOzDxuPvfQ+90G4NdWuOv3Xib5M439baUeptsSGOArUWMWkYdIvqaW7IQUoJpdeztorO9OAD9SK+uj6lF5KkucXfdgjxMfbwQ0R+d57ef6q3FIOZ1sS2i6Okwp5i/AsCiMiDGFZ6p5/rSa8K/pYn7T5r2kCZ92s80WYYIqMevjJD8L4BQAm+gzj4AJRo8MBU8ryvfX1yiDsKPthIVUv7pEntO/n6Va3TgYjsD1dcFure6k1VUA2A29lV5fV43xepjg7pshLTHIuUxARdfkZwCcraWPw+7apDINSQdRLwzB7y4Jm9J+f32dh+cBPK/zXHPfdYI70+2jRwXI024fapH4AG5V184aJHtFZCDBHePpfBwC4Bd60J2rWnMtqbijzadTwXoygP+FoeraT5/vCXW7Xep8ljH9BHroBc49B/R3WVwy9nsT1GoMdH/sBuCD+u5eSBEozMiCzywKpf6ksy8ZV0bd+XxFhScA/EXnpmLBB/rdZ1RRfy+A96Qc4Pb+YzXB3SqN+6piuQAG4JU4L3rfg/Q+14rIm5r+cRSAvUXkyQRvi3XtVgCcp2tssZ5hErPfJEYBdNNRbKpPL4ATqiHtmk7tFg8GJbc3TPLqFLy7lPbLGu95UCfjOQBPAVhguegSsPRdJ3wyErPOVOj2RF1QvXrYj1Wt0q0GuhTAs43OkbP5mWBJWYvGVwF4N5ZROo3Uca3vbJptNcawigqr/fV6ieRNemjd6VAVSY6VW+0cPArgRCcuJinUSpUIgRTOY+vRGNDrGQ6rmvPTb5BvMHD6qMV8vy9jf74Ko1Fq4fwngLtgGPF/FKddxwil35N8SuNg2+l7X089ImvrvGep42QPmxoM0q7eNJTtVKkd1PGvoL8/FyaHLqnCaJDwvEGTHJL1sO3bzw7EHPLuu89KCbYTTLzR5nWuor//jYjMiJsXJ265mQr3t1WRBIA/wuQmHkTydBGZk2IlEcDftI/A4RdlaG0ECUqgO5/uOp8eJQnXJvn1EILoFY35nEnymyQ/TnIVNUHT4j1SVoRsWeGrZuMjXhqlkMalNia5vyK4blYk5KCD+jlI4cNd9+5Ibk5yKcn56noDyZ4sVExOH1O1jz4FSLh92BjEherfvyQuHuW8j+k69zZ2dKC+j0X6bkjynHrWIMmJGtc9X8fxL4tszYAKW0/nZ66NIaWsKfvMR+hY52qs8ykHoXqyUoxJCspue/3O8zo3HskR+r0PamzuHXW9Zh3XsdrnTc4zps3B2fqdKxyqrqpDA/ZBfT/96kaLiovZvo7TvuaTfMyhV/NJHpMhlmz7OUG/t4Tk7bp379T/k+QhUeNoeQyJ5CoaS/igupNGAbgXwG/V9fZqguXTtS63IuNKWfysrZrHKGsqwuUHEfE1LvUPvexnJwCYBGALGKTf+wFsTfJhRQPOEpHFLaoY25QVlmDNWZfHP9Tf/1kAx5H8koi843xoDwBLROSWKGSc9vG0WjE7ax/7uXk+JPdTq0TUXWbdcn6M9uy52riIXEhyPQA/c+IxXhp6UwEDr4rIoyLyNoD7SM4FsI+eCaMyVrutWMb5OuffWgy3wOTHjYWhuvosTOyoLyHR1I7nRZgE+TUB7C4iF1p2FpL7qjX8ouYvZrV66IyPGa2Za9Va/QzJA0RkmjPfK+q7GQMTV38kxVKy97xdXanj1LL5LIApjgcmKb9sknozqNbNZs49l+q7PVBjh4NJaL3QmZ81fpSloGkAkiuotN5Ntb+s+T2l5TMMc3BCllQlxZJai+SWJDfUQOhQf/6Kg26a5+STHEvycJJn6e/mkFw7BdW2Lck39fNPkPyOkuCeqShHkrxYEXlJuUyrqDUQkPxISBu/0dGk/5gynq31s4tJ/o8iXw9w+rjNAiQyaOLvU+3/dZLr12GJHKZjvTiUczcvpMF7KTliZzj5XCdpjtS5jsfnpCzWYshC8knekGYhOfukSvIPer8BtZi+rB4m631aQHLnhPww10LySV4Umhebf7ZfQh/2GQ53PBhT9NxfgeRY3aOzdZw7ttVKSni574IVl8KnbCkb8F3KSqtyF9qcGHt3BGx+FsnvxUF5Q318hORdMWkRJ1uIfUofq5N8Vb+3fYgdfn1NfIxNjHX6mULyNHXPh9vjJLfNcBC7SeELVZDUI5AO1ftd5aaaqEBZqgJm+wwJvquRvCQiGX0hyf/LmggakVx8W1aBpD/HqTCJSrO4g+QnMgp467K7xAo7Z758TVzeONyXM44JjhA8MOZev9K/X6bCtC1nvoQh3mWtnLIVkbzaTWvKcXGNhQnAb6Lu71dgqINeaoB+aGN1c82pkzpoBAzVz2gANytazqUOWh8mVeMZEbk/Q3/rwAAipugzvaiURHMzfNfOyygdUw+A65MoekLfWxsGSPWciNwTeo6PA9hAoej3ZqAQ8nReLZ3RfAB/E5GHGnjPG8MkB88SkVvr5YvTqgY7wMCz+wA8CUNrtDQjddBmMNDwpxTq7c7LbjDghntE5J8xNEYT1b3XB+BGddGFq21PhknleVtpjfrasbf+HxxC2BzcM0o1AAAAAElFTkSuQmCC" alt="North Fortes Construtora">
     </div>
 
-    <div class="nav-group-label" data-views="dashboard,projetos,cronograma,obras">Operação</div>
+    <div class="nav-group-label" data-views="dashboard,projetos,cronograma,obras,paineis">Operação</div>
     <div class="nav-item active" data-view="dashboard"><span class="ic">▣</span> Dashboard</div>
     <div class="nav-item" data-view="projetos"><span class="ic">▤</span> Projetos</div>
     <div class="nav-item" data-view="cronograma"><span class="ic">▦</span> Cronograma</div>
     <div class="nav-item" data-view="obras"><span class="ic">▧</span> Obras / RDO</div>
+    <div class="nav-item" data-view="paineis"><span class="ic">◧</span> Painel de Obras</div>
 
     <div class="nav-group-label" data-views="materiais,cautelas">Almoxarifado</div>
     <div class="nav-item" data-view="materiais"><span class="ic">⬡</span> Estoque e Materiais</div>
@@ -1154,6 +1334,213 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <!-- ============ PAINEL DE OBRAS ============ -->
+    <section class="view" id="view-paineis" hidden>
+
+      <!-- ===== Tela 1: escolha (abrir painel existente ou criar novo) ===== -->
+      <div id="po-lista">
+        <div class="po-choice">
+          <div class="opt"><span class="ic">▦</span><div><b>Abrir o painel de uma obra</b><span>Escolha uma obra abaixo para ver dashboards, cronograma, custos e lançamentos.</span></div></div>
+          <div class="opt"><span class="ic">＋</span><div><b>Criar um novo painel de obra</b><span>Cadastre a obra, as etapas com valores e datas, ou importe um painel antigo.</span></div>
+            <button class="po-btn gold" id="po-nova" data-cap="paineis">+ Nova obra</button></div>
+        </div>
+        <div class="mat-kpi-grid" id="po-lkpis"></div>
+        <div class="toolbar">
+          <div class="tsearch"><span>🔍</span><input id="po-lbusca" placeholder="Buscar obra, cliente ou contrato…"></div>
+          <select id="po-lstatus">
+            <option value="ativas">Obras ativas</option>
+            <option value="">Todas</option>
+            <option value="concluida">Concluídas</option>
+            <option value="arquivada">Arquivadas</option>
+          </select>
+        </div>
+        <div class="po-grid" id="po-lgrid"></div>
+      </div>
+
+      <!-- ===== Tela 2: painel de uma obra (igual ao painel do Sítio Castro) ===== -->
+      <div id="po-painel" class="po-hidden">
+        <div class="po-head">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <button class="po-btn ghost" id="po-voltar" title="Voltar para a lista de obras">← Todas as obras</button>
+            <div style="min-width:0;"><div class="ttl"><b>Painel da Obra</b> · <span id="po-nome">—</span></div><div class="sub" id="po-sub"></div></div>
+          </div>
+          <div class="hr">
+            <div id="po-net" class="po-net" role="status" aria-live="polite"><i></i><span>Conectando…</span></div>
+            <div id="po-pill" class="po-pill">carregando…</div>
+            <button class="po-btn ghost" id="po-editar" data-cap="paineis">✎ Editar obra</button>
+          </div>
+        </div>
+        <nav class="po-tabs" role="tablist" aria-label="Seções do painel">
+          <button type="button" role="tab" data-tab="dash" aria-selected="true">Dashboards</button>
+          <button type="button" role="tab" data-tab="ctrl" aria-selected="false">Lançamentos e controle</button>
+          <button type="button" role="tab" data-tab="org" aria-selected="false">Equipe e estrutura</button>
+        </nav>
+        <div id="po-msg"></div>
+
+        <!-- ---------- aba: Dashboards ---------- -->
+        <div id="po-pane-dash">
+          <div class="po-dfilt">
+            <div><label for="po-df-per">Período</label>
+              <select id="po-df-per"><option value="all">Toda a obra</option><option value="7">Últimos 7 dias</option><option value="15">Últimos 15 dias</option><option value="30">Últimos 30 dias</option><option value="mes">Mês atual</option><option value="custom">Personalizado…</option></select></div>
+            <div id="po-df-cust" class="po-hidden" style="display:flex; gap:6px;"><div><label for="po-df-de">De</label><input type="date" id="po-df-de"></div><div><label for="po-df-ate">Até</label><input type="date" id="po-df-ate"></div></div>
+            <div><label for="po-df-et">Etapa</label><select id="po-df-et"><option value="">Todas as etapas</option></select></div>
+            <div><label for="po-df-tp">Tipo de custo</label><select id="po-df-tp"><option value="">Todos</option><option>Material</option><option>Mão de obra</option><option>Outros</option></select></div>
+            <div class="po-chips" id="po-df-chips"></div>
+            <div class="po-live"><i></i><span>Atualiza em tempo real</span></div>
+          </div>
+          <div class="po-dk" id="po-dk"></div>
+          <div class="po-dgrid">
+            <div class="po-dc s2"><h3>Evolução financeira da obra <span class="small muted" id="po-ev-per"></span></h3>
+              <div class="sub2">Valores acumulados no período. Passe o mouse para ver cada dia.</div>
+              <div id="po-ch-ev"></div><div class="po-dleg" id="po-lg-ev"></div>
+              <details><summary>Ver dados em tabela</summary><div class="po-tw" style="max-height:240px; overflow:auto;"><table class="po-t" id="po-tb-ev"><thead></thead><tbody></tbody></table></div></details>
+            </div>
+            <div class="po-dc"><h3>Andamento da obra</h3><div class="sub2">Avanço físico ponderado pelo valor de cada etapa.</div><div id="po-ch-gauge"></div></div>
+
+            <div class="po-dc s2"><h3>Despesas por período <span class="po-seg" id="po-sg-gr" role="group" aria-label="Agrupar por"><button type="button" data-g="dia" aria-pressed="false">Dia</button><button type="button" data-g="sem" aria-pressed="true">Semana</button><button type="button" data-g="mes" aria-pressed="false">Mês</button></span></h3>
+              <div class="sub2">Material, mão de obra e outros custos em cada período.</div>
+              <div id="po-ch-per"></div><div class="po-dleg" id="po-lg-per"></div>
+            </div>
+            <div class="po-dc"><h3>Composição do custo</h3><div class="sub2">Clique numa fatia para filtrar o painel.</div><div id="po-ch-comp"></div></div>
+
+            <div class="po-dc"><h3>Custo por etapa × meta</h3><div class="sub2">Barra = gasto · traço = meta de custo. Clique para filtrar.</div><div id="po-ch-et"></div></div>
+            <div class="po-dc"><h3>Físico × financeiro por etapa</h3><div class="sub2">% da etapa executada × % da meta de custo já gasta.</div><div id="po-ch-ff"></div>
+              <div class="po-dleg"><span><i style="background:#f2b705"></i>Executado</span><span><i style="background:#5b9bd9"></i>Meta gasta</span></div></div>
+            <div class="po-dc"><h3>Lucro projetado por etapa</h3><div class="sub2">Receita após impostos − custo projetado da etapa.</div><div id="po-ch-luc"></div></div>
+
+            <div class="po-dc s2"><h3>Rentabilidade do contrato</h3><div class="sub2">Da receita ao lucro: impostos, o que já foi gasto e o que ainda falta gastar.</div><div id="po-ch-wf"></div></div>
+            <div class="po-dc"><h3>Alertas da obra</h3><div class="sub2">Pontos de atenção calculados com os seus lançamentos.</div><div class="po-alerts" id="po-al"></div></div>
+
+            <div class="po-dc"><h3>Maiores fornecedores</h3><div class="sub2">Total pago no período e filtros escolhidos.</div><div id="po-ch-forn"></div></div>
+            <div class="po-dc"><h3>Materiais × mão de obra por etapa</h3><div class="sub2">Como o gasto de cada etapa se divide.</div><div id="po-ch-mx"></div></div>
+            <div class="po-dc"><h3>Últimos lançamentos</h3><div class="sub2">Os gastos mais recentes dentro dos filtros.</div>
+              <div class="po-tw"><table class="po-t" id="po-tb-ult"><thead><tr><th>Data</th><th>Descrição</th><th class="n">Valor</th></tr></thead><tbody></tbody></table></div></div>
+          </div>
+        </div>
+
+        <!-- ---------- aba: Lançamentos e controle ---------- -->
+        <div id="po-pane-ctrl" class="po-hidden">
+          <div class="po-kpis">
+            <div class="po-kpi"><div class="lab">Receita do contrato (+ aditivos)</div><div class="val" id="po-k-rec">—</div><div class="det" id="po-k-rec-d"></div></div>
+            <div class="po-kpi"><div class="lab">Gasto lançado</div><div class="val" id="po-k-gas">—</div><div class="det" id="po-k-gas-d"></div></div>
+            <div class="po-kpi"><div class="lab">Resultado projetado (após impostos)</div><div class="val" id="po-k-res">—</div><div class="det" id="po-k-res-d"></div></div>
+            <div class="po-kpi"><div class="lab">Caixa da obra (recebido − gasto)</div><div class="val" id="po-k-cx">—</div><div class="det" id="po-k-cx-d"></div></div>
+          </div>
+          <div class="po-kpis">
+            <div class="po-kpi"><div class="lab">Obra executada (avanço físico)</div><div class="big" id="po-f-exec">—</div><div class="po-pbar" title="barra = executado · traço = previsto para hoje"><i id="po-f-bar"></i><b id="po-f-mark"></b></div><div class="det" id="po-f-exec-d"></div></div>
+            <div class="po-kpi"><div class="lab">Previsto para hoje (cronograma)</div><div class="val" id="po-f-prev">—</div><div class="det" id="po-f-prev-d"></div></div>
+            <div class="po-kpi"><div class="lab">Valor executado (medição)</div><div class="val" id="po-f-med">—</div><div class="det" id="po-f-med-d"></div></div>
+            <div class="po-kpi"><div class="lab">Físico x financeiro</div><div class="val" id="po-f-fin">—</div><div class="det" id="po-f-fin-d"></div></div>
+          </div>
+
+          <section class="po-sec">
+            <div class="po-row"><div><h2>Avanço físico por etapa</h2><p class="lead" style="margin:0;">Registre o % concluído de cada etapa. O total da obra é ponderado pelo valor de cada etapa no contrato; o previsto vem das datas do cronograma, que você pode ajustar aqui.</p></div></div>
+            <form id="po-f-av" class="po-av-form">
+              <div><label for="po-a-data">Data</label><input id="po-a-data" type="date" required></div>
+              <div><label for="po-a-etapa">Etapa</label><select id="po-a-etapa" required></select></div>
+              <div style="grid-column:span 2; min-width:220px;"><label for="po-a-pct">% concluído da etapa</label><div class="po-pctin"><input id="po-a-pct" type="range" min="0" max="100" step="5" value="0"><input id="po-a-pctn" type="number" min="0" max="100" step="1" value="0" style="width:75px;" aria-label="Percentual"><output id="po-a-pcto">0%</output></div></div>
+              <div style="grid-column:1 / -1;"><label for="po-a-obs">Observação (opcional)</label><input id="po-a-obs" type="text" placeholder="ex.: alvenaria da parede oeste até a 10ª fiada"></div>
+              <div><button type="submit" class="po-btn gold" id="po-b-av">Registrar avanço</button></div>
+            </form>
+            <div id="po-a-ok" class="po-ok"></div>
+            <div class="po-tw"><table class="po-t" id="po-t-av"><thead><tr><th>Etapa</th><th class="n">Peso no contrato</th><th>Início previsto</th><th>Fim previsto</th><th class="n">Previsto hoje</th><th class="n">Executado</th><th>Executado x previsto</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
+            <div class="po-row" style="margin-top:10px;"><div class="small muted" id="po-av-nota"></div>
+              <div class="small" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">Deslocar todo o cronograma em <input id="po-shift" type="number" step="1" value="0" style="width:75px;" aria-label="Dias para deslocar"> dias <button type="button" class="po-btn ghost" id="po-b-shift">Aplicar</button></div></div>
+            <h2 style="margin-top:16px;">Curva S – previsto x executado x gasto</h2>
+            <div id="po-curva"></div>
+            <div class="po-legend"><span><i class="po-sw" style="background:#8a8a96"></i>Físico previsto</span><span><i class="po-sw" style="background:#f2b705"></i>Físico executado</span><span><i class="po-sw" style="background:#5b9bd9"></i>Financeiro: gasto acumulado / meta de custo</span><span><i class="po-sw" style="background:#e8e8ea; width:2px;"></i>Hoje</span></div>
+            <details class="lix" style="margin-top:12px;"><summary id="po-hist-sum">Histórico de avanços (0)</summary>
+              <div class="po-tw" style="margin-top:8px;"><table class="po-t" id="po-t-hist"><thead><tr><th>Data</th><th>Etapa</th><th class="n">% da etapa</th><th>Observação</th><th></th></tr></thead><tbody></tbody></table></div>
+            </details>
+          </section>
+
+          <section class="po-sec">
+            <h2>Gasto x meta x receita por etapa</h2>
+            <p class="lead">A barra cheia é o que já foi gasto; o contorno é a meta de custo; o traço claro é a receita da etapa (já com o desconto do contrato). Barra vermelha = etapa acima da meta.</p>
+            <div id="po-chart"></div>
+            <div class="po-legend"><span><i class="po-sw" style="background:#f2b705"></i>Gasto dentro da meta</span><span><i class="po-sw" style="background:#ef5b5b"></i>Gasto acima da meta</span><span><i class="po-sw" style="border:1.5px solid #8a8a96; background:transparent;"></i>Meta de custo</span><span><i class="po-sw" style="background:#e8e8ea; width:3px;"></i>Receita da etapa</span></div>
+          </section>
+
+          <section class="po-sec">
+            <div class="po-row"><div><h2>Resultado por etapa</h2><p class="lead" style="margin:0;">Etapa em andamento projeta o maior valor entre gasto e meta; marque "concluída" para usar só o gasto real. Meta e receita podem ser corrigidas direto na tabela.</p></div>
+              <div class="small" style="display:flex; align-items:center; gap:6px;">Impostos sobre a receita: <input id="po-imp" class="inl" type="number" step="0.1" min="0" style="width:75px;"> %</div></div>
+            <div class="po-tw"><table class="po-t" id="po-t-etapas"><thead><tr><th>Etapa</th><th class="n">Receita (R$)</th><th class="n">Meta de custo (R$)</th><th class="n">Gasto (R$)</th><th>Uso da meta</th><th class="n">Resultado projetado (R$)</th><th>Concluída</th></tr></thead><tbody></tbody></table></div>
+          </section>
+
+          <div class="po-two">
+            <section class="po-sec">
+              <h2>Lançar gasto</h2>
+              <p class="lead">Material, mão de obra, serviço, locação ou outros, sempre ligado a uma etapa.</p>
+              <form id="po-f-gasto" class="po-form">
+                <div><label for="po-g-data">Data</label><input id="po-g-data" type="date" required></div>
+                <div><label for="po-g-etapa">Etapa</label><select id="po-g-etapa" required></select></div>
+                <div><label for="po-g-tipo">Tipo</label><select id="po-g-tipo"><option>Material</option><option>Mão de obra</option><option>Serviço terceirizado</option><option>Locação</option><option>Frete</option><option>Outros</option></select></div>
+                <div style="grid-column:1 / -1;"><label for="po-g-desc">Descrição</label><input id="po-g-desc" type="text" placeholder="ex.: 22 sc cimento CP IV" required></div>
+                <div><label for="po-g-forn">Fornecedor / pessoa</label><input id="po-g-forn" type="text" list="po-forn-list"><datalist id="po-forn-list"></datalist></div>
+                <div><label for="po-g-valor">Valor (R$)</label><input id="po-g-valor" type="text" inputmode="decimal" placeholder="0,00" required></div>
+                <div><button type="submit" class="po-btn gold" id="po-b-gasto">Lançar gasto</button></div>
+              </form>
+              <div id="po-g-ok" class="po-ok"></div>
+            </section>
+            <section class="po-sec">
+              <h2>Recebimentos e aditivos</h2>
+              <p class="lead">Parcelas do contrato e aditivos (serviço fora do contrato). Um aditivo soma à receita da obra.</p>
+              <form id="po-f-rec" class="po-form">
+                <div><label for="po-r-data">Data</label><input id="po-r-data" type="date" required></div>
+                <div><label for="po-r-tipo">Tipo</label><select id="po-r-tipo"><option>Parcela do contrato</option><option>Aditivo</option></select></div>
+                <div><label for="po-r-status">Situação</label><select id="po-r-status"><option>Recebido</option><option>A receber</option></select></div>
+                <div style="grid-column:1 / -1;"><label for="po-r-desc">Descrição</label><input id="po-r-desc" type="text" placeholder="ex.: 1ª parcela – entrada 50%" required></div>
+                <div><label for="po-r-valor">Valor (R$)</label><input id="po-r-valor" type="text" inputmode="decimal" placeholder="0,00" required></div>
+                <div><button type="submit" class="po-btn gold" id="po-b-rec">Lançar</button></div>
+              </form>
+              <div id="po-r-ok" class="po-ok"></div>
+              <div class="po-tw" style="margin-top:10px;"><table class="po-t" id="po-t-rec"><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Situação</th><th class="n">Valor (R$)</th><th></th></tr></thead><tbody></tbody></table></div>
+            </section>
+          </div>
+
+          <section class="po-sec">
+            <div class="po-row"><h2>Lançamentos de gasto</h2>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><select id="po-filtro" style="width:auto;"></select><button class="po-btn ghost" id="po-b-csv" type="button">Copiar CSV</button></div></div>
+            <div class="po-tw"><table class="po-t" id="po-t-gastos"><thead><tr><th>Data</th><th>Etapa</th><th>Tipo</th><th>Descrição</th><th>Fornecedor</th><th class="n">Valor (R$)</th><th></th></tr></thead><tbody></tbody></table></div>
+            <div id="po-g-tot" class="small muted" style="margin-top:8px;"></div>
+          </section>
+
+          <section class="po-sec" id="po-sec-almox">
+            <h2>Materiais do almoxarifado enviados para esta obra</h2>
+            <p class="lead">Saídas do estoque e cautelas lançadas para o projeto vinculado a esta obra (somente leitura, vem da aba Estoque e Cautelas).</p>
+            <div class="po-tw"><table class="po-t" id="po-t-almox"><thead><tr><th>Data</th><th>Item</th><th class="n">Qtd.</th><th>Origem</th><th>Responsável</th></tr></thead><tbody></tbody></table></div>
+          </section>
+
+          <section class="po-sec">
+            <div class="po-row"><div><h2>Segurança dos lançamentos</h2>
+              <p class="lead" style="margin:0;">Tudo fica salvo no banco de dados do sistema. A cada lançamento o painel grava também uma cópia de segurança completa do dia, e o que for apagado vai para a lixeira, de onde pode ser restaurado.</p></div></div>
+            <div class="po-bkp"><span class="small muted" id="po-bk-info">Cópias de segurança: carregando…</span>
+              <button class="po-btn ghost" type="button" id="po-b-bkp-dl">Baixar backup (.json)</button>
+              <button class="po-btn ghost" type="button" id="po-b-csv-dl">Baixar planilha (.csv)</button>
+              <button class="po-btn ghost" type="button" id="po-b-bkp-now">Salvar cópia agora</button></div>
+            <details class="lix" style="margin-top:12px;"><summary id="po-lix-sum">Lixeira (0)</summary>
+              <div class="po-tw" style="margin-top:8px;"><table class="po-t" id="po-t-lix"><thead><tr><th>Apagado em</th><th>Tipo</th><th>Data</th><th>Descrição</th><th class="n">Valor (R$)</th><th></th></tr></thead><tbody></tbody></table></div>
+            </details>
+          </section>
+          <p class="small muted" id="po-rodape"></p>
+        </div>
+
+        <!-- ---------- aba: Equipe e estrutura ---------- -->
+        <div id="po-pane-org" class="po-hidden">
+          <section class="po-sec">
+            <div class="po-row"><div><h2>Estrutura organizacional da obra</h2><p class="lead" style="margin:0;">Quem responde por quem nesta obra. Cadastre as funções e ligue cada uma ao seu superior.</p></div>
+              <button class="po-btn gold" id="po-org-add" data-cap="paineis">+ Adicionar pessoa / função</button></div>
+            <div class="po-org" id="po-org-tree"></div>
+          </section>
+          <section class="po-sec">
+            <h2>Equipe da obra</h2>
+            <div class="po-tw"><table class="po-t" id="po-t-org"><thead><tr><th>Função</th><th>Nome</th><th>Responde a</th><th>Telefone</th><th></th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
+      </div>
+      <div id="po-tip"></div>
     </section>
 
     <!-- ============ CONFIGURAÇÕES ============ -->
@@ -1632,6 +2019,82 @@
   </div>
 </div>
 
+
+<!-- ============ Modal: criar / editar obra (Painel de Obras) ============ -->
+<div class="overlay" id="poObraOverlay" hidden>
+  <div class="modal modal-wide">
+    <div class="modal-head"><h2 id="poObraTitulo">Nova obra</h2><span class="modal-tag" id="poObraTag">Painel de Obras</span></div>
+    <div class="modal-intro" id="poObraIntro">Cadastre a obra e as etapas do contrato. A receita de cada etapa dá o peso dela no avanço físico; a meta de custo é o teto de gasto planejado.</div>
+
+    <div class="form-section-title">1. Dados da obra</div>
+    <div class="form-grid">
+      <div class="field span2"><label>Nome da obra <span class="req">*</span></label><input id="poO-nome" placeholder="Ex: Sítio Castro"></div>
+      <div class="field"><label>Nº do contrato</label><input id="poO-contrato" placeholder="Ex: 018"></div>
+      <div class="field"><label>Impostos sobre a receita (%)</label><input id="poO-imp" type="number" step="0.1" min="0" max="40" value="6"></div>
+      <div class="field span2"><label>Cliente / contratante</label><input id="poO-cliente" placeholder="Ex: Família Castro"></div>
+      <div class="field span2"><label>Vincular a um projeto do sistema (opcional)</label><select id="poO-projeto"></select></div>
+      <div class="field span4"><label>Descrição do serviço</label><input id="poO-desc" placeholder="Ex: Ampliação lavanderia + banheiro e reforma da cozinha"></div>
+      <div class="field span2"><label>Endereço / local</label><input id="poO-end" placeholder="Rua, bairro, cidade"></div>
+      <div class="field span2" id="poO-status-wrap"><label>Situação da obra</label>
+        <select id="poO-status"><option value="ativa">Em andamento</option><option value="concluida">Concluída</option><option value="arquivada">Arquivada</option></select></div>
+    </div>
+
+    <div class="form-section-title">2. Etapas do contrato (cronograma e valores)</div>
+    <div class="po-tpl" id="poO-tpls">
+      <span class="muted" style="align-self:center; font-size:12.5px;">Começar com um modelo:</span>
+      <button type="button" class="btn-secondary btn-sm" data-po-tpl="residencial">Obra residencial</button>
+      <button type="button" class="btn-secondary btn-sm" data-po-tpl="reforma">Reforma / ampliação</button>
+      <button type="button" class="btn-secondary btn-sm" data-po-tpl="topografia">Topografia / projeto</button>
+      <button type="button" class="btn-secondary btn-sm" data-po-tpl="vazio">Em branco</button>
+    </div>
+    <div class="ct-itens-wrap">
+      <table class="ct-itens-table po-et-table">
+        <thead><tr><th>#</th><th>Etapa</th><th style="width:140px;" class="num">Receita (R$)</th><th style="width:140px;" class="num">Meta de custo (R$)</th><th style="width:150px;">Início previsto</th><th style="width:150px;">Fim previsto</th><th></th></tr></thead>
+        <tbody id="poO-etapas"></tbody>
+      </table>
+    </div>
+    <div class="ct-total-bar"><span id="poO-tot"></span><button type="button" class="btn-secondary btn-sm" id="poO-add-et">+ Adicionar etapa</button></div>
+    <div class="field-hint" style="margin-top:6px;">A etapa "Aditivos" é criada automaticamente: ela soma os aditivos lançados em Recebimentos. Receita e meta também podem ser ajustadas depois, direto no painel.</div>
+
+    <div class="form-section-title">3. Dias sem trabalho (opcional)</div>
+    <div class="field"><label>Feriados locais e recessos desta obra</label>
+      <input id="poO-naouteis" placeholder="Ex: 04/01/2027, 18/06/2027">
+      <label class="check-row" style="margin-top:8px;"><input type="checkbox" id="poO-recesso" checked> Considerar o recesso de fim de ano (24/12 a 01/01) como dias sem trabalho</label>
+      <div class="field-hint">Sábados, domingos e feriados nacionais já são descontados automaticamente no cálculo do previsto. Separe por vírgula; use "a" para períodos.</div></div>
+
+    <div id="poO-import-wrap">
+      <div class="form-section-title">4. Importar um painel antigo (opcional)</div>
+      <div class="field"><label>Arquivo de backup do painel antigo (.json) — ex.: o backup baixado no painel do Sítio Castro</label>
+        <input type="file" id="poO-import" accept=".json,application/json">
+        <div class="field-hint" id="poO-import-info">Traz as etapas (com valores e datas), os gastos, os recebimentos e o histórico de avanços.</div></div>
+    </div>
+
+    <div class="modal-actions" style="flex-wrap:wrap;">
+      <button class="btn-danger" id="poO-excluir" style="margin-right:auto;">Excluir obra</button>
+      <button class="btn-secondary" id="poO-cancel">Cancelar</button>
+      <button class="btn-primary" id="poO-save">Criar painel da obra</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Modal: pessoa / função da equipe da obra ============ -->
+<div class="overlay" id="poOrgOverlay" hidden>
+  <div class="modal modal-md">
+    <h2 id="poOrgTitulo">Adicionar à equipe da obra</h2>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="field"><label>Função <span class="req">*</span></label><input id="poG-funcao" list="poG-funcoes" placeholder="Ex: Engenheiro responsável"><datalist id="poG-funcoes"></datalist></div>
+      <div class="field"><label>Nome <span class="req">*</span></label><input id="poG-nome" list="poG-nomes" placeholder="Nome da pessoa ou equipe"><datalist id="poG-nomes"></datalist></div>
+      <div class="field"><label>Responde a</label><select id="poG-sup"></select></div>
+      <div class="field"><label>Telefone</label><input id="poG-tel" placeholder="(69) 90000-0000"></div>
+    </div>
+    <div class="modal-actions" style="flex-wrap:wrap;">
+      <button class="btn-danger" id="poG-del" style="margin-right:auto;">Remover</button>
+      <button class="btn-secondary" id="poG-cancel">Cancelar</button>
+      <button class="btn-primary" id="poG-save">Salvar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1765,6 +2228,7 @@
     try{ localStorage.setItem(lsKey(col), JSON.stringify(map)); }
     catch(e){ toast('O armazenamento deste navegador está cheio. Remova fotos ou use o modo nuvem.'); return false; }
     var lista = objValues(map);
+    poLocalNotify(col, map);
     (localListeners[col] || []).slice().forEach(function(cb){ setTimeout(function(){ cb(lista); }, 0); });
     return true;
   }
@@ -3814,14 +4278,16 @@
 
   /* ---------- perfis de acesso ---------- */
   var PERFIS = {
-    admin:      {label: 'Administrador',       views: ['dashboard','projetos','cronograma','obras','materiais','cautelas','financeiro','documentos','mapa','usuarios','config'], caps: ['projetos','docs','almox','cautela','financeiro','config','usuarios','cancelar']},
+    admin:      {label: 'Administrador',       views: ['dashboard','projetos','cronograma','obras','paineis','materiais','cautelas','financeiro','documentos','mapa','usuarios','config'], caps: ['projetos','paineis','excluirObra','docs','almox','cautela','financeiro','config','usuarios','cancelar']},
     almoxarife: {label: 'Almoxarife',          views: ['dashboard','materiais','cautelas','documentos','mapa'], caps: ['docs','almox','cautela']},
-    tecnico:    {label: 'Técnico / Engenharia', views: ['dashboard','projetos','cronograma','obras','materiais','cautelas','documentos','mapa'], caps: ['projetos','docs']},
+    tecnico:    {label: 'Técnico / Engenharia', views: ['dashboard','projetos','cronograma','obras','paineis','materiais','cautelas','documentos','mapa'], caps: ['projetos','paineis','docs']},
     consulta:   {label: 'Somente consulta',     views: ['dashboard','projetos','cronograma','materiais','cautelas','mapa'], caps: []}
   };
   var PERM_TABELA = [
     ['Ver dashboard, estoque e cautelas', 'all'],
     ['Projetos, cronograma, obras/RDO (editar)', 'projetos'],
+    ['Painel de Obras: criar obras e lançar gastos/avanços', 'paineis'],
+    ['Excluir uma obra do Painel de Obras', 'excluirObra'],
     ['Documentos (adicionar/excluir)', 'docs'],
     ['Cadastrar itens, entradas e almoxarifados', 'almox'],
     ['Emitir cautela e registrar devolução', 'cautela'],
@@ -4149,6 +4615,8 @@
   function encerrarSessao(){
     pararAssinaturas();
     fecharTodosNovos();
+    poFechar(true); state.obras = [];
+    document.getElementById('po-painel').classList.add('po-hidden'); document.getElementById('po-lista').classList.remove('po-hidden');
     closeModal(); closeLancModal(); closeDrawer(); closeRdoModal(); closeDocModal(); closeMatModal(); closeMovModal(); closeAlmoxModal();
     state.usuario = null; state.currentUser = null;
     state.projetos = []; state.lancamentos = []; state.rdos = []; state.pendencias = []; state.documentos = [];
@@ -4195,6 +4663,12 @@
       state.colaboradores = list.filter(function(c){ return c && c.nome; }).sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
       renderCautelas();
     });
+    if(podeVer('paineis')){
+      dbSub('obras', function(list){
+        state.obras = list.filter(function(o){ return o && o.nome; });
+        if(!PO.id) renderPaineis();
+      });
+    } else { state.obras = []; }
     if(pode('usuarios')){
       var avisou = false;
       dbSub('usuarios', function(list){
@@ -5038,7 +5512,7 @@
   }
 
   function fecharTodosNovos(){
-    ['ctDetalheOverlay', 'ctModalOverlay', 'devModalOverlay', 'colabModalOverlay', 'userModalOverlay', 'senhaModalOverlay'].forEach(function(id){ setOverlayVisible(id, false); });
+    ['ctDetalheOverlay', 'ctModalOverlay', 'devModalOverlay', 'colabModalOverlay', 'userModalOverlay', 'senhaModalOverlay', 'poObraOverlay', 'poOrgOverlay'].forEach(function(id){ setOverlayVisible(id, false); });
   }
 
   /* =====================================================================
@@ -5354,11 +5828,1197 @@
 
     // empresa
     on('cfgEmpresaSalvar', 'click', salvarEmpresa);
+    poWireAll();
     on('cfgTermoPadrao', 'click', function(){ setVal('cfgTermo', TERMO_PADRAO); toast('Texto padrão restaurado — clique em Salvar para aplicar.'); });
 
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){ fecharDetalhe(); fecharUserModal(); fecharSenhaModal(); fecharColabModal(); }
+      if(e.key === 'Escape'){ fecharDetalhe(); fecharUserModal(); fecharSenhaModal(); fecharColabModal(); setOverlayVisible('poOrgOverlay', false); }
     });
+  }
+
+
+  /* =====================================================================
+     PAINEL DE OBRAS — núcleo (dados, cálculo e aba "Lançamentos e controle")
+     Mesmo funcionamento do painel do Sítio Castro, agora com várias obras:
+       obras/{obraId}                → dados da obra, etapas, impostos, equipe, resumo
+       obras/{obraId}/gastos         → lançamentos de gasto
+       obras/{obraId}/receitas       → parcelas e aditivos
+       obras/{obraId}/avancos        → avanço físico por etapa
+       obras/{obraId}/lixeira        → itens apagados (restauráveis)
+       obras/{obraId}/backups        → cópia de segurança diária
+     ===================================================================== */
+  state.obras = [];
+  var PO = { id: null, base: null, cfg: null, gastos: [], receitas: [], avancos: [], lixeira: [], backups: [],
+    unsubs: [], loaded: {}, writeChain: Promise.resolve(), lastSave: null, bkTimer: null, resTimer: null, tab: 'dash', resumoChecado: false };
+  function $po(id){ return document.getElementById('po-' + id); }
+  function poPode(){ return pode('paineis'); }
+
+  /* ---------- acesso a dados (Firestore real no modo nuvem; equivalente local no modo local) ---------- */
+  var poLocalSubs = {};
+  function poLocalNotify(col, map){
+    (poLocalSubs[col] || []).slice().forEach(function(fn){ setTimeout(function(){ fn(map); }, 0); });
+  }
+  function poNovoId(){ var s = '', a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; for(var i = 0; i < 20; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  function poSnapDoc(id, o){ return { id: id, exists: !!o, data: function(){ return o ? JSON.parse(JSON.stringify(o)) : undefined; }, metadata: { fromCache: false } }; }
+  function poSnapCol(map){
+    var docs = Object.keys(map || {}).map(function(k){ return poSnapDoc(k, map[k]); });
+    return { docs: docs, forEach: function(f){ docs.forEach(f); }, metadata: { fromCache: false } };
+  }
+  function poSubLocal(col, fn){ (poLocalSubs[col] = poLocalSubs[col] || []).push(fn); return function(){ poLocalSubs[col] = (poLocalSubs[col] || []).filter(function(x){ return x !== fn; }); }; }
+  var poLocalDB = {
+    doc: function(path){
+      var p = path.split('/'); var id = p.pop(); var col = p.join('/');
+      return {
+        get: function(){ return Promise.resolve(poSnapDoc(id, lsLoad(col)[id])); },
+        set: function(o){ var m = lsLoad(col); m[id] = limparObj(o); return lsSave(col, m) ? Promise.resolve() : Promise.reject({code: 'quota_exceeded'}); },
+        update: function(o){ var m = lsLoad(col); if(!m[id]) return Promise.reject({code: 'not-found'}); m[id] = Object.assign(m[id], limparObj(o)); return lsSave(col, m) ? Promise.resolve() : Promise.reject({code: 'quota_exceeded'}); },
+        delete: function(){ var m = lsLoad(col); delete m[id]; lsSave(col, m); return Promise.resolve(); },
+        onSnapshot: function(ok){ var fn = function(map){ ok(poSnapDoc(id, map[id])); }; fn(lsLoad(col)); return poSubLocal(col, fn); }
+      };
+    },
+    collection: function(col){
+      return {
+        add: function(o){ var id = poNovoId(); var m = lsLoad(col); m[id] = limparObj(o); return lsSave(col, m) ? Promise.resolve({id: id}) : Promise.reject({code: 'quota_exceeded'}); },
+        get: function(){ return Promise.resolve(poSnapCol(lsLoad(col))); },
+        onSnapshot: function(ok){ var fn = function(map){ ok(poSnapCol(map)); }; fn(lsLoad(col)); return poSubLocal(col, fn); }
+      };
+    }
+  };
+  function poDB(){ return MODO === 'firebase' ? db : poLocalDB; }
+
+  /* ---------- utilidades (iguais ao painel original) ---------- */
+  var poFmt = function(v){ return (v < 0 ? '-' : '') + 'R$ ' + Math.abs(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var poFmt0 = function(v){ return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+  var poParseBR = function(s){ if(typeof s === 'number') return s; s = String(s || '').trim().replace(/[R$\s]/g, ''); if(s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); var v = parseFloat(s); return isFinite(v) ? v : NaN; };
+  var poDbr = function(s){ return s ? String(s).split('-').reverse().join('/') : ''; };
+  var poHhmm = function(d){ return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  var poOkd = function(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && +s.slice(0, 4) >= 2000 && +s.slice(0, 4) <= 2100; };
+  var poDn = function(s){ return Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5); };
+  var poDs = function(n){ return new Date(n * 864e5).toISOString().slice(0, 10); };
+  var poPct = function(v){ return v == null ? '—' : (v * 100).toFixed(1).replace('.', ',') + '%'; };
+
+  /* ---------- dias úteis: seg–sex, sem feriados nacionais, recesso e dias da obra ---------- */
+  var poFeriadosCache = {};
+  function poPascoa(y){ var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mes - 1, dia) / 864e5; }
+  function poFeriadosAno(y){
+    if(poFeriadosCache[y]) return poFeriadosCache[y];
+    var s = new Set(['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '11-20', '12-25'].map(function(md){ return y + '-' + md; }));
+    s.add(poDs(poPascoa(y) - 2)); // Sexta-feira Santa
+    return (poFeriadosCache[y] = s);
+  }
+  var poNonWork = new Set(); var poNonWorkKey = '';
+  function poAtualizarNaoUteis(){
+    var cfg = PO.cfg || {};
+    var key = JSON.stringify([cfg.naoUteis || [], cfg.recesso !== false]);
+    if(key === poNonWorkKey) return;
+    poNonWorkKey = key; poNonWork = new Set(cfg.naoUteis || []);
+    if(cfg.recesso !== false){ for(var y = 2020; y <= 2035; y++){ for(var n = poDn(y + '-12-24'); n <= poDn((y + 1) + '-01-01'); n++) poNonWork.add(poDs(n)); } }
+  }
+  var poWork = function(n){ var d = new Date(n * 864e5); var w = d.getUTCDay(); if(w === 0 || w === 6) return false; var s = poDs(n); return !poNonWork.has(s) && !poFeriadosAno(d.getUTCFullYear()).has(s); };
+  var poNwd = function(a, b){ var c = 0; for(var n = a; n <= b; n++) if(poWork(n)) c++; return c; };
+
+  /* ---------- cálculo (idêntico ao painel original) ---------- */
+  function poEtapas(){ return (PO.cfg && Array.isArray(PO.cfg.etapas)) ? PO.cfg.etapas : []; }
+  function poCompute(){
+    var p = (PO.cfg && typeof PO.cfg.impostosPct === 'number') ? PO.cfg.impostosPct / 100 : 0.06;
+    var adit = PO.receitas.filter(function(r){ return r.tipo === 'Aditivo'; }).reduce(function(s, r){ return s + (+r.valor || 0); }, 0);
+    var rows = poEtapas().map(function(e){
+      var receita = e.id === 'aditivos' ? adit : (+e.receita || 0);
+      var meta = +e.orcado || 0;
+      var gasto = PO.gastos.filter(function(g){ return g.etapa === e.id; }).reduce(function(s, g){ return s + (+g.valor || 0); }, 0);
+      var custoProj = e.concluida ? gasto : Math.max(gasto, meta);
+      var res = receita * (1 - p) - custoProj;
+      return {e: e, receita: receita, meta: meta, gasto: gasto, custoProj: custoProj, res: res, uso: meta > 0 ? gasto / meta : (gasto > 0 ? Infinity : 0)};
+    });
+    var outros = PO.gastos.filter(function(g){ return !poEtapas().some(function(e){ return e.id === g.etapa; }); }).reduce(function(s, g){ return s + (+g.valor || 0); }, 0);
+    var receitaTot = rows.reduce(function(s, r){ return s + r.receita; }, 0);
+    var gastoTot = rows.reduce(function(s, r){ return s + r.gasto; }, 0) + outros;
+    var metaTot = rows.reduce(function(s, r){ return s + r.meta; }, 0);
+    var resTot = rows.reduce(function(s, r){ return s + r.res; }, 0) - outros;
+    var recebido = PO.receitas.filter(function(r){ return r.status === 'Recebido'; }).reduce(function(s, r){ return s + (+r.valor || 0); }, 0);
+    var aReceber = PO.receitas.filter(function(r){ return r.status !== 'Recebido'; }).reduce(function(s, r){ return s + (+r.valor || 0); }, 0);
+    return {p: p, rows: rows, receitaTot: receitaTot, gastoTot: gastoTot, metaTot: metaTot, resTot: resTot, recebido: recebido, aReceber: aReceber, adit: adit, outros: outros};
+  }
+  function poPlannedAt(e, d){ if(!poOkd(e.ini) || !poOkd(e.fim)) return null; var a = poDn(e.ini), b = poDn(e.fim), x = poDn(d); if(x < a) return 0; if(x >= b) return 1; var t = poNwd(a, b) || 1; return Math.min(1, poNwd(a, x) / t); }
+  function poExecAt(eid, d){ var best = null; PO.avancos.forEach(function(a){ if(a.etapa !== eid || !poOkd(a.data) || a.data > d) return; if(!best || a.data > best.data || (a.data === best.data && (a.criado || '') > (best.criado || ''))) best = a; }); return best ? Math.min(1, Math.max(0, (+best.pct || 0) / 100)) : 0; }
+  var poPeso = function(e){ return e.id === 'aditivos' ? 0 : (+e.receita || 0); };
+  function poFisico(d){
+    var es = poEtapas().filter(function(e){ return poPeso(e) > 0; }); var W = es.reduce(function(s, e){ return s + poPeso(e); }, 0) || 1;
+    var ex = 0, pl = 0, plW = 0;
+    es.forEach(function(e){ ex += poPeso(e) * poExecAt(e.id, d); var p = poPlannedAt(e, d); if(p != null){ pl += poPeso(e) * p; plW += poPeso(e); } });
+    return { exec: ex / W, prev: plW ? pl / W : null, valor: ex, W: W };
+  }
+  function poSitu(ex, pl){ if(ex >= 0.999) return ['Concluída', 'done']; if(pl == null) return ['Sem datas', 'idle']; if(ex === 0 && pl === 0) return ['Não iniciada', 'idle']; if(ex + 0.05 < pl) return ['Atrasada', 'late']; if(ex > pl + 0.05) return ['Adiantada', 'ahead']; return ['No prazo', 'ok']; }
+  var poNomeEtapa = function(id){ return (poEtapas().find(function(e){ return e.id === id; }) || {}).nome || id || '—'; };
+
+  /* ---------- gravação (fila, status online, backup diário e resumo da obra) ---------- */
+  function poNet(st, txt){ var n = $po('net'); if(!n) return; n.className = 'po-net ' + st; n.querySelector('span').textContent = txt; }
+  function poNote(txt, err){ var m = $po('msg'); m.innerHTML = ''; if(!txt) return; var d = document.createElement('div'); d.className = 'po-note' + (err ? ' err' : ''); d.textContent = txt; m.appendChild(d); }
+  function poShowErr(e){
+    var code = e && e.code;
+    if(code === 'permission-denied'){ poNote('Seu perfil não tem permissão para alterar este painel (ou as regras do Firestore estão desatualizadas).', true); }
+    else if(code === 'quota_exceeded' || code === 'resource-exhausted'){ poNote('Limite de armazenamento atingido. Apague lançamentos antigos ou fale com o administrador.', true); }
+    else { poNote('Não foi possível salvar agora (' + (code || 'erro') + '). Tente de novo em instantes.', true); }
+  }
+  function poQueue(fn, opts){
+    if(!poPode()){ toast('Seu perfil não permite alterar o Painel de Obras.'); return Promise.resolve(); }
+    var obraId = PO.id;
+    poNet('on saving', 'Salvando…');
+    return (PO.writeChain = PO.writeChain.then(fn).then(function(){
+      if(PO.id !== obraId) return;
+      PO.lastSave = new Date(); poNet('on', 'Online · salvo às ' + poHhmm(PO.lastSave));
+      if(!(opts && opts.noBackup)) poScheduleBackup();
+      if(!(opts && opts.noResumo)) poScheduleResumo();
+    }).catch(function(e){ console.error(e); poNet('off', 'Não salvou – verifique a conexão'); poShowErr(e); }));
+  }
+  function poSnapshot(){
+    var strip = function(x){ var o = Object.assign({}, x); o.id = o._id; delete o._id; return o; };
+    var cfg = PO.cfg ? JSON.parse(JSON.stringify(PO.cfg)) : null;
+    if(cfg) delete cfg.resumo;
+    return { quando: new Date().toISOString(), config: cfg,
+      gastos: PO.gastos.map(strip), receitas: PO.receitas.map(strip), avancos: PO.avancos.map(strip),
+      totais: { gastos: Math.round(PO.gastos.reduce(function(s, g){ return s + (+g.valor || 0); }, 0) * 100) / 100, recebido: Math.round(PO.receitas.filter(function(r){ return r.status === 'Recebido'; }).reduce(function(s, r){ return s + (+r.valor || 0); }, 0) * 100) / 100 } };
+  }
+  function poScheduleBackup(){
+    clearTimeout(PO.bkTimer);
+    var base = PO.base;
+    PO.bkTimer = setTimeout(function(){
+      if(!base || base !== PO.base || !poPode()) return;
+      var snap = poSnapshot();
+      if(JSON.stringify(snap).length > 900000){ poNote('A cópia de segurança diária ficou grande demais para o banco; use "Baixar backup (.json)" para guardar.', true); return; }
+      poQueue(function(){ return poDB().doc(base + '/backups/' + hojeISO()).set(Object.assign({origem: 'automática (após lançamento)'}, snap)); }, {noBackup: true, noResumo: true});
+    }, 2500);
+  }
+  function poCalcResumo(){
+    var c = poCompute(), f = poFisico(hojeISO()), sg = poSitu(f.exec, f.prev);
+    var fims = poEtapas().map(function(e){ return e.fim; }).filter(poOkd).sort(), inis = poEtapas().map(function(e){ return e.ini; }).filter(poOkd).sort();
+    return { receita: Math.round(c.receitaTot * 100) / 100, gasto: Math.round(c.gastoTot * 100) / 100, meta: Math.round(c.metaTot * 100) / 100,
+      lucro: Math.round(c.resTot * 100) / 100, recebido: Math.round(c.recebido * 100) / 100, exec: Math.round(f.exec * 1000) / 1000,
+      prev: f.prev == null ? null : Math.round(f.prev * 1000) / 1000, situacao: sg[0], situacaoCls: sg[1],
+      inicio: inis[0] || null, fim: fims.length ? fims[fims.length - 1] : null, nGastos: PO.gastos.length,
+      atualizadoEm: todayISO(), atualizadoPor: state.currentUser || '' };
+  }
+  function poGravarResumo(){
+    PO.resPend = false; clearTimeout(PO.resTimer);
+    if(!PO.base || !PO.cfg || !poPode()) return;
+    var base = PO.base, r = poCalcResumo();
+    var o = state.obras.find(function(x){ return x.id === PO.id; }); if(o) o.resumo = r; // a lista já mostra o valor novo
+    poDB().doc(base).update({resumo: r}).catch(function(e){ console.error('resumo', e); });
+  }
+  function poScheduleResumo(){
+    clearTimeout(PO.resTimer); PO.resPend = true;
+    PO.resTimer = setTimeout(poGravarResumo, 1500);
+  }
+
+  /* ---------- abrir / fechar o painel de uma obra ---------- */
+  function poAbrir(id){
+    var obra = state.obras.find(function(o){ return o.id === id; });
+    if(!obra){ toast('Obra não encontrada.'); return; }
+    poFechar(true);
+    PO.id = id; PO.base = 'obras/' + id; PO.cfg = obra; PO.gastos = []; PO.receitas = []; PO.avancos = []; PO.lixeira = []; PO.backups = [];
+    PO.loaded = {}; PO.lastSave = null; PO.resumoChecado = false; poDF.et = ''; poDF.tp = '';
+    $po('lista').classList.add('po-hidden'); $po('painel').classList.remove('po-hidden');
+    poNote(''); poNet('', 'Conectando…');
+    ['a-ok', 'g-ok', 'r-ok'].forEach(function(k){ $po(k).textContent = ''; });
+    var D = poDB(), base = PO.base;
+    var onErr = function(e){ console.error(e); poNet('off', 'Sem conexão com o banco'); poNote('Os dados não puderam ser carregados (' + (e && e.code || 'erro') + '). Recarregue a página.', true); };
+    var pronto = function(){ if(PO.loaded.cfg && PO.loaded.g && PO.loaded.r && PO.loaded.a){ if(!PO.lastSave) poNet('on', MODO === 'firebase' ? 'Online · dados sincronizados' : 'Dados deste computador'); poChecarResumo(); } };
+    PO.unsubs.push(D.doc(base).onSnapshot(function(s){
+      if(base !== PO.base) return;
+      if(!s.exists){ poNote('Esta obra foi excluída.', true); poFechar(); return; }
+      var d = s.data(); d.id = id; PO.cfg = d; PO.loaded.cfg = true; pronto(); poRender();
+    }, onErr));
+    [['gastos', 'g'], ['receitas', 'r'], ['avancos', 'a'], ['lixeira', 'l'], ['backups', 'b']].forEach(function(par){
+      PO.unsubs.push(D.collection(base + '/' + par[0]).onSnapshot(function(s){
+        if(base !== PO.base) return;
+        PO[par[0]] = s.docs.map(function(x){ return Object.assign({_id: x.id}, x.data()); });
+        PO.loaded[par[1]] = true; pronto();
+        if(par[0] === 'lixeira') poRenderLix(); else if(par[0] === 'backups') poRenderBk(); else poRender();
+      }, par[1] === 'l' || par[1] === 'b' ? function(){} : onErr));
+    });
+    try{ sessionStorage.setItem('nf_po_aberta', id); }catch(e){}
+    poShowTab(PO.tab || 'dash');
+    poRender();
+  }
+  function poFechar(semRender){
+    if(PO.resPend) poGravarResumo(); // não perde o resumo de quem sai logo após lançar
+    PO.unsubs.forEach(function(u){ try{ u(); }catch(e){} });
+    PO.unsubs = []; PO.id = null; PO.base = null; PO.cfg = null;
+    clearTimeout(PO.bkTimer); clearTimeout(PO.resTimer);
+    try{ sessionStorage.removeItem('nf_po_aberta'); }catch(e){}
+    if(semRender) return;
+    $po('painel').classList.add('po-hidden'); $po('lista').classList.remove('po-hidden');
+    poTipHide();
+    renderPaineis();
+  }
+  function poChecarResumo(){
+    if(PO.resumoChecado || !PO.cfg || !poPode()) return;
+    PO.resumoChecado = true;
+    var r = poCalcResumo(), a = PO.cfg.resumo || {};
+    if(a.gasto !== r.gasto || a.receita !== r.receita || a.exec !== r.exec || a.prev !== r.prev || a.lucro !== r.lucro || a.situacao !== r.situacao) poScheduleResumo();
+  }
+
+  /* ---------- render geral do painel ---------- */
+  function poRender(){
+    if(!PO.cfg) return;
+    poAtualizarNaoUteis();
+    var c = poCompute(), cfg = PO.cfg;
+    var hasCfg = poEtapas().length > 0;
+    $po('nome').textContent = cfg.nome || '—';
+    $po('sub').textContent = [cfg.cliente, cfg.contrato ? 'Contrato Nº ' + cfg.contrato : '', cfg.descricao].filter(Boolean).join(' · ') || 'Sem descrição';
+    $po('imp').value = typeof cfg.impostosPct === 'number' ? cfg.impostosPct : '';
+    $po('k-rec').textContent = hasCfg ? poFmt(c.receitaTot) : '—';
+    $po('k-rec-d').textContent = c.adit > 0 ? 'inclui ' + poFmt(c.adit) + ' de aditivos' : 'sem aditivos lançados';
+    $po('k-gas').textContent = poFmt(c.gastoTot);
+    $po('k-gas-d').textContent = c.metaTot > 0 ? (c.gastoTot / c.metaTot * 100).toFixed(0) + '% da meta total de ' + poFmt(c.metaTot) : '';
+    var kr = $po('k-res'); kr.textContent = hasCfg ? poFmt(c.resTot) : '—'; kr.className = 'val ' + (c.resTot >= 0 ? 'good' : 'bad');
+    $po('k-res-d').textContent = hasCfg && c.receitaTot > 0 ? 'margem ' + (c.resTot / c.receitaTot * 100).toFixed(1).replace('.', ',') + '% · impostos de ' + (c.p * 100).toFixed(1).replace('.', ',') + '%' : '';
+    var cx = c.recebido - c.gastoTot; var kc = $po('k-cx'); kc.textContent = poFmt(cx); kc.className = 'val ' + (cx >= 0 ? 'good' : 'bad');
+    $po('k-cx-d').textContent = 'recebido ' + poFmt(c.recebido) + (c.aReceber > 0 ? ' · a receber ' + poFmt(c.aReceber) : '');
+    var pill = $po('pill');
+    if(!hasCfg){ pill.textContent = 'sem etapas'; pill.className = 'po-pill'; }
+    else { pill.textContent = c.resTot >= 0 ? 'LUCRANDO · ' + poFmt(c.resTot) : 'PERDENDO · ' + poFmt(Math.abs(c.resTot)); pill.className = 'po-pill ' + (c.resTot >= 0 ? 'good' : 'bad'); }
+    $po('rodape').textContent = 'Metas de custo e receitas por etapa vêm do cadastro da obra (Editar obra) e podem ser corrigidas direto na tabela "Resultado por etapa". Os dados ficam no banco do sistema e aparecem para toda a equipe com acesso ao Painel de Obras.';
+    if(PO.tab === 'dash') poRenderDash(c);
+    else if(PO.tab === 'ctrl'){ poRenderTable(c); poRenderChart(c); poRenderSelects(); poRenderGastos(); poRenderRec(); poRenderLix(); poRenderBk(); poRenderFis(c); poRenderAlmox(); }
+    else if(PO.tab === 'org') poRenderOrg();
+    poSetWritable();
+  }
+  function poSetWritable(){
+    var w = poPode();
+    Array.prototype.forEach.call(document.querySelectorAll('#po-f-gasto button, #po-f-rec button, #po-f-av button, #view-paineis .po-del, #po-painel input.inl, #po-painel input.dt, #po-t-etapas input[type=checkbox], #po-imp, #po-b-bkp-now, #po-b-shift, #po-t-lix button, #po-t-rec .po-btn'), function(el){ el.disabled = !w; });
+    Array.prototype.forEach.call(document.querySelectorAll('#po-f-gasto, #po-f-rec, #po-f-av'), function(f){ f.style.display = w ? '' : 'none'; });
+  }
+  function poShowTab(t){
+    if(['dash', 'ctrl', 'org'].indexOf(t) === -1) t = 'dash';
+    PO.tab = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.po-tabs button'), function(b){ b.setAttribute('aria-selected', b.getAttribute('data-tab') === t ? 'true' : 'false'); });
+    $po('pane-dash').classList.toggle('po-hidden', t !== 'dash');
+    $po('pane-ctrl').classList.toggle('po-hidden', t !== 'ctrl');
+    $po('pane-org').classList.toggle('po-hidden', t !== 'org');
+    try{ localStorage.setItem('nf_po_tab', t); }catch(e){}
+    poRender();
+  }
+
+  /* ---------- avanço físico ---------- */
+  function poRenderFis(c){
+    var d = hojeISO(); var f = poFisico(d); var hasCfg = poEtapas().length > 0;
+    $po('f-exec').textContent = hasCfg ? poPct(f.exec) : '—';
+    $po('f-bar').style.width = Math.min(100, f.exec * 100) + '%';
+    $po('f-mark').style.left = f.prev == null ? '-9px' : 'calc(' + Math.min(100, f.prev * 100) + '% - 1px)';
+    var sg = poSitu(f.exec, f.prev);
+    var fd = $po('f-exec-d'); fd.innerHTML = ''; var sp = document.createElement('span'); sp.className = 'po-st ' + sg[1]; sp.textContent = sg[0]; fd.appendChild(sp);
+    if(f.prev != null){ var t0 = document.createElement('span'); t0.textContent = '  ' + (f.exec >= f.prev ? '+' : '−') + Math.abs((f.exec - f.prev) * 100).toFixed(1).replace('.', ',') + ' p.p. em relação ao previsto'; fd.appendChild(t0); }
+    $po('f-prev').textContent = poPct(f.prev);
+    var fims = poEtapas().map(function(e){ return e.fim; }).filter(poOkd).sort(); var inis = poEtapas().map(function(e){ return e.ini; }).filter(poOkd).sort();
+    $po('f-prev-d').textContent = fims.length ? 'cronograma de ' + poDbr(inis[0]) + ' a ' + poDbr(fims[fims.length - 1]) : 'informe as datas das etapas';
+    $po('f-med').textContent = poFmt(f.valor);
+    var dif = f.valor - c.recebido;
+    $po('f-med-d').textContent = 'do contrato de ' + poFmt(f.W) + ' · recebido ' + poFmt(c.recebido) + (dif >= 0 ? ' · a medir ' + poFmt(dif) : ' · recebido à frente ' + poFmt(-dif));
+    var finPct = c.metaTot > 0 ? c.gastoTot / c.metaTot : 0;
+    $po('f-fin').textContent = poPct(f.exec) + ' × ' + poPct(finPct);
+    $po('f-fin-d').textContent = finPct > f.exec + 0.05 ? 'gastando mais rápido do que a obra avança (físico × gasto/meta)' : 'físico executado × gasto sobre a meta de custo';
+    $po('f-fin').className = 'val ' + (finPct > f.exec + 0.05 ? 'bad' : 'good');
+    var tb = $po('t-av').querySelector('tbody');
+    if(tb.contains(document.activeElement) && document.activeElement.type === 'date'){ poRenderCurva(c); poRenderHist(); return; }
+    tb.innerHTML = '';
+    poEtapas().filter(function(e){ return poPeso(e) > 0; }).forEach(function(e){
+      var tr = document.createElement('tr'); var W = f.W || 1;
+      var td = function(txt, cls){ var t = document.createElement('td'); if(cls) t.className = cls; t.textContent = txt; tr.appendChild(t); return t; };
+      td(e.nome); td(poPeso(e) > 0 ? (poPeso(e) / W * 100).toFixed(1).replace('.', ',') + '%' : '—', 'n');
+      ['ini', 'fim'].forEach(function(k){ var t = document.createElement('td'); var i = document.createElement('input'); i.type = 'date'; i.className = 'dt'; i.value = poOkd(e[k]) ? e[k] : ''; i.min = '2020-01-01'; i.max = '2035-12-31'; i.setAttribute('aria-label', (k === 'ini' ? 'Início' : 'Fim') + ' previsto ' + e.nome); i.addEventListener('change', function(){ poSaveDates(e.id, k, i.value); }); t.appendChild(i); tr.appendChild(t); });
+      var pl = poPlannedAt(e, d), ex = poExecAt(e.id, d);
+      td(poPct(pl), 'n'); td(poPct(ex), 'n');
+      var t = document.createElement('td'); var du = document.createElement('div'); du.className = 'po-dual';
+      var trk = document.createElement('div'); trk.className = 'tr'; var exb = document.createElement('div'); exb.className = 'ex'; exb.style.width = (ex * 100) + '%';
+      du.appendChild(trk); du.appendChild(exb); if(pl != null){ var m = document.createElement('div'); m.className = 'pl'; m.style.left = 'calc(' + (pl * 100) + '% - 1px)'; du.appendChild(m); }
+      t.appendChild(du); tr.appendChild(t);
+      var s2 = poSitu(ex, pl); var ts = document.createElement('td'); var b = document.createElement('span'); b.className = 'po-st ' + s2[1]; b.textContent = s2[0]; ts.appendChild(b); tr.appendChild(ts);
+      tb.appendChild(tr);
+    });
+    if(!tb.children.length){ var tr0 = document.createElement('tr'); var t1 = document.createElement('td'); t1.colSpan = 8; t1.className = 'muted'; t1.textContent = 'Cadastre etapas com receita em "Editar obra" para acompanhar o avanço.'; tr0.appendChild(t1); tb.appendChild(tr0); }
+    var extras = (PO.cfg.naoUteis || []).length;
+    $po('av-nota').textContent = 'Dias úteis contados de segunda a sexta, sem feriados nacionais' + (PO.cfg.recesso !== false ? ', sem o recesso de 24/12 a 01/01' : '') + (extras ? ' e sem ' + extras + ' dia(s) definidos para esta obra' : '') + '.';
+    var sel = $po('a-etapa'); var cur = sel.value; sel.innerHTML = ''; poEtapas().filter(function(e){ return e.id !== 'aditivos'; }).forEach(function(e){ var o = document.createElement('option'); o.value = e.id; o.textContent = e.nome; sel.appendChild(o); }); if(cur) sel.value = cur;
+    poRenderCurva(c); poRenderHist();
+  }
+  function poRenderCurva(c){
+    var host = $po('curva'); host.innerHTML = '';
+    var inis = poEtapas().map(function(e){ return e.ini; }).filter(poOkd).sort(), fims = poEtapas().map(function(e){ return e.fim; }).filter(poOkd).sort();
+    if(!inis.length || !fims.length){ host.innerHTML = '<div class="po-empty">Informe as datas previstas das etapas para ver a curva.</div>'; return; }
+    var datas = [inis[0], fims[fims.length - 1], hojeISO()].concat(PO.avancos.map(function(a){ return a.data; }), PO.gastos.map(function(g){ return g.data; })).filter(poOkd).sort();
+    var a0 = poDn(datas[0]) - 1, a1 = poDn(datas[datas.length - 1]) + 1, span = a1 - a0 || 1;
+    var W = Math.max(340, host.clientWidth || 700), H = 260, L = 46, R = 16, T = 14, B = 34;
+    var X = function(n){ return L + (W - L - R) * (n - a0) / span; }, Y = function(v){ return T + (H - T - B) * (1 - Math.min(1.15, v)); };
+    var svg = poSvgIn(host, W, H, 'Curva S do avanço físico previsto, executado e gasto');
+    var el = function(n, at, txt){ return poMk(svg, n, at, txt); };
+    [0, 0.25, 0.5, 0.75, 1].forEach(function(v){ el('line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: POC.grid}); el('text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: POC.axis}, (v * 100) + '%'); });
+    for(var n = a0; n <= a1; n++){ var dd = new Date(n * 864e5); var mark = span <= 120 ? dd.getUTCDay() === 1 : dd.getUTCDate() === 1; if(mark){ el('line', {x1: X(n), x2: X(n), y1: T, y2: H - B, stroke: POC.grid2}); el('text', {x: X(n), y: H - B + 14, 'text-anchor': 'middle', 'font-size': 9.5, fill: POC.axis}, poDs(n).slice(8, 10) + '/' + poDs(n).slice(5, 7)); } }
+    var pts = []; for(var n2 = a0; n2 <= a1; n2++){ var p = poFisico(poDs(n2)).prev; if(p != null) pts.push([X(n2), Y(p)]); }
+    if(pts.length) el('polyline', {points: pts.map(function(q){ return q.join(','); }).join(' '), fill: 'none', stroke: POC.plan, 'stroke-width': 2});
+    if(c.metaTot > 0){ var gd = Array.from(new Set(PO.gastos.map(function(g){ return g.data; }).filter(poOkd))).sort(); var acc = 0; var fp = [[X(a0), Y(0)]]; gd.forEach(function(d){ acc = PO.gastos.filter(function(g){ return g.data <= d; }).reduce(function(s, g){ return s + (+g.valor || 0); }, 0); fp.push([X(poDn(d)), Y(acc / c.metaTot)]); }); if(gd.length){ fp.push([X(Math.min(poDn(hojeISO()), a1)), Y(acc / c.metaTot)]); el('polyline', {points: fp.map(function(q){ return q.join(','); }).join(' '), fill: 'none', stroke: POC.cost, 'stroke-width': 2}); } }
+    var ad = Array.from(new Set(PO.avancos.map(function(a){ return a.data; }).filter(poOkd))).sort();
+    if(ad.length){ var ep = [[X(poDn(ad[0]) - 1), Y(0)]]; ad.forEach(function(d){ ep.push([X(poDn(d)), Y(poFisico(d).exec)]); }); var tdn = poDn(hojeISO()); if(tdn > poDn(ad[ad.length - 1])) ep.push([X(Math.min(tdn, a1)), Y(poFisico(hojeISO()).exec)]);
+      el('polyline', {points: ep.map(function(q){ return q.join(','); }).join(' '), fill: 'none', stroke: POC.exec, 'stroke-width': 3});
+      ad.forEach(function(d){ el('circle', {cx: X(poDn(d)), cy: Y(poFisico(d).exec), r: 3.5, fill: POC.exec}); }); }
+    var tx = X(poDn(hojeISO())); el('line', {x1: tx, x2: tx, y1: T, y2: H - B, stroke: POC.mark, 'stroke-width': 1.5}); el('text', {x: tx + 4, y: T + 10, 'font-size': 10, fill: POC.mark}, 'hoje');
+  }
+  function poArmDel(b, fn){
+    b.addEventListener('click', function(){ if(b.dataset.armed){ fn(); } else { b.dataset.armed = '1'; b.textContent = 'apagar?'; setTimeout(function(){ if(b.isConnected){ delete b.dataset.armed; b.textContent = '×'; } }, 3000); } });
+  }
+  function poRenderHist(){
+    var tb = $po('t-hist').querySelector('tbody'); tb.innerHTML = ''; $po('hist-sum').textContent = 'Histórico de avanços (' + PO.avancos.length + ')';
+    PO.avancos.slice().sort(function(a, b){ return (b.data || '').localeCompare(a.data || '') || (b.criado || '').localeCompare(a.criado || ''); }).forEach(function(a){
+      var tr = document.createElement('tr'); [poDbr(a.data), poNomeEtapa(a.etapa), (+a.pct || 0) + '%', a.obs || ''].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v; if(i === 2) t.className = 'n'; tr.appendChild(t); });
+      var t = document.createElement('td'); var b = document.createElement('button'); b.className = 'po-del'; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Apagar registro de avanço');
+      poArmDel(b, function(){ poSoftDelete('avancos', a); }); t.appendChild(b); tr.appendChild(t); tb.appendChild(tr);
+    });
+    if(!PO.avancos.length){ var tr = document.createElement('tr'); var t = document.createElement('td'); t.colSpan = 5; t.className = 'muted'; t.textContent = 'Nenhum avanço registrado ainda.'; tr.appendChild(t); tb.appendChild(tr); }
+  }
+  function poRenderTable(c){
+    var tb = $po('t-etapas').querySelector('tbody'); tb.innerHTML = '';
+    c.rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      var td = function(txt, cls){ var t = document.createElement('td'); if(cls) t.className = cls; t.textContent = txt; tr.appendChild(t); return t; };
+      td(r.e.nome);
+      if(r.e.id === 'aditivos'){ td(poFmt0(r.receita), 'n'); }
+      else { var t = document.createElement('td'); t.className = 'n'; var i = document.createElement('input'); i.className = 'inl'; i.type = 'text'; i.value = poFmt0(r.receita); i.setAttribute('aria-label', 'Receita ' + r.e.nome); i.addEventListener('change', function(){ poSaveField(r.e.id, 'receita', i.value); }); t.appendChild(i); tr.appendChild(t); }
+      (function(){ var t = document.createElement('td'); t.className = 'n'; var i = document.createElement('input'); i.className = 'inl'; i.type = 'text'; i.value = poFmt0(r.meta); i.setAttribute('aria-label', 'Meta ' + r.e.nome); i.addEventListener('change', function(){ poSaveField(r.e.id, 'orcado', i.value); }); t.appendChild(i); tr.appendChild(t); })();
+      td(poFmt0(r.gasto), 'n');
+      (function(){ var t = document.createElement('td'); var pct = r.meta > 0 ? r.gasto / r.meta : (r.gasto > 0 ? 1.5 : 0); var b = document.createElement('div'); b.className = 'po-bar'; var i = document.createElement('i'); i.style.width = Math.min(100, pct * 100) + '%'; i.style.background = pct > 1 ? POC.bad : (pct > 0.9 ? POC.warn : POC.exec); b.appendChild(i); t.appendChild(b); var s = document.createElement('div'); s.className = 'small ' + (pct > 1 ? 'neg' : (pct > 0.9 ? 'warn' : 'muted')); s.textContent = r.meta > 0 ? (pct * 100).toFixed(0) + '%' : (r.gasto > 0 ? 'sem meta' : '—'); t.appendChild(s); tr.appendChild(t); })();
+      td(poFmt0(r.res), 'n ' + (r.res >= 0 ? 'pos' : 'neg'));
+      (function(){ var t = document.createElement('td'); var i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!r.e.concluida; i.style.accentColor = '#f2b705'; i.setAttribute('aria-label', 'Concluída ' + r.e.nome); i.addEventListener('change', function(){ poSaveField(r.e.id, 'concluida', i.checked); }); t.appendChild(i); tr.appendChild(t); })();
+      tb.appendChild(tr);
+    });
+    if(c.outros > 0){ var tro = document.createElement('tr'); ['Gastos sem etapa válida', '0,00', '0,00', poFmt0(c.outros), '', poFmt0(-c.outros), ''].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v; if([1, 2, 3, 5].indexOf(i) >= 0) t.className = 'n' + (i === 5 ? ' neg' : ''); tro.appendChild(t); }); tb.appendChild(tro); }
+    var tr = document.createElement('tr'); tr.className = 'tot';
+    ['Total', poFmt0(c.receitaTot), poFmt0(c.metaTot), poFmt0(c.gastoTot), c.metaTot > 0 ? (c.gastoTot / c.metaTot * 100).toFixed(0) + '%' : '', poFmt0(c.resTot), ''].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v; if([1, 2, 3, 5].indexOf(i) >= 0) t.className = 'n' + (i === 5 ? (c.resTot >= 0 ? ' pos' : ' neg') : ''); tr.appendChild(t); });
+    tb.appendChild(tr);
+  }
+  function poRenderChart(c){
+    var host = $po('chart'); host.innerHTML = '';
+    var rows = c.rows.filter(function(r){ return r.meta > 0 || r.receita > 0 || r.gasto > 0; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">—</div>'; return; }
+    var W = Math.max(320, host.clientWidth || 700), labW = Math.min(190, W * 0.34), padR = 60, rowH = 30, top = 8;
+    var H = top + rows.length * rowH + 24;
+    var max = Math.max.apply(null, [1].concat(rows.map(function(r){ return Math.max(r.meta, r.receita, r.gasto); })));
+    var X = function(v){ return labW + (W - labW - padR) * v / max; };
+    var svg = poSvgIn(host, W, H, 'Gasto, meta e receita por etapa');
+    var nm = poNiceMax(max, 5);
+    for(var v = 0; v <= max; v += nm.step){ poMk(svg, 'line', {x1: X(v), x2: X(v), y1: top, y2: H - 20, stroke: POC.grid}); poMk(svg, 'text', {x: X(v), y: H - 6, 'text-anchor': 'middle', 'font-size': 10, fill: POC.axis}, poFAx(v)); }
+    rows.forEach(function(r, i){
+      var y = top + i * rowH, cy = y + rowH / 2;
+      poMk(svg, 'text', {x: labW - 8, y: cy + 4, 'text-anchor': 'end', 'font-size': 12, fill: POC.ink}, r.e.nome.length > 26 ? r.e.nome.slice(0, 25) + '…' : r.e.nome);
+      if(r.meta > 0) poMk(svg, 'rect', {x: X(0), y: cy - 8, width: Math.max(0, X(r.meta) - X(0)), height: 16, fill: 'transparent', stroke: POC.plan, 'stroke-width': 1.2, rx: 3});
+      var over = r.meta > 0 ? r.gasto > r.meta : r.gasto > 0;
+      poMk(svg, 'rect', {x: X(0), y: cy - 5, width: Math.max(0, X(r.gasto) - X(0)), height: 10, fill: over ? POC.bad : POC.exec, rx: 2});
+      if(r.receita > 0) poMk(svg, 'line', {x1: X(r.receita), x2: X(r.receita), y1: cy - 11, y2: cy + 11, stroke: POC.mark, 'stroke-width': 2.5});
+      poMk(svg, 'text', {x: X(Math.max(r.meta, r.receita, r.gasto)) + 6, y: cy + 4, 'font-size': 11, fill: over ? POC.bad : POC.mut}, r.meta > 0 ? Math.round(r.gasto / r.meta * 100) + '%' : '');
+      var hit = poMk(svg, 'rect', {x: 0, y: y, width: W, height: rowH, fill: 'transparent'});
+      poHover(hit, function(){ return [r.e.nome, 'Gasto: ' + poFmt(r.gasto), 'Meta: ' + poFmt(r.meta), 'Receita: ' + poFmt(r.receita), 'Resultado projetado: ' + poFmt(r.res)]; });
+    });
+  }
+  function poRenderSelects(){
+    var opts = poEtapas().map(function(e){ return [e.id, e.nome]; });
+    var sel = $po('g-etapa'); var cur = sel.value; sel.innerHTML = ''; opts.forEach(function(o0){ var o = document.createElement('option'); o.value = o0[0]; o.textContent = o0[1]; sel.appendChild(o); }); if(cur) sel.value = cur;
+    var f = $po('filtro'); var fc = f.value; f.innerHTML = ''; var all = document.createElement('option'); all.value = ''; all.textContent = 'Todas as etapas'; f.appendChild(all); opts.forEach(function(o0){ var o = document.createElement('option'); o.value = o0[0]; o.textContent = o0[1]; f.appendChild(o); }); f.value = fc || '';
+    var forn = {}; PO.gastos.forEach(function(g){ if(g.fornecedor) forn[g.fornecedor] = 1; });
+    $po('forn-list').innerHTML = Object.keys(forn).sort().map(function(x){ return '<option value="' + esc(x) + '">'; }).join('');
+  }
+  function poRenderGastos(){
+    var tb = $po('t-gastos').querySelector('tbody'); tb.innerHTML = '';
+    var f = $po('filtro').value;
+    var list = PO.gastos.filter(function(g){ return !f || g.etapa === f; }).slice().sort(function(a, b){ return (b.data || '').localeCompare(a.data || '') || (b.criado || '').localeCompare(a.criado || ''); });
+    list.forEach(function(g){
+      var tr = document.createElement('tr');
+      [poDbr(g.data), poNomeEtapa(g.etapa), g.tipo, g.descricao, g.fornecedor || '', poFmt0(+g.valor || 0)].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v == null ? '' : v; if(i === 5) t.className = 'n'; tr.appendChild(t); });
+      var t = document.createElement('td'); var b = document.createElement('button'); b.className = 'po-del'; b.type = 'button'; b.textContent = '×'; b.title = 'Apagar lançamento';
+      poArmDel(b, function(){ poSoftDelete('gastos', g); }); t.appendChild(b); tr.appendChild(t); tb.appendChild(tr);
+    });
+    if(!list.length){ var tr = document.createElement('tr'); var t = document.createElement('td'); t.colSpan = 7; t.className = 'muted'; t.textContent = 'Nenhum gasto lançado' + (f ? ' nesta etapa' : '') + '.'; tr.appendChild(t); tb.appendChild(tr); }
+    var tot = list.reduce(function(s, g){ return s + (+g.valor || 0); }, 0); $po('g-tot').textContent = list.length + ' lançamento(s) · total ' + poFmt(tot);
+  }
+  function poRenderRec(){
+    var tb = $po('t-rec').querySelector('tbody'); tb.innerHTML = '';
+    PO.receitas.slice().sort(function(a, b){ return (b.data || '').localeCompare(a.data || ''); }).forEach(function(r){
+      var tr = document.createElement('tr');
+      [poDbr(r.data), r.tipo, r.descricao, r.status, poFmt0(+r.valor || 0)].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v == null ? '' : v; if(i === 4) t.className = 'n'; tr.appendChild(t); });
+      var t = document.createElement('td'); t.style.whiteSpace = 'nowrap';
+      if(r.status !== 'Recebido'){ var ok = document.createElement('button'); ok.className = 'po-btn ghost'; ok.type = 'button'; ok.textContent = 'recebido'; ok.addEventListener('click', function(){ poQueue(function(){ return poDB().doc(PO.base + '/receitas/' + r._id).update({status: 'Recebido'}); }); }); t.appendChild(ok); }
+      var b = document.createElement('button'); b.className = 'po-del'; b.type = 'button'; b.textContent = '×';
+      poArmDel(b, function(){ poSoftDelete('receitas', r); }); t.appendChild(b); tr.appendChild(t); tb.appendChild(tr);
+    });
+    if(!PO.receitas.length){ var tr = document.createElement('tr'); var t = document.createElement('td'); t.colSpan = 6; t.className = 'muted'; t.textContent = 'Nenhum recebimento lançado.'; tr.appendChild(t); tb.appendChild(tr); }
+  }
+  function poRenderAlmox(){
+    var sec = $po('sec-almox'); var pid = PO.cfg && PO.cfg.projetoId;
+    sec.style.display = pid ? '' : 'none';
+    if(!pid) return;
+    var tb = $po('t-almox').querySelector('tbody');
+    var movs = state.movimentacoes.filter(function(m){ return m.tipo === 'saida' && m.obraId === pid; }).sort(function(a, b){ return (b.data || '').localeCompare(a.data || ''); });
+    tb.innerHTML = movs.length ? movs.slice(0, 200).map(function(m){
+      var it = getMat(m.itemId) || {};
+      return '<tr><td>' + poDbr(m.data) + '</td><td>' + esc(it.nome || 'Item removido') + '</td><td class="n">' + fmtQ(m.qtd) + ' ' + esc(it.unidade || '') + '</td><td>' + esc(m.cautelaNumero ? 'Cautela ' + m.cautelaNumero : 'Saída de estoque') + '</td><td>' + esc(m.responsavel || '—') + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="muted">Nenhum material do almoxarifado enviado para o projeto vinculado.</td></tr>';
+  }
+
+  /* ---------- lixeira e cópias ---------- */
+  function poSoftDelete(col, item){
+    var dados = Object.assign({}, item); var id = dados._id; delete dados._id; var base = PO.base;
+    poQueue(function(){ return poDB().doc(base + '/lixeira/' + col + '__' + id).set({colecao: col, idOriginal: id, dados: dados, apagadoEm: new Date().toISOString(), apagadoPor: state.currentUser || ''}).then(function(){ return poDB().doc(base + '/' + col + '/' + id).delete(); }); });
+  }
+  function poRestore(l){
+    var base = PO.base;
+    poQueue(function(){ return poDB().doc(base + '/' + l.colecao + '/' + l.idOriginal).set(l.dados).then(function(){ return poDB().doc(base + '/lixeira/' + l._id).delete(); }); });
+  }
+  function poRenderLix(){
+    var tb = $po('t-lix').querySelector('tbody'); tb.innerHTML = '';
+    $po('lix-sum').textContent = 'Lixeira (' + PO.lixeira.length + ')';
+    PO.lixeira.slice().sort(function(a, b){ return (b.apagadoEm || '').localeCompare(a.apagadoEm || ''); }).forEach(function(l){
+      var tr = document.createElement('tr'); tr.className = 'del-row'; var d = l.dados || {};
+      var when = l.apagadoEm ? new Date(l.apagadoEm).toLocaleString('pt-BR') : '';
+      [when + (l.apagadoPor ? ' · ' + l.apagadoPor : ''), l.colecao === 'gastos' ? 'Gasto' : (l.colecao === 'avancos' ? 'Avanço físico' : 'Recebimento'), poDbr(d.data), l.colecao === 'avancos' ? (poNomeEtapa(d.etapa) + ' – ' + (+d.pct || 0) + '%' + (d.obs ? ' – ' + d.obs : '')) : d.descricao, l.colecao === 'avancos' ? '' : poFmt0(+d.valor || 0)].forEach(function(v, i){ var t = document.createElement('td'); t.textContent = v == null ? '' : v; if(i === 4) t.className = 'n'; tr.appendChild(t); });
+      var t = document.createElement('td'); var b = document.createElement('button'); b.className = 'po-btn ghost'; b.type = 'button'; b.textContent = 'restaurar'; b.disabled = !poPode(); b.addEventListener('click', function(){ poRestore(l); }); t.appendChild(b); tr.appendChild(t); tb.appendChild(tr);
+    });
+    if(!PO.lixeira.length){ var tr = document.createElement('tr'); var t = document.createElement('td'); t.colSpan = 6; t.className = 'muted'; t.textContent = 'Nada na lixeira.'; tr.appendChild(t); tb.appendChild(tr); }
+  }
+  function poRenderBk(){
+    var list = PO.backups.slice().sort(function(a, b){ return (b.quando || '').localeCompare(a.quando || ''); });
+    var last = list[0];
+    $po('bk-info').textContent = list.length ? (list.length + ' cópia(s) de segurança no banco · última em ' + new Date(last.quando).toLocaleString('pt-BR') + ' (' + ((last.gastos || []).length) + ' gastos, ' + ((last.receitas || []).length) + ' recebimentos)') : 'Nenhuma cópia de segurança ainda.';
+  }
+  function poCsvText(){
+    var head = 'data;etapa;tipo;descricao;fornecedor;valor';
+    var q = function(s){ return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; };
+    return [head].concat(PO.gastos.slice().sort(function(a, b){ return (a.data || '').localeCompare(b.data || ''); }).map(function(g){ return [g.data, poNomeEtapa(g.etapa), g.tipo, g.descricao, g.fornecedor, String(g.valor).replace('.', ',')].map(q).join(';'); })).join('\n');
+  }
+  function poBaixar(nome, conteudo, tipo){
+    var blob = new Blob([conteudo], {type: tipo});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function poSlugObra(){ return slug((PO.cfg && PO.cfg.nome) || 'obra').toLowerCase(); }
+
+  /* ---------- escrita ---------- */
+  function poSaveField(id, field, raw){
+    if(!PO.cfg) return;
+    var val = raw;
+    if(field !== 'concluida'){ val = poParseBR(raw); if(!isFinite(val) || val < 0){ poNote('Valor inválido: use números, ex.: 1.250,00', true); poRender(); return; } val = Math.round(val * 100) / 100; }
+    var arr = poEtapas().map(function(e){ var o = Object.assign({}, e); if(e.id === id) o[field] = val; return o; });
+    var base = PO.base;
+    poQueue(function(){ return poDB().doc(base).update({etapas: arr, atualizado: new Date().toISOString()}); });
+  }
+  function poSaveDates(id, k, v){
+    if(!PO.cfg) return;
+    if(v && !poOkd(v)) return;
+    var arr = poEtapas().map(function(e){ var o = Object.assign({}, e); if(e.id === id) o[k] = v || null; return o; });
+    var e2 = arr.find(function(e){ return e.id === id; }); if(e2.ini && e2.fim && e2.fim < e2.ini){ poNote('O fim previsto não pode ser antes do início.', true); poRender(); return; }
+    var base = PO.base;
+    poQueue(function(){ return poDB().doc(base).update({etapas: arr, atualizado: new Date().toISOString()}); });
+  }
+  function poSyncPct(v){ v = Math.max(0, Math.min(100, Math.round(+v || 0))); $po('a-pct').value = v; $po('a-pctn').value = v; $po('a-pcto').textContent = v + '%'; }
+
+  function poWireCore(){
+    $po('b-shift').addEventListener('click', function(){
+      var n = parseInt($po('shift').value, 10); if(!PO.cfg || !n) return;
+      var mv = function(s){ return s ? poDs(poDn(s) + n) : s; };
+      var arr = poEtapas().map(function(e){ return Object.assign({}, e, {ini: mv(e.ini), fim: mv(e.fim)}); });
+      var base = PO.base;
+      poQueue(function(){ return poDB().doc(base).update({etapas: arr, atualizado: new Date().toISOString()}).then(function(){ $po('shift').value = '0'; poNote('Cronograma deslocado em ' + n + ' dia(s).'); }); });
+    });
+    $po('a-pct').addEventListener('input', function(e){ poSyncPct(e.target.value); });
+    $po('a-pctn').addEventListener('input', function(e){ poSyncPct(e.target.value); });
+    $po('a-etapa').addEventListener('change', function(){ poSyncPct(Math.round(poExecAt($po('a-etapa').value, $po('a-data').value || hojeISO()) * 100)); });
+    $po('f-av').addEventListener('submit', function(ev){
+      ev.preventDefault(); if(!PO.base) return;
+      if(!poOkd($po('a-data').value)){ poNote('Informe uma data válida para o avanço.', true); return; }
+      var doc = {data: $po('a-data').value, etapa: $po('a-etapa').value, pct: Math.max(0, Math.min(100, Math.round(+$po('a-pctn').value || 0))), obs: $po('a-obs').value.trim().slice(0, 200), criado: new Date().toISOString(), autor: state.currentUser || ''};
+      if(!doc.etapa){ poNote('Escolha a etapa.', true); return; }
+      var btn = $po('b-av'); btn.disabled = true; var base = PO.base;
+      poQueue(function(){ return poDB().collection(base + '/avancos').add(doc).then(function(){ $po('a-obs').value = ''; $po('a-ok').textContent = 'Registrado: ' + poNomeEtapa(doc.etapa) + ' – ' + doc.pct + '% em ' + poDbr(doc.data); poNote(''); }); }).then(function(){ btn.disabled = !poPode(); });
+    });
+    $po('imp').addEventListener('change', function(){ var v = poParseBR($po('imp').value); if(!isFinite(v) || v < 0 || v > 40){ poNote('Informe a alíquota entre 0 e 40%.', true); poRender(); return; } var base = PO.base; if(PO.cfg) poQueue(function(){ return poDB().doc(base).update({impostosPct: Math.round(v * 100) / 100}); }); });
+    $po('filtro').addEventListener('change', poRenderGastos);
+    $po('f-gasto').addEventListener('submit', function(ev){
+      ev.preventDefault(); if(!PO.base) return;
+      var valor = poParseBR($po('g-valor').value); if(!isFinite(valor) || valor <= 0){ poNote('Informe um valor maior que zero, ex.: 1.364,00', true); return; }
+      var doc = {data: $po('g-data').value || hojeISO(), etapa: $po('g-etapa').value, tipo: $po('g-tipo').value, descricao: $po('g-desc').value.trim().slice(0, 200), fornecedor: $po('g-forn').value.trim().slice(0, 120), valor: Math.round(valor * 100) / 100, criado: new Date().toISOString(), autor: state.currentUser || ''};
+      if(!doc.descricao){ poNote('Descreva o gasto.', true); return; }
+      var btn = $po('b-gasto'); btn.disabled = true; var base = PO.base;
+      poQueue(function(){ return poDB().collection(base + '/gastos').add(doc).then(function(){ $po('g-desc').value = ''; $po('g-valor').value = ''; $po('g-forn').value = ''; $po('g-ok').textContent = 'Lançado: ' + doc.descricao + ' – ' + poFmt(doc.valor); poNote(''); }); }).then(function(){ btn.disabled = !poPode(); });
+    });
+    $po('f-rec').addEventListener('submit', function(ev){
+      ev.preventDefault(); if(!PO.base) return;
+      var valor = poParseBR($po('r-valor').value); if(!isFinite(valor) || valor <= 0){ poNote('Informe um valor maior que zero.', true); return; }
+      var tipo = $po('r-tipo').value === 'Aditivo' ? 'Aditivo' : 'Parcela';
+      var doc = {data: $po('r-data').value || hojeISO(), tipo: tipo, status: $po('r-status').value, descricao: $po('r-desc').value.trim().slice(0, 200), valor: Math.round(valor * 100) / 100, criado: new Date().toISOString(), autor: state.currentUser || ''};
+      if(!doc.descricao){ poNote('Descreva o recebimento.', true); return; }
+      var btn = $po('b-rec'); btn.disabled = true; var base = PO.base;
+      poQueue(function(){ return poDB().collection(base + '/receitas').add(doc).then(function(){ $po('r-desc').value = ''; $po('r-valor').value = ''; $po('r-ok').textContent = 'Lançado: ' + doc.descricao + ' – ' + poFmt(doc.valor); poNote(''); }); }).then(function(){ btn.disabled = !poPode(); });
+    });
+    $po('b-csv').addEventListener('click', function(){
+      var txt = poCsvText();
+      var ok = function(){ $po('b-csv').textContent = 'Copiado!'; setTimeout(function(){ $po('b-csv').textContent = 'Copiar CSV'; }, 2000); };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function(){ poNote('Não foi possível copiar neste aparelho. Use "Baixar planilha (.csv)".', true); });
+      else poNote('Não foi possível copiar neste aparelho. Use "Baixar planilha (.csv)".', true);
+    });
+    $po('b-bkp-dl').addEventListener('click', function(){
+      if(!PO.cfg) return;
+      var obj = Object.assign({sistema: 'North Fortes', tipo: 'painel-obra', obra: PO.cfg.nome + (PO.cfg.contrato ? ' – Contrato ' + PO.cfg.contrato : '')}, poSnapshot(), {lixeira: PO.lixeira.map(function(l){ return {colecao: l.colecao, idOriginal: l.idOriginal, apagadoEm: l.apagadoEm, dados: l.dados}; })});
+      poBaixar('painel-' + poSlugObra() + '-backup-' + hojeISO() + '.json', JSON.stringify(obj, null, 2), 'application/json');
+    });
+    $po('b-csv-dl').addEventListener('click', function(){ if(PO.cfg) poBaixar('painel-' + poSlugObra() + '-gastos-' + hojeISO() + '.csv', '﻿' + poCsvText(), 'text/csv;charset=utf-8'); });
+    $po('b-bkp-now').addEventListener('click', function(){ if(!PO.base) return; var snap = poSnapshot(); var base = PO.base; poQueue(function(){ return poDB().doc(base + '/backups/' + hojeISO()).set(Object.assign({origem: 'manual', por: state.currentUser || ''}, snap)); }, {noBackup: true, noResumo: true}); });
+    $po('a-data').value = hojeISO(); $po('g-data').value = hojeISO(); $po('r-data').value = hojeISO();
+    Array.prototype.forEach.call(document.querySelectorAll('.po-tabs button'), function(b){ b.addEventListener('click', function(){ poShowTab(b.getAttribute('data-tab')); }); });
+    $po('voltar').addEventListener('click', function(){ poFechar(); });
+    window.addEventListener('resize', function(){ clearTimeout(window.__poRz); window.__poRz = setTimeout(function(){ if(PO.cfg && state.currentView === 'paineis') poRender(); }, 150); });
+  }
+
+
+  /* =====================================================================
+     PAINEL DE OBRAS — Dashboards (mesmos gráficos do painel original)
+     ===================================================================== */
+  var PODNS = 'http://www.w3.org/2000/svg';
+  var POC = {mat: '#5b9bd9', mo: '#f47230', out: '#00b894', exec: '#f2b705', cost: '#5b9bd9', rec: '#3ecf8e', plan: '#8a8a96',
+    grid: '#24242c', grid2: '#1c1c23', axis: '#7a7a86', ink: '#eeeef0', mut: '#9a9aa4', good: '#3ecf8e', bad: '#ef5b5b', warn: '#e8a33d',
+    mark: '#e8e8ea', bg: '#131317', track: '#202027'};
+  var POTIPOS = [['Material', 'mat'], ['Mão de obra', 'mo'], ['Outros', 'out']];
+  var poTipoKey = function(t){ return t === 'Material' ? 'mat' : (t === 'Mão de obra' ? 'mo' : 'out'); };
+  var poDF = {per: 'all', de: '', ate: '', et: '', tp: '', gr: 'sem'};
+  function poMk(p, n, at, txt){ var e = document.createElementNS(PODNS, n); for(var k in at) e.setAttribute(k, at[k]); if(txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  function poSvgIn(host, W, H, label){ host.innerHTML = ''; var s = document.createElementNS(PODNS, 'svg'); s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); host.appendChild(s); return s; }
+  function poTipShow(ev, lines){
+    var t = $po('tip'); t.innerHTML = '';
+    lines.forEach(function(l, i){ var d = document.createElement('div'); if(Array.isArray(l)){ var sw = document.createElement('i'); sw.style.cssText = 'display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:' + l[0]; d.appendChild(sw); d.appendChild(document.createTextNode(l[1])); } else { d.textContent = l; if(i === 0) d.style.fontWeight = '700'; } t.appendChild(d); });
+    t.style.display = 'block'; var x = Math.min(ev.clientX + 14, window.innerWidth - 285); var y = Math.min(ev.clientY + 14, window.innerHeight - 20 - t.offsetHeight); t.style.left = x + 'px'; t.style.top = y + 'px';
+  }
+  function poTipHide(){ var t = $po('tip'); if(t) t.style.display = 'none'; }
+  function poHover(el, fn){ el.addEventListener('mousemove', function(ev){ poTipShow(ev, fn()); }); el.addEventListener('mouseleave', poTipHide); el.addEventListener('touchstart', function(ev){ var t = ev.touches[0]; poTipShow({clientX: t.clientX, clientY: t.clientY}, fn()); }, {passive: true}); }
+  var poFK = function(v){ var a = Math.abs(v), s = v < 0 ? '-' : ''; if(a >= 1000) return s + 'R$ ' + (a / 1000).toLocaleString('pt-BR', {maximumFractionDigits: a >= 10000 ? 0 : 1}) + ' mil'; return s + 'R$ ' + a.toLocaleString('pt-BR', {maximumFractionDigits: 0}); };
+  var poFAx = function(v){ var a = Math.abs(v); if(a >= 1000) return (v / 1000).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + 'k'; return String(Math.round(v)); };
+  var poPc = function(v, d){ return (v * 100).toFixed(d == null ? 1 : d).replace('.', ',') + '%'; };
+  function poNiceMax(m, n){ if(!(m > 0)) return {max: 1, step: 1}; var raw = m / (n || 4); var p = Math.pow(10, Math.floor(Math.log10(raw))); var f = raw / p; var st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; return {max: Math.ceil(m / st) * st, step: st}; }
+  var poShortNm = function(s, n){ s = String(s || '').replace(/^\d+\.\s*/, ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+  var poEtNome = function(id){ var e = poEtapas().find(function(x){ return x.id === id; }); return e ? e.nome : (id || 'Sem etapa'); };
+  var poWd = function(n){ return ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(n * 864e5).getUTCDay()]; };
+  var poSum = function(a, f){ return a.reduce(function(s, x){ return s + (+f(x) || 0); }, 0); };
+  function poMaxArr(a){ return a.reduce(function(m, v){ return v > m ? v : m; }, -Infinity); }
+
+  function poPerRange(){
+    var t = hojeISO();
+    if(poDF.per === 'all') return null;
+    if(poDF.per === 'mes') return [t.slice(0, 8) + '01', t];
+    if(poDF.per === 'custom'){ var a = poOkd(poDF.de) ? poDF.de : '2000-01-01', b = poOkd(poDF.ate) ? poDF.ate : '2100-12-31'; return a <= b ? [a, b] : [b, a]; }
+    var n = +poDF.per; return [poDs(poDn(t) - n + 1), t];
+  }
+  var poInPer = function(d, r){ return !r || (poOkd(d) && d >= r[0] && d <= r[1]); };
+  function poFGastos(opts){ var r = poPerRange(); return PO.gastos.filter(function(g){ return (opts && opts.noPer || poInPer(g.data, r)) && (!poDF.et || g.etapa === poDF.et) && (opts && opts.noTipo || !poDF.tp || (g.tipo || 'Outros') === poDF.tp || (poDF.tp === 'Outros' && poTipoKey(g.tipo) === 'out')); }); }
+  function poSetFilter(k, v){ poDF[k] = v; poSyncFilterUI(); poRenderDash(poCompute()); }
+  function poSyncFilterUI(){
+    $po('df-per').value = poDF.per; $po('df-cust').classList.toggle('po-hidden', poDF.per !== 'custom'); $po('df-de').value = poDF.de; $po('df-ate').value = poDF.ate;
+    $po('df-et').value = poDF.et; $po('df-tp').value = poDF.tp;
+    var ch = $po('df-chips'); ch.innerHTML = '';
+    var add = function(txt, k){ var s = document.createElement('span'); s.className = 'po-chip'; s.appendChild(document.createTextNode(txt)); var b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remover filtro ' + txt); b.onclick = function(){ if(k === 'per') poDF.per = 'all'; else poDF[k] = ''; poSyncFilterUI(); poRenderDash(poCompute()); }; s.appendChild(b); ch.appendChild(s); };
+    var r = poPerRange(); if(r) add(poDbr(r[0]) + ' a ' + poDbr(r[1]), 'per');
+    if(poDF.et) add(poShortNm(poEtNome(poDF.et), 26), 'et');
+    if(poDF.tp) add(poDF.tp, 'tp');
+    if(r || poDF.et || poDF.tp){ var b = document.createElement('button'); b.type = 'button'; b.className = 'po-btn ghost'; b.textContent = 'Limpar filtros'; b.onclick = function(){ poDF.per = 'all'; poDF.et = ''; poDF.tp = ''; poSyncFilterUI(); poRenderDash(poCompute()); }; ch.appendChild(b); }
+  }
+  function poWireDash(){
+    $po('df-per').onchange = function(e){ poDF.per = e.target.value; poSyncFilterUI(); poRenderDash(poCompute()); };
+    $po('df-de').onchange = function(e){ poDF.de = e.target.value; poSyncFilterUI(); poRenderDash(poCompute()); };
+    $po('df-ate').onchange = function(e){ poDF.ate = e.target.value; poSyncFilterUI(); poRenderDash(poCompute()); };
+    $po('df-et').onchange = function(e){ poSetFilter('et', e.target.value); };
+    $po('df-tp').onchange = function(e){ poSetFilter('tp', e.target.value); };
+    Array.prototype.forEach.call(document.querySelectorAll('#po-sg-gr button'), function(b){ b.onclick = function(){ poDF.gr = b.getAttribute('data-g'); Array.prototype.forEach.call(document.querySelectorAll('#po-sg-gr button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); poRenderDash(poCompute()); }; });
+  }
+
+  function poRenderDash(c){
+    if(PO.tab !== 'dash' || !PO.cfg) return;
+    var sel = $po('df-et'); var want = [''].concat(poEtapas().map(function(e){ return e.id; })).join('|');
+    if(sel.dataset.k !== want){ sel.innerHTML = '<option value="">Todas as etapas</option>'; poEtapas().forEach(function(e){ var o = document.createElement('option'); o.value = e.id; o.textContent = e.nome; sel.appendChild(o); }); sel.dataset.k = want; sel.value = poDF.et; }
+    poSyncFilterUI();
+    var G = poFGastos();
+    poDKpis(c, G); poDEvol(c); poDGauge(c); poDPer(); poDComp(); poDEtapas(c); poDFF(c); poDLucro(c); poDWf(c); poDAlerts(c); poDForn(G); poDMix(); poDUlt(G);
+  }
+
+  /* ---------- KPIs ---------- */
+  function poDKpis(c, G){
+    var host = $po('dk'); host.innerHTML = '';
+    var f = poFisico(hojeISO());
+    var custoF = poSum(G, function(g){ return g.valor; });
+    var filt = !!(poPerRange() || poDF.et || poDF.tp);
+    var custoProj = poSum(c.rows, function(r){ return r.custoProj; }) + c.outros;
+    var lucroReal = f.valor * (1 - c.p) - c.gastoTot;
+    var margem = c.receitaTot > 0 ? c.resTot / c.receitaTot : 0;
+    var roi = custoProj > 0 ? c.resTot / custoProj : 0;
+    var dias = (function(){ var d0 = PO.gastos.map(function(g){ return g.data; }).filter(poOkd).sort(); if(!d0.length) return 0; return Math.max(1, poNwd(poDn(d0[0]), poDn(hojeISO()))); })();
+    var mat = poSum(G.filter(function(g){ return poTipoKey(g.tipo) === 'mat'; }), function(g){ return g.valor; }), mo = poSum(G.filter(function(g){ return poTipoKey(g.tipo) === 'mo'; }), function(g){ return g.valor; });
+    var T = [
+      ['Receita do contrato', poFmt(c.receitaTot), c.adit > 0 ? 'inclui ' + poFK(c.adit) + ' de aditivos' : 'contrato + aditivos', 'blue'],
+      [filt ? 'Custo no filtro' : 'Custo realizado', poFmt(custoF), filt ? 'de ' + poFmt(c.gastoTot) + ' no total' : (c.metaTot > 0 ? poPc(c.gastoTot / c.metaTot, 0) + ' da meta de ' + poFK(c.metaTot) : ''), ''],
+      ['Materiais', poFmt(mat), custoF > 0 ? poPc(mat / custoF, 0) + ' do custo' : '', ''],
+      ['Mão de obra', poFmt(mo), custoF > 0 ? poPc(mo / custoF, 0) + ' do custo' : '', ''],
+      ['Lucro projetado', poFmt(c.resTot), 'margem ' + poPc(margem) + ' sobre a receita', c.resTot >= 0 ? 'good' : 'bad', true],
+      ['Lucro realizado até hoje', poFmt(lucroReal), 'valor executado após impostos − gasto', lucroReal >= 0 ? 'good' : 'bad', true],
+      ['Rentabilidade (ROI)', poPc(roi), 'lucro projetado ÷ custo projetado de ' + poFK(custoProj), roi >= 0 ? 'good' : 'bad', true],
+      ['Obra executada', poPc(f.exec), f.prev != null ? 'previsto hoje: ' + poPc(f.prev) + ' (' + (f.exec >= f.prev ? '+' : '−') + Math.abs((f.exec - f.prev) * 100).toFixed(1).replace('.', ',') + ' p.p.)' : 'sem cronograma', f.prev != null && f.exec + 0.05 < f.prev ? 'bad' : 'good'],
+      ['Caixa da obra', poFmt(c.recebido - c.gastoTot), 'recebido ' + poFK(c.recebido) + ' − gasto ' + poFK(c.gastoTot), (c.recebido - c.gastoTot) >= 0 ? 'good' : 'bad', true],
+      ['Custo médio por dia útil', poFmt(dias ? c.gastoTot / dias : 0), dias + ' dias úteis desde o 1º gasto', '']
+    ];
+    T.forEach(function(t){ var d = document.createElement('div'); d.className = 't ' + (t[3] || ''); var l = document.createElement('div'); l.className = 'l'; l.textContent = t[0]; var v = document.createElement('div'); v.className = 'v' + (t[4] ? ' ' + t[3] : ''); v.textContent = t[1]; var s = document.createElement('div'); s.className = 'd'; s.textContent = t[2]; d.appendChild(l); d.appendChild(v); d.appendChild(s); host.appendChild(d); });
+  }
+
+  /* ---------- evolução acumulada ---------- */
+  function poDEvol(c){
+    var host = $po('ch-ev');
+    var r = poPerRange();
+    var allDates = [].concat(PO.gastos.map(function(g){ return g.data; }), PO.receitas.map(function(x){ return x.data; }), PO.avancos.map(function(a){ return a.data; }), poEtapas().map(function(e){ return e.ini; })).filter(poOkd).sort();
+    if(!allDates.length){ host.innerHTML = '<div class="po-empty">Ainda não há lançamentos.</div>'; $po('lg-ev').innerHTML = ''; $po('ev-per').textContent = ''; return; }
+    var a = poDn(allDates[0]), b = poDn(hojeISO()); var lastD = poDn(allDates[allDates.length - 1]); if(lastD > b && lastD - b < 3) b = lastD;
+    if(a > b) a = b - 6;
+    if(r){ a = Math.max(a, poDn(r[0])); b = Math.min(b, poDn(r[1])); }
+    if(b < a){ host.innerHTML = '<div class="po-empty">Sem dados no período escolhido.</div>'; $po('lg-ev').innerHTML = ''; return; }
+    if(b - a < 6) a = b - 6;
+    var G = poFGastos({noPer: true});
+    var es = poEtapas().filter(function(e){ return poPeso(e) > 0 && (!poDF.et || e.id === poDF.et); });
+    var showRec = !poDF.et && !poDF.tp, showExec = !poDF.tp;
+    var D = []; for(var n = a; n <= b; n++) D.push(n);
+    var byDay = {}; G.forEach(function(g){ if(!poOkd(g.data)) return; byDay[g.data] = (byDay[g.data] || 0) + (+g.valor || 0); });
+    var before = poSum(G.filter(function(g){ return poOkd(g.data) && poDn(g.data) < a; }), function(g){ return g.valor; });
+    var acc = before; var cost = D.map(function(n){ acc += byDay[poDs(n)] || 0; return acc; });
+    var execV = D.map(function(n){ var d = poDs(n); return poSum(es, function(e){ return poPeso(e) * poExecAt(e.id, d); }); });
+    var planC = D.map(function(n){ var d = poDs(n); return poSum(poEtapas().filter(function(e){ return !poDF.et || e.id === poDF.et; }), function(e){ var p = poPlannedAt(e, d); return p == null ? 0 : (+e.orcado || 0) * p; }); });
+    var hasPlan = !poDF.tp && planC.some(function(v){ return v > 0; });
+    var recV = D.map(function(n){ var d = poDs(n); return poSum(PO.receitas.filter(function(x){ return x.status === 'Recebido' && poOkd(x.data) && x.data <= d; }), function(x){ return x.valor; }); });
+    var S = [{k: 'Custo realizado', c: POC.cost, v: cost, w: 2.5}];
+    if(hasPlan) S.push({k: 'Custo previsto (cronograma × meta)', c: POC.plan, v: planC, dash: '5 4', w: 2});
+    if(showExec) S.push({k: 'Valor executado (medição)', c: POC.exec, v: execV, w: 2.5});
+    if(showRec) S.push({k: 'Recebido do cliente', c: POC.rec, v: recV, w: 2.5, step: true});
+    var W = Math.max(340, host.clientWidth || 700), H = Math.round(Math.min(320, Math.max(220, W * 0.42)));
+    var L = 52, R = 110, T = 14, B = 26;
+    var max = poNiceMax(Math.max(1, poMaxArr(S.map(function(s){ return poMaxArr(s.v); }))), 4);
+    var X = function(i){ return L + (W - L - R) * (D.length <= 1 ? 0 : i / (D.length - 1)); };
+    var Y = function(v){ return T + (H - T - B) * (1 - v / max.max); };
+    var svg = poSvgIn(host, W, H, 'Evolução acumulada de custo, valor executado e recebido');
+    for(var v = 0; v <= max.max + 1e-9; v += max.step){ poMk(svg, 'line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: POC.grid}); poMk(svg, 'text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: POC.axis}, poFAx(v)); }
+    var nT = Math.min(D.length, Math.max(2, Math.floor((W - L - R) / 70)));
+    for(var k = 0; k < nT; k++){ var i = Math.round(k * (D.length - 1) / Math.max(1, nT - 1)); poMk(svg, 'text', {x: X(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 10, fill: POC.axis}, poDbr(poDs(D[i])).slice(0, 5)); }
+    var ti = D.indexOf(poDn(hojeISO())); if(ti >= 0){ poMk(svg, 'line', {x1: X(ti), x2: X(ti), y1: T, y2: H - B, stroke: POC.mark, 'stroke-width': 1, 'stroke-dasharray': '2 3'}); poMk(svg, 'text', {x: X(ti), y: T - 3, 'text-anchor': 'middle', 'font-size': 10, fill: POC.mut}, 'hoje'); }
+    var ends = [];
+    S.forEach(function(s){ var d = ''; s.v.forEach(function(v, i){ if(i === 0) d += 'M' + X(i) + ',' + Y(v); else if(s.step) d += 'H' + X(i) + 'V' + Y(v); else d += 'L' + X(i) + ',' + Y(v); }); poMk(svg, 'path', {d: d, fill: 'none', stroke: s.c, 'stroke-width': s.w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': s.dash || 'none'}); ends.push({s: s, y: Y(s.v[s.v.length - 1])}); });
+    ends.sort(function(p, q){ return p.y - q.y; }); for(var j = 1; j < ends.length; j++) if(ends[j].y - ends[j - 1].y < 26) ends[j].y = ends[j - 1].y + 26;
+    ends.forEach(function(e){ var v = e.s.v[e.s.v.length - 1]; poMk(svg, 'circle', {cx: X(D.length - 1), cy: Y(v), r: 4, fill: e.s.c, stroke: POC.bg, 'stroke-width': 2}); poMk(svg, 'text', {x: W - R + 8, y: e.y - 1, 'font-size': 11, 'font-weight': 700, fill: POC.ink}, poFK(v)); poMk(svg, 'text', {x: W - R + 8, y: e.y + 11, 'font-size': 10, fill: POC.mut}, poShortNm(e.s.k.split(' (')[0], 16)); });
+    var cross = poMk(svg, 'line', {x1: 0, x2: 0, y1: T, y2: H - B, stroke: POC.mark, 'stroke-width': 1, opacity: 0});
+    var dots = S.map(function(s){ return poMk(svg, 'circle', {r: 5, fill: s.c, stroke: POC.bg, 'stroke-width': 2, opacity: 0}); });
+    var ov = poMk(svg, 'rect', {x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent'});
+    var move = function(ev){ var pt = svg.createSVGPoint(); var src = ev.touches ? ev.touches[0] : ev; pt.x = src.clientX; pt.y = src.clientY; var p = pt.matrixTransform(svg.getScreenCTM().inverse()); var i = Math.max(0, Math.min(D.length - 1, Math.round((p.x - L) / ((W - L - R) / Math.max(1, D.length - 1))))); cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('opacity', .5); S.forEach(function(s, j){ dots[j].setAttribute('cx', X(i)); dots[j].setAttribute('cy', Y(s.v[i])); dots[j].setAttribute('opacity', 1); }); var dd = poDs(D[i]); var dia = byDay[dd] || 0; poTipShow({clientX: src.clientX, clientY: src.clientY}, [poWd(D[i]) + ' ' + poDbr(dd)].concat(S.map(function(s){ return [s.c, s.k.split(' (')[0] + ': ' + poFmt(s.v[i])]; })).concat(dia ? ['Gasto neste dia: ' + poFmt(dia)] : [])); };
+    ov.addEventListener('mousemove', move); ov.addEventListener('touchmove', move, {passive: true}); ov.addEventListener('touchstart', move, {passive: true});
+    ov.addEventListener('mouseleave', function(){ poTipHide(); cross.setAttribute('opacity', 0); dots.forEach(function(d){ d.setAttribute('opacity', 0); }); });
+    $po('ev-per').textContent = poDbr(poDs(a)) + ' a ' + poDbr(poDs(b));
+    var lg = $po('lg-ev'); lg.innerHTML = ''; S.forEach(function(s){ var sp = document.createElement('span'); var i = document.createElement('i'); i.className = s.dash ? 'dash' : 'ln'; if(!s.dash) i.style.background = s.c; sp.appendChild(i); sp.appendChild(document.createTextNode(s.k)); lg.appendChild(sp); });
+    var th = $po('tb-ev').querySelector('thead'), tb = $po('tb-ev').querySelector('tbody'); th.innerHTML = ''; tb.innerHTML = '';
+    var hr = document.createElement('tr'); ['Data'].concat(S.map(function(s){ return s.k.split(' (')[0]; })).forEach(function(h, i){ var t = document.createElement('th'); t.textContent = h; if(i) t.className = 'n'; hr.appendChild(t); }); th.appendChild(hr);
+    for(var q = D.length - 1; q >= 0; q--){ var tr = document.createElement('tr'); var td0 = document.createElement('td'); td0.textContent = poDbr(poDs(D[q])); tr.appendChild(td0); S.forEach(function(s){ var td = document.createElement('td'); td.className = 'n'; td.textContent = poFmt0(s.v[q]); tr.appendChild(td); }); tb.appendChild(tr); }
+  }
+
+  /* ---------- medidores ---------- */
+  function poDGauge(c){
+    var host = $po('ch-gauge'); var f = poFisico(hojeISO());
+    var fin = c.metaTot > 0 ? c.gastoTot / c.metaTot : 0;
+    var W = Math.max(260, host.clientWidth || 300), H = 250;
+    var svg = poSvgIn(host, W, H, 'Medidores de avanço físico e consumo da meta de custo');
+    var arc = function(cx, cy, r, a0, a1){ var p = function(a){ return [cx + r * Math.cos(Math.PI * (1 - a)), cy - r * Math.sin(Math.PI * (1 - a))]; }; var s = p(a0), e = p(a1); return 'M' + s[0] + ',' + s[1] + ' A' + r + ',' + r + ' 0 0 1 ' + e[0] + ',' + e[1]; };
+    var g1 = function(cx, cy, r, val, mark, col, lab, sub){
+      poMk(svg, 'path', {d: arc(cx, cy, r, 0, 1), fill: 'none', stroke: POC.track, 'stroke-width': 16, 'stroke-linecap': 'round'});
+      var v = Math.max(0, Math.min(1, val)); if(v > 0.001) poMk(svg, 'path', {d: arc(cx, cy, r, 0, v), fill: 'none', stroke: col, 'stroke-width': 16, 'stroke-linecap': 'round'});
+      if(mark != null){ var m = Math.max(0, Math.min(1, mark)); var ang = Math.PI * (1 - m); poMk(svg, 'line', {x1: cx + (r - 13) * Math.cos(ang), y1: cy - (r - 13) * Math.sin(ang), x2: cx + (r + 13) * Math.cos(ang), y2: cy - (r + 13) * Math.sin(ang), stroke: POC.mark, 'stroke-width': 2.5}); }
+      poMk(svg, 'text', {x: cx, y: cy - 8, 'text-anchor': 'middle', 'font-size': Math.round(r * 0.42), 'font-weight': 800, fill: POC.ink}, poPc(val, 0));
+      poMk(svg, 'text', {x: cx, y: cy + 14, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: POC.ink}, lab);
+      poMk(svg, 'text', {x: cx, y: cy + 30, 'text-anchor': 'middle', 'font-size': 11, fill: POC.mut}, sub);
+    };
+    var r = Math.min(78, (W - 40) / 4.4);
+    g1(W * 0.27, 110, r, f.exec, f.prev, POC.exec, 'Físico executado', f.prev != null ? 'traço = previsto ' + poPc(f.prev, 0) : 'sem cronograma');
+    g1(W * 0.73, 110, r, fin, f.exec, fin > f.exec + 0.05 ? POC.bad : POC.cost, 'Meta de custo gasta', 'traço = físico ' + poPc(f.exec, 0));
+    var sg = poSitu(f.exec, f.prev); var msg = fin > f.exec + 0.05 ? 'Atenção: o gasto está avançando mais rápido que a obra.' : (f.prev != null && f.exec + 0.05 < f.prev ? 'Obra atrás do cronograma.' : 'Gasto compatível com o avanço da obra.');
+    poMk(svg, 'text', {x: W / 2, y: 185, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: sg[1] === 'late' || fin > f.exec + 0.05 ? POC.bad : POC.good}, 'Situação: ' + sg[0]);
+    poMk(svg, 'text', {x: W / 2, y: 204, 'text-anchor': 'middle', 'font-size': 11, fill: POC.mut}, msg);
+    var prox = poEtapas().filter(function(e){ return poPeso(e) > 0 && poOkd(e.fim) && poExecAt(e.id, hojeISO()) < 0.999; }).sort(function(p, q){ return p.fim < q.fim ? -1 : 1; })[0];
+    if(prox) poMk(svg, 'text', {x: W / 2, y: 226, 'text-anchor': 'middle', 'font-size': 11, fill: POC.mut}, 'Próxima entrega: ' + poShortNm(prox.nome, 24) + ' até ' + poDbr(prox.fim));
+  }
+
+  /* ---------- despesas por período ---------- */
+  function poBucketOf(d){ if(poDF.gr === 'dia') return d; if(poDF.gr === 'mes') return d.slice(0, 7) + '-01'; var n = poDn(d); var w = (new Date(n * 864e5).getUTCDay() + 6) % 7; return poDs(n - w); }
+  function poBucketLab(k){ if(poDF.gr === 'mes'){ var m = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+k.slice(5, 7) - 1]; return m + '/' + k.slice(2, 4); } if(poDF.gr === 'sem') return 'sem ' + poDbr(k).slice(0, 5); return poDbr(k).slice(0, 5); }
+  function poDPer(){
+    var host = $po('ch-per'); var G = poFGastos().filter(function(g){ return poOkd(g.data); });
+    if(!G.length){ host.innerHTML = '<div class="po-empty">Sem gastos nos filtros escolhidos.</div>'; $po('lg-per').innerHTML = ''; return; }
+    var B = {}; G.forEach(function(g){ var k = poBucketOf(g.data); B[k] = B[k] || {mat: 0, mo: 0, out: 0, n: 0}; B[k][poTipoKey(g.tipo)] += (+g.valor || 0); B[k].n++; });
+    var keys = Object.keys(B).sort();
+    if(poDF.gr !== 'mes' && keys.length > 1){ var st = poDF.gr === 'dia' ? 1 : 7; var full = []; for(var n = poDn(keys[0]); n <= poDn(keys[keys.length - 1]); n += st) full.push(poDs(n)); if(full.length <= 90){ full.forEach(function(k){ B[k] = B[k] || {mat: 0, mo: 0, out: 0, n: 0}; }); keys = full; } }
+    var W = Math.max(340, host.clientWidth || 700), H = 240, L = 52, R = 12, T = 18, Bm = 28;
+    var tot = function(k){ return B[k].mat + B[k].mo + B[k].out; }; var max = poNiceMax(Math.max(1, poMaxArr(keys.map(tot))), 4);
+    var bw = (W - L - R) / keys.length, w = Math.max(4, Math.min(46, bw * 0.62));
+    var Y = function(v){ return T + (H - T - Bm) * (1 - v / max.max); };
+    var svg = poSvgIn(host, W, H, 'Despesas por período empilhadas por tipo de custo');
+    for(var v = 0; v <= max.max + 1e-9; v += max.step){ poMk(svg, 'line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: POC.grid}); poMk(svg, 'text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: POC.axis}, poFAx(v)); }
+    var every = Math.ceil(keys.length / Math.max(1, Math.floor((W - L - R) / 58)));
+    var best = keys.reduce(function(m, k){ return tot(k) > tot(m) ? k : m; }, keys[0]);
+    keys.forEach(function(k, i){ var cx = L + bw * i + bw / 2; var y0 = Y(0); var segs = POTIPOS.filter(function(t){ return B[k][t[1]] > 0; });
+      segs.forEach(function(t, j){ var v = B[k][t[1]]; var h = Math.max(1, (H - T - Bm) * v / max.max); var top = j === segs.length - 1; var y = y0 - h; var gap = j > 0 ? 2 : 0;
+        if(top){ var rr = Math.min(4, h / 2, w / 2); poMk(svg, 'path', {d: 'M' + (cx - w / 2) + ',' + (y0 - gap) + ' V' + (y + rr) + ' Q' + (cx - w / 2) + ',' + y + ' ' + (cx - w / 2 + rr) + ',' + y + ' H' + (cx + w / 2 - rr) + ' Q' + (cx + w / 2) + ',' + y + ' ' + (cx + w / 2) + ',' + (y + rr) + ' V' + (y0 - gap) + ' Z', fill: POC[t[1]]}); }
+        else poMk(svg, 'rect', {x: cx - w / 2, y: y, width: w, height: Math.max(0.5, h - gap), fill: POC[t[1]]});
+        y0 = y; });
+      if(i % every === 0) poMk(svg, 'text', {x: cx, y: H - 10, 'text-anchor': 'middle', 'font-size': 10, fill: POC.axis}, poBucketLab(k));
+      if(k === best && tot(k) > 0) poMk(svg, 'text', {x: cx, y: Y(tot(k)) - 5, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: POC.ink}, poFK(tot(k)));
+      var hit = poMk(svg, 'rect', {x: L + bw * i, y: T, width: bw, height: H - T - Bm, fill: 'transparent'});
+      poHover(hit, function(){ return [(poDF.gr === 'sem' ? 'Semana de ' + poDbr(k) : poDF.gr === 'mes' ? poBucketLab(k) : poWd(poDn(k)) + ' ' + poDbr(k)), [POC.mat, 'Material: ' + poFmt(B[k].mat)], [POC.mo, 'Mão de obra: ' + poFmt(B[k].mo)], [POC.out, 'Outros: ' + poFmt(B[k].out)], 'Total: ' + poFmt(tot(k)) + ' · ' + B[k].n + ' lançamento(s)']; });
+    });
+    var lg = $po('lg-per'); lg.innerHTML = ''; POTIPOS.forEach(function(t){ var v = poSum(keys, function(k){ return B[k][t[1]]; }); var sp = document.createElement('span'); var i = document.createElement('i'); i.style.background = POC[t[1]]; sp.appendChild(i); sp.appendChild(document.createTextNode(t[0] + ' · ' + poFK(v))); lg.appendChild(sp); });
+  }
+
+  /* ---------- composição (rosca) ---------- */
+  function poDComp(){
+    var host = $po('ch-comp'); var G = poFGastos({noTipo: true});
+    var V = POTIPOS.map(function(t){ return {t: t, v: poSum(G.filter(function(g){ return poTipoKey(g.tipo) === t[1]; }), function(g){ return g.valor; })}; }); var tot = poSum(V, function(x){ return x.v; });
+    if(tot <= 0){ host.innerHTML = '<div class="po-empty">Sem gastos nos filtros escolhidos.</div>'; return; }
+    var W = Math.max(260, host.clientWidth || 300), H = 300, cx = W / 2, cy = 118, R = Math.min(100, W / 2 - 24), r = R * 0.62;
+    var svg = poSvgIn(host, W, H, 'Composição do custo por tipo');
+    var a0 = -Math.PI / 2;
+    V.forEach(function(x){ if(x.v <= 0) return; var a1 = a0 + 2 * Math.PI * x.v / tot; var sel = poDF.tp === x.t[0]; var off = sel ? 6 : 0; var am = (a0 + a1) / 2; var dx = Math.cos(am) * off, dy = Math.sin(am) * off;
+      var big = (a1 - a0) > Math.PI ? 1 : 0; var P = function(rad, a){ return [cx + dx + rad * Math.cos(a), cy + dy + rad * Math.sin(a)]; };
+      var d; if(x.v >= tot - 1e-9){ d = 'M' + (cx - R) + ',' + cy + ' a' + R + ',' + R + ' 0 1,0 ' + (2 * R) + ',0 a' + R + ',' + R + ' 0 1,0 ' + (-2 * R) + ',0 M' + (cx - r) + ',' + cy + ' a' + r + ',' + r + ' 0 1,1 ' + (2 * r) + ',0 a' + r + ',' + r + ' 0 1,1 ' + (-2 * r) + ',0'; }
+      else { var p1 = P(R, a0), p2 = P(R, a1), p3 = P(r, a1), p4 = P(r, a0); d = 'M' + p1 + ' A' + R + ',' + R + ' 0 ' + big + ' 1 ' + p2 + ' L' + p3 + ' A' + r + ',' + r + ' 0 ' + big + ' 0 ' + p4 + ' Z'; }
+      var p = poMk(svg, 'path', {d: d, fill: POC[x.t[1]], stroke: POC.bg, 'stroke-width': 2, 'fill-rule': 'evenodd', 'class': 'clk', opacity: poDF.tp && !sel ? .35 : 1});
+      p.addEventListener('click', function(){ poSetFilter('tp', sel ? '' : x.t[0]); });
+      poHover(p, function(){ return [x.t[0], poFmt(x.v), poPc(x.v / tot) + ' do custo', sel ? 'Clique para tirar o filtro' : 'Clique para filtrar']; });
+      if(x.v / tot > 0.06){ var lp = P((R + r) / 2, am); poMk(svg, 'text', {x: lp[0], y: lp[1] + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#fff', 'pointer-events': 'none'}, poPc(x.v / tot, 0)); }
+      a0 = a1; });
+    poMk(svg, 'text', {x: cx, y: cy - 2, 'text-anchor': 'middle', 'font-size': 11, fill: POC.mut, 'pointer-events': 'none'}, poDF.tp && poDF.et ? 'No filtro' : 'Total');
+    poMk(svg, 'text', {x: cx, y: cy + 16, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: POC.ink, 'pointer-events': 'none'}, poFK(tot));
+    V.forEach(function(x, i){ var y = cy + R + 28 + i * 20; poMk(svg, 'rect', {x: 24, y: y - 9, width: 11, height: 11, rx: 2, fill: POC[x.t[1]]}); poMk(svg, 'text', {x: 42, y: y, 'font-size': 12, fill: POC.ink}, x.t[0]); poMk(svg, 'text', {x: W - 24, y: y, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: POC.ink}, poFmt(x.v) + '  ·  ' + poPc(tot ? x.v / tot : 0, 0)); var h = poMk(svg, 'rect', {x: 16, y: y - 14, width: W - 32, height: 20, fill: 'transparent', 'class': 'clk'}); h.addEventListener('click', function(){ poSetFilter('tp', poDF.tp === x.t[0] ? '' : x.t[0]); }); });
+  }
+
+  /* ---------- barras horizontais ---------- */
+  function poHbarFrame(host, rows, label, extraH){ var W = Math.max(280, host.clientWidth || 340), labW = Math.min(120, W * 0.36), rowH = 26, T = 4; var H = T + rows.length * rowH + (extraH || 18); return {W: W, labW: labW, rowH: rowH, T: T, H: H, svg: poSvgIn(host, W, H, label)}; }
+  function poDEtapas(c){
+    var host = $po('ch-et'); var G = poFGastos();
+    var rows = poEtapas().map(function(e){ return {e: e, g: poSum(G.filter(function(x){ return x.etapa === e.id; }), function(x){ return x.valor; }), m: +e.orcado || 0}; }).filter(function(x){ return x.g > 0 || x.m > 0; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">—</div>'; return; }
+    var F = poHbarFrame(host, rows, 'Custo por etapa comparado à meta'); var W = F.W, labW = F.labW, rowH = F.rowH, T = F.T, svg = F.svg; var padR = 44;
+    var max = Math.max(1, poMaxArr(rows.map(function(x){ return Math.max(x.g, x.m); }))); var X = function(v){ return labW + (W - labW - padR) * v / max; };
+    rows.forEach(function(x, i){ var cy = T + i * rowH + rowH / 2; var sel = poDF.et === x.e.id; var over = x.m > 0 ? x.g > x.m : x.g > 0;
+      poMk(svg, 'text', {x: labW - 6, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, 'font-weight': sel ? 800 : 400, fill: POC.ink}, poShortNm(x.e.nome, 18));
+      poMk(svg, 'rect', {x: labW, y: cy - 6, width: W - labW - padR, height: 12, rx: 3, fill: POC.track});
+      if(x.g > 0) poMk(svg, 'rect', {x: labW, y: cy - 6, width: Math.max(3, X(x.g) - labW), height: 12, rx: 4, fill: over ? POC.bad : POC.cost, opacity: poDF.et && !sel ? .35 : 1});
+      if(x.m > 0) poMk(svg, 'line', {x1: X(x.m), x2: X(x.m), y1: cy - 10, y2: cy + 10, stroke: POC.mark, 'stroke-width': 2});
+      poMk(svg, 'text', {x: W - 2, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: over ? POC.bad : POC.mut}, x.m > 0 ? poPc(x.g / x.m, 0) : (x.g > 0 ? 's/ meta' : ''));
+      var h = poMk(svg, 'rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent', 'class': 'clk'}); h.addEventListener('click', function(){ poSetFilter('et', sel ? '' : x.e.id); });
+      poHover(h, function(){ return [x.e.nome, 'Gasto: ' + poFmt(x.g), 'Meta de custo: ' + poFmt(x.m), x.m > 0 ? ('Uso da meta: ' + poPc(x.g / x.m, 0) + (over ? ' — ACIMA DA META' : '')) : 'Etapa sem meta definida', 'Saldo da meta: ' + poFmt(x.m - x.g)]; }); });
+  }
+  function poDFF(c){
+    var host = $po('ch-ff'); var d = hojeISO();
+    var rows = c.rows.filter(function(r){ return poPeso(r.e) > 0 || r.meta > 0; }).map(function(r){ return {e: r.e, ex: poExecAt(r.e.id, d), fin: r.meta > 0 ? r.gasto / r.meta : 0, pl: poPlannedAt(r.e, d)}; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">—</div>'; return; }
+    var F = poHbarFrame(host, rows, 'Avanço físico e consumo da meta por etapa', 18); var W = F.W, labW = F.labW, rowH = F.rowH, T = F.T, svg = F.svg; var padR = 40;
+    var max = Math.max(1, poMaxArr(rows.map(function(r){ return Math.min(1.5, r.fin); }))); var X = function(v){ return labW + (W - labW - padR) * Math.min(v, 1.5) / max; };
+    if(max > 1){ poMk(svg, 'line', {x1: X(1), x2: X(1), y1: T, y2: F.H - 14, stroke: POC.plan, 'stroke-dasharray': '3 3'}); poMk(svg, 'text', {x: X(1), y: F.H - 3, 'text-anchor': 'middle', 'font-size': 9, fill: POC.axis}, '100%'); }
+    rows.forEach(function(r, i){ var cy = T + i * rowH + rowH / 2;
+      poMk(svg, 'text', {x: labW - 6, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, fill: POC.ink}, poShortNm(r.e.nome, 18));
+      poMk(svg, 'rect', {x: labW, y: cy - 8, width: Math.max(r.ex > 0 ? 3 : 0, X(r.ex) - labW), height: 7, rx: 3, fill: POC.exec});
+      poMk(svg, 'rect', {x: labW, y: cy + 1, width: Math.max(r.fin > 0 ? 3 : 0, X(r.fin) - labW), height: 7, rx: 3, fill: r.fin > r.ex + 0.15 ? POC.bad : POC.cost});
+      if(r.pl != null) poMk(svg, 'line', {x1: X(r.pl), x2: X(r.pl), y1: cy - 11, y2: cy - 3, stroke: POC.mark, 'stroke-width': 1.5});
+      poMk(svg, 'text', {x: W - 2, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: POC.mut}, poPc(r.ex, 0));
+      var h = poMk(svg, 'rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent'});
+      poHover(h, function(){ return [r.e.nome, [POC.exec, 'Executado: ' + poPc(r.ex, 0)], [POC.cost, 'Meta de custo gasta: ' + poPc(r.fin, 0)], r.pl != null ? 'Previsto hoje: ' + poPc(r.pl, 0) : 'Sem datas no cronograma', r.fin > r.ex + 0.15 ? 'Gasto à frente do avanço físico' : ''].filter(Boolean); }); });
+  }
+  function poDLucro(c){
+    var host = $po('ch-luc'); var rows = c.rows.filter(function(r){ return r.receita > 0 || r.gasto > 0 || r.meta > 0; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">—</div>'; return; }
+    var F = poHbarFrame(host, rows, 'Lucro projetado por etapa'); var W = F.W, labW = F.labW, rowH = F.rowH, T = F.T, svg = F.svg;
+    var mx = Math.max(1, poMaxArr(rows.map(function(r){ return Math.abs(r.res); }))); var z = labW + (W - labW) / 2; var half = (W - labW) / 2 - 46; var X = function(v){ return z + half * v / mx; };
+    poMk(svg, 'line', {x1: z, x2: z, y1: T, y2: F.H - 14, stroke: POC.plan});
+    rows.forEach(function(r, i){ var cy = T + i * rowH + rowH / 2; var pos = r.res >= 0;
+      poMk(svg, 'text', {x: labW - 6, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, fill: POC.ink}, poShortNm(r.e.nome, 18));
+      var w = Math.abs(X(r.res) - z); if(w > 0.5) poMk(svg, 'rect', {x: pos ? z : z - w, y: cy - 6, width: Math.max(2, w), height: 12, rx: 3, fill: pos ? POC.good : POC.bad});
+      var inside = w > 62; var lx = inside ? (pos ? z + w - 4 : z - w + 4) : (pos ? z + w + 4 : z - w - 4); poMk(svg, 'text', {x: lx, y: cy + 4, 'text-anchor': (pos !== inside) ? 'start' : 'end', 'font-size': 10, 'font-weight': 700, fill: inside ? '#0b0b0e' : (pos ? POC.good : POC.bad), 'pointer-events': 'none'}, (pos ? '+' : '−') + poFK(Math.abs(r.res)));
+      var h = poMk(svg, 'rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent'});
+      poHover(h, function(){ return [r.e.nome, 'Receita: ' + poFmt(r.receita), 'Impostos: ' + poFmt(r.receita * c.p), 'Custo projetado: ' + poFmt(r.custoProj) + (r.e.concluida ? ' (gasto real)' : ' (maior entre gasto e meta)'), 'Lucro: ' + poFmt(r.res)]; }); });
+  }
+  function poDWf(c){
+    var host = $po('ch-wf');
+    var custoProjTot = poSum(c.rows, function(r){ return r.custoProj; }) + c.outros; var imp = c.receitaTot * c.p; var falta = Math.max(0, custoProjTot - c.gastoTot);
+    var steps = [['Receita do contrato', c.receitaTot, 'tot'], ['Impostos (' + poPc(c.p, 1) + ')', -imp, 'neg'], ['Custo já realizado', -c.gastoTot, 'neg'], ['Custo a realizar', -falta, 'neg'], ['Lucro projetado', c.resTot, 'res']];
+    var W = Math.max(340, host.clientWidth || 700), H = 250, L = 52, R = 12, T = 22, B = 40;
+    var max = poNiceMax(Math.max(1, c.receitaTot), 4); var minV = Math.min(0, c.resTot);
+    var Y = function(v){ return T + (H - T - B) * (max.max - v) / (max.max - minV); };
+    var svg = poSvgIn(host, W, H, 'Cascata da receita ao lucro projetado');
+    for(var v = 0; v <= max.max + 1e-9; v += max.step){ poMk(svg, 'line', {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: POC.grid}); poMk(svg, 'text', {x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: POC.axis}, poFAx(v)); }
+    var bw = (W - L - R) / steps.length, w = Math.min(90, bw * 0.6); var run = 0;
+    steps.forEach(function(s, i){ var cx = L + bw * i + bw / 2; var y0, y1, col;
+      if(s[2] === 'tot'){ y0 = 0; y1 = s[1]; run = s[1]; col = '#d9d9de'; }
+      else if(s[2] === 'res'){ y0 = 0; y1 = s[1]; col = s[1] >= 0 ? POC.good : POC.bad; }
+      else { y0 = run; y1 = run + s[1]; run = y1; col = i === 2 ? POC.cost : (i === 3 ? '#2f5e8f' : '#6a6a76'); }
+      var top = Math.min(Y(y0), Y(y1)), h = Math.max(1, Math.abs(Y(y0) - Y(y1)));
+      poMk(svg, 'rect', {x: cx - w / 2, y: top, width: w, height: h, rx: 3, fill: col});
+      if(i < steps.length - 1){ var ny = Y(run); poMk(svg, 'line', {x1: cx + w / 2, x2: cx + bw - w / 2, y1: ny, y2: ny, stroke: '#5a5a66', 'stroke-dasharray': '3 3'}); }
+      poMk(svg, 'text', {x: cx, y: top - 6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: POC.ink}, (s[1] < 0 ? '−' : '') + poFK(Math.abs(s[1])));
+      var words = s[0].split(' '); var l1 = words.slice(0, 2).join(' '), l2 = words.slice(2).join(' ');
+      poMk(svg, 'text', {x: cx, y: H - B + 16, 'text-anchor': 'middle', 'font-size': 10.5, fill: POC.mut}, l1); if(l2) poMk(svg, 'text', {x: cx, y: H - B + 29, 'text-anchor': 'middle', 'font-size': 10.5, fill: POC.mut}, l2);
+      var hh = poMk(svg, 'rect', {x: L + bw * i, y: T, width: bw, height: H - T - B, fill: 'transparent'});
+      poHover(hh, function(){ return [s[0], poFmt(s[1]), c.receitaTot > 0 ? poPc(Math.abs(s[1]) / c.receitaTot) + ' da receita' : ''].filter(Boolean); }); });
+  }
+  function poDAlerts(c){
+    var host = $po('al'); host.innerHTML = ''; var A = []; var d = hojeISO(); var f = poFisico(d);
+    c.rows.forEach(function(r){ if(r.meta > 0 && r.gasto > r.meta) A.push(['a-bad', r.e.nome + ': gasto ' + poFmt(r.gasto) + ' passou a meta de ' + poFmt(r.meta) + ' (' + poPc(r.gasto / r.meta, 0) + ').']); else if(r.meta > 0 && r.gasto > 0.85 * r.meta) A.push(['a-warn', r.e.nome + ': já usou ' + poPc(r.gasto / r.meta, 0) + ' da meta de custo.']); });
+    poEtapas().filter(function(e){ return poPeso(e) > 0; }).forEach(function(e){ var ex = poExecAt(e.id, d), pl = poPlannedAt(e, d); if(pl != null && ex + 0.05 < pl) A.push(['a-warn', e.nome + ': executado ' + poPc(ex, 0) + ', previsto ' + poPc(pl, 0) + ' para hoje.']); if(poOkd(e.fim) && e.fim < d && ex < 0.999) A.push(['a-bad', e.nome + ': fim previsto em ' + poDbr(e.fim) + ' e a etapa não está concluída.']); });
+    var fin = c.metaTot > 0 ? c.gastoTot / c.metaTot : 0; if(fin > f.exec + 0.05) A.push(['a-bad', 'Gasto total (' + poPc(fin, 0) + ' da meta) está à frente do avanço físico (' + poPc(f.exec, 0) + ').']);
+    var dif = f.valor - c.recebido; if(dif > 0) A.push(['a-warn', 'Há ' + poFmt(dif) + ' de serviço executado ainda não recebido — avalie emitir nova medição.']);
+    var ini = poEtapas().map(function(e){ return e.ini; }).filter(poOkd).sort()[0]; var lim = ini ? poDs(poDn(ini) - 20) : null;
+    PO.gastos.forEach(function(g){ if(!poOkd(g.data)) A.push(['a-warn', 'Gasto "' + (g.descricao || '') + '" está sem data válida.']); else if(g.data > d) A.push(['a-warn', 'Gasto "' + (g.descricao || '') + '" tem data futura (' + poDbr(g.data) + ').']); else if(lim && g.data < lim) A.push(['a-warn', 'Gasto "' + poShortNm(g.descricao, 40) + '" está datado em ' + poDbr(g.data) + ', antes do início da obra — confira a data.']); });
+    var dup = {}; PO.avancos.forEach(function(a){ var k = a.etapa + '|' + a.data; (dup[k] = dup[k] || []).push(+a.pct || 0); }); Object.keys(dup).forEach(function(k){ var v = dup[k]; if(v.length > 1 && poMaxArr(v) - Math.min.apply(null, v) >= 50){ var p = k.split('|'); A.push(['a-warn', poEtNome(p[0]) + ': há avanços diferentes no mesmo dia ' + poDbr(p[1]) + ' (' + v.join('%, ') + '%) — vale apenas o último registrado.']); } });
+    if(!A.length) A.push(['a-ok', 'Nenhum ponto de atenção: custos dentro das metas e obra no prazo.']);
+    A.slice(0, 9).forEach(function(a){ var x = document.createElement('div'); x.className = a[0]; x.textContent = a[1]; host.appendChild(x); });
+    if(A.length > 9){ var x = document.createElement('div'); x.className = 'small muted'; x.textContent = '+ ' + (A.length - 9) + ' outro(s) ponto(s).'; host.appendChild(x); }
+  }
+  var poNormF = function(s){ return String(s || 'Sem fornecedor').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '') || 'SEMFORNECEDOR'; };
+  function poDForn(G){
+    var host = $po('ch-forn'); var M = {};
+    G.forEach(function(g){ var k = poNormF(g.fornecedor); M[k] = M[k] || {v: 0, n: 0, names: {}, tp: {}}; M[k].v += (+g.valor || 0); M[k].n++; var nm = String(g.fornecedor || 'Sem fornecedor').trim(); M[k].names[nm] = (M[k].names[nm] || 0) + 1; var t = poTipoKey(g.tipo); M[k].tp[t] = (M[k].tp[t] || 0) + (+g.valor || 0); });
+    var rows = Object.keys(M).map(function(k){ var nm = Object.keys(M[k].names).sort(function(a, b){ return M[k].names[b] - M[k].names[a]; })[0]; var tp = Object.keys(M[k].tp).sort(function(a, b){ return M[k].tp[b] - M[k].tp[a]; })[0]; return {nm: nm, v: M[k].v, n: M[k].n, tp: tp}; }).sort(function(a, b){ return b.v - a.v; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">Sem gastos nos filtros escolhidos.</div>'; return; }
+    if(rows.length > 8){ var rest = rows.slice(7); rows = rows.slice(0, 7).concat([{nm: 'Outros (' + rest.length + ')', v: poSum(rest, function(x){ return x.v; }), n: poSum(rest, function(x){ return x.n; }), tp: 'out', other: true}]); }
+    var tot = poSum(rows, function(x){ return x.v; }); var F = poHbarFrame(host, rows, 'Maiores fornecedores'); var W = F.W, labW = F.labW, rowH = F.rowH, T = F.T, svg = F.svg; var padR = 64;
+    var max = Math.max(1, poMaxArr(rows.map(function(x){ return x.v; }))); var X = function(v){ return labW + (W - labW - padR) * v / max; };
+    rows.forEach(function(x, i){ var cy = T + i * rowH + rowH / 2;
+      poMk(svg, 'text', {x: labW - 6, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, fill: POC.ink}, poShortNm(x.nm, 17));
+      poMk(svg, 'rect', {x: labW, y: cy - 6, width: Math.max(3, X(x.v) - labW), height: 12, rx: 4, fill: x.other ? '#5a5a66' : POC[x.tp]});
+      poMk(svg, 'text', {x: X(x.v) + 5, y: cy + 4, 'font-size': 11, 'font-weight': 700, fill: POC.ink}, poFK(x.v));
+      var h = poMk(svg, 'rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent'}); poHover(h, function(){ return [x.nm, 'Total: ' + poFmt(x.v), x.n + ' lançamento(s)', poPc(x.v / tot, 0) + ' do custo no filtro']; }); });
+  }
+  function poDMix(){
+    var host = $po('ch-mx'); var G = poFGastos({noTipo: true});
+    var rows = poEtapas().map(function(e){ var gs = G.filter(function(g){ return g.etapa === e.id; }); var o = {e: e, mat: 0, mo: 0, out: 0}; gs.forEach(function(g){ o[poTipoKey(g.tipo)] += (+g.valor || 0); }); o.t = o.mat + o.mo + o.out; return o; }).filter(function(o){ return o.t > 0; });
+    if(!rows.length){ host.innerHTML = '<div class="po-empty">Sem gastos nos filtros escolhidos.</div>'; return; }
+    var F = poHbarFrame(host, rows, 'Divisão do gasto de cada etapa por tipo', 28); var W = F.W, labW = F.labW, rowH = F.rowH, T = F.T, svg = F.svg; var padR = 48;
+    rows.forEach(function(o, i){ var cy = T + i * rowH + rowH / 2; var x = labW; var span = W - labW - padR;
+      poMk(svg, 'text', {x: labW - 6, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, fill: POC.ink}, poShortNm(o.e.nome, 18));
+      var segs = POTIPOS.filter(function(t){ return o[t[1]] > 0; }); segs.forEach(function(t, j){ var w = span * o[t[1]] / o.t; poMk(svg, 'rect', {x: x + (j ? 1 : 0), y: cy - 7, width: Math.max(1, w - (j ? 2 : 0)), height: 14, rx: 3, fill: POC[t[1]]}); if(w > 34) poMk(svg, 'text', {x: x + w / 2, y: cy + 4, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#fff', 'pointer-events': 'none'}, poPc(o[t[1]] / o.t, 0)); x += w; });
+      poMk(svg, 'text', {x: W - 2, y: cy + 4, 'text-anchor': 'end', 'font-size': 11, 'font-weight': 700, fill: POC.mut}, poFK(o.t));
+      var h = poMk(svg, 'rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent'}); poHover(h, function(){ return [o.e.nome, [POC.mat, 'Material: ' + poFmt(o.mat)], [POC.mo, 'Mão de obra: ' + poFmt(o.mo)], [POC.out, 'Outros: ' + poFmt(o.out)], 'Total: ' + poFmt(o.t)]; }); });
+    var lx = labW; POTIPOS.forEach(function(t){ poMk(svg, 'rect', {x: lx, y: F.H - 14, width: 10, height: 10, rx: 2, fill: POC[t[1]]}); poMk(svg, 'text', {x: lx + 14, y: F.H - 5, 'font-size': 11, fill: POC.mut}, t[0]); lx += 14 + t[0].length * 6.4 + 14; });
+  }
+  function poDUlt(G){
+    var tb = $po('tb-ult').querySelector('tbody'); tb.innerHTML = '';
+    var rows = G.slice().sort(function(a, b){ return ((b.data || '') + (b.criado || '')).localeCompare((a.data || '') + (a.criado || '')); }).slice(0, 8);
+    if(!rows.length){ var tr = document.createElement('tr'); var td = document.createElement('td'); td.colSpan = 3; td.className = 'muted'; td.textContent = 'Sem gastos nos filtros escolhidos.'; tr.appendChild(td); tb.appendChild(tr); return; }
+    rows.forEach(function(g){ var tr = document.createElement('tr'); var a = document.createElement('td'); a.textContent = poDbr(g.data).slice(0, 5); a.style.whiteSpace = 'nowrap'; var b = document.createElement('td'); var sw = document.createElement('i'); sw.style.cssText = 'display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:' + POC[poTipoKey(g.tipo)]; b.appendChild(sw); b.appendChild(document.createTextNode(poShortNm(g.descricao || '(sem descrição)', 34))); b.title = (g.descricao || '') + ' · ' + (g.fornecedor || '') + ' · ' + poEtNome(g.etapa); var cc = document.createElement('td'); cc.className = 'n'; cc.textContent = poFmt0(+g.valor || 0); tr.appendChild(a); tr.appendChild(b); tr.appendChild(cc); tb.appendChild(tr); });
+  }
+
+
+  /* =====================================================================
+     PAINEL DE OBRAS — lista de obras, criar/editar obra, importação e equipe
+     ===================================================================== */
+  var PO_TEMPLATES = {
+    residencial: ['Serviços preliminares e canteiro', 'Fundação', 'Estrutura (pilares, vigas e lajes)', 'Alvenaria', 'Cobertura', 'Instalações elétricas', 'Instalações hidrossanitárias', 'Reboco e revestimentos', 'Pisos e cerâmicas', 'Esquadrias', 'Pintura', 'Limpeza e entrega'],
+    reforma: ['Demolição e retirada', 'Alvenaria e ampliação', 'Instalações elétricas', 'Instalações hidrossanitárias', 'Revestimentos', 'Pisos', 'Forro e cobertura', 'Pintura', 'Limpeza e entrega'],
+    topografia: ['Mobilização da equipe', 'Levantamento de campo', 'Processamento dos dados', 'Projeto / desenho técnico', 'Memorial descritivo e ART', 'Entrega ao cliente'],
+    vazio: []
+  };
+  var PO_FUNCOES = ['Engenheiro responsável', 'Responsável técnico', 'Gestor do contrato', 'Mestre de obras', 'Encarregado', 'Almoxarife', 'Técnico de segurança', 'Topógrafo', 'Pedreiro', 'Servente', 'Eletricista', 'Encanador', 'Carpinteiro', 'Armador', 'Pintor', 'Equipe terceirizada'];
+
+  /* ---------- tela de escolha: lista de obras ---------- */
+  function renderPaineis(){
+    var grid = $po('lgrid'); if(!grid) return;
+    var busca = (val('po-lbusca') || '').toLowerCase(), st = $po('lstatus').value;
+    var lista = state.obras.filter(function(o){
+      var s = o.status || 'ativa';
+      if(st === 'ativas' && s !== 'ativa') return false;
+      if(st && st !== 'ativas' && s !== st) return false;
+      if(busca && ((o.nome || '') + ' ' + (o.cliente || '') + ' ' + (o.contrato || '') + ' ' + (o.descricao || '')).toLowerCase().indexOf(busca) === -1) return false;
+      return true;
+    }).sort(function(a, b){ return (a.status === 'arquivada') - (b.status === 'arquivada') || (a.nome || '').localeCompare(b.nome || '', 'pt-BR'); });
+    var ativas = state.obras.filter(function(o){ return (o.status || 'ativa') === 'ativa'; });
+    var soma = function(k){ return ativas.reduce(function(s, o){ return s + (+((o.resumo || {})[k]) || 0); }, 0); };
+    var atras = ativas.filter(function(o){ return (o.resumo || {}).situacaoCls === 'late'; }).length;
+    var lucro = soma('lucro');
+    $po('lkpis').innerHTML = [
+      {l: 'Obras em andamento', v: ativas.length, f: atras ? atras + ' atrasada(s)' : 'nenhuma atrasada', c: 'var(--gold)'},
+      {l: 'Contratos em andamento', v: poFK(soma('receita')), f: 'receita + aditivos', c: 'var(--blue)'},
+      {l: 'Gasto lançado', v: poFK(soma('gasto')), f: 'nas obras em andamento', c: 'var(--slate)'},
+      {l: 'Lucro projetado', v: poFK(lucro), f: 'após impostos', c: lucro >= 0 ? 'var(--green)' : 'var(--red)'}
+    ].map(function(k){ return '<div class="kpi-card" style="--kc:' + k.c + '"><div class="kpi-label">' + k.l + '</div><div class="kpi-value" style="font-size:26px;">' + k.v + '</div><div class="kpi-foot">' + k.f + '</div></div>'; }).join('');
+    if(!lista.length){
+      grid.innerHTML = '<div class="empty-mini" style="grid-column:1/-1; padding:30px;">' + (state.obras.length ? 'Nenhuma obra encontrada com esses filtros.' : 'Nenhuma obra cadastrada ainda.' + (poPode() ? ' Clique em "+ Nova obra" para criar o primeiro painel.' : '')) + '</div>';
+      return;
+    }
+    grid.innerHTML = lista.map(function(o){
+      var r = o.resumo || {}; var s = o.status || 'ativa';
+      var cls = s === 'arquivada' ? 'arq' : (s === 'concluida' || r.situacaoCls === 'done' ? 'done' : (r.situacaoCls === 'late' ? 'late' : ''));
+      var exec = +r.exec || 0, prev = r.prev;
+      var stLab = s === 'arquivada' ? ['Arquivada', 'idle'] : (s === 'concluida' ? ['Concluída', 'done'] : [r.situacao || 'Sem lançamentos', r.situacaoCls || 'idle']);
+      return '<div class="po-card ' + cls + '" data-po-abrir="' + esc(o.id) + '" tabindex="0" role="button" aria-label="Abrir painel da obra ' + esc(o.nome) + '">' +
+        '<div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;"><div style="min-width:0;"><h4>' + esc(o.nome) + '</h4>' +
+        '<div class="sub">' + esc([o.cliente, o.contrato ? 'Contrato Nº ' + o.contrato : ''].filter(Boolean).join(' · ') || o.descricao || '—') + '</div></div>' +
+        '<span class="po-st ' + stLab[1] + '">' + esc(stLab[0]) + '</span></div>' +
+        '<div class="po-prog-lab"><span>Executado <b style="color:var(--white)">' + poPc(exec, 0) + '</b></span><span>' + (prev != null ? 'previsto hoje ' + poPc(prev, 0) : 'sem cronograma') + '</span></div>' +
+        '<div class="po-prog"><i style="width:' + Math.min(100, exec * 100) + '%"></i>' + (prev != null ? '<b style="left:calc(' + Math.min(100, prev * 100) + '% - 1px)"></b>' : '') + '</div>' +
+        '<div class="row2"><div><span>Contrato</span><b>' + poFK(+r.receita || 0) + '</b></div><div><span>Gasto</span><b>' + poFK(+r.gasto || 0) + '</b></div>' +
+        '<div><span>Lucro proj.</span><b style="color:' + ((+r.lucro || 0) >= 0 ? 'var(--green)' : 'var(--red)') + '">' + poFK(+r.lucro || 0) + '</b></div></div>' +
+        '<div class="foot"><span>' + (r.inicio ? poDbr(r.inicio) + ' → ' + poDbr(r.fim) : 'datas a definir') + '</span><span>' + (r.atualizadoEm ? 'atualizado ' + fmtDataHora(r.atualizadoEm) : 'abra para calcular') + '</span></div>' +
+        '</div>';
+    }).join('');
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-po-abrir]'), function(el){
+      el.addEventListener('click', function(){ poAbrir(el.getAttribute('data-po-abrir')); });
+      el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); poAbrir(el.getAttribute('data-po-abrir')); } });
+    });
+  }
+
+  /* ---------- criar / editar obra ---------- */
+  var poEdit = { id: null, linhas: [], importado: null };
+  function poNovaEtapaId(){ return 'et_' + Math.random().toString(36).slice(2, 9); }
+  function poAplicarTemplate(nome){
+    if(poEdit.linhas.some(function(l){ return l.nome || l.receita || l.orcado; }) && !confirm('Substituir as etapas atuais pelo modelo escolhido?')) return;
+    poEdit.linhas = (PO_TEMPLATES[nome] || []).map(function(n){ return {id: poNovaEtapaId(), nome: n, receita: 0, orcado: 0, ini: '', fim: ''}; });
+    if(!poEdit.linhas.length) poEdit.linhas.push({id: poNovaEtapaId(), nome: '', receita: 0, orcado: 0, ini: '', fim: ''});
+    poRenderEtLinhas();
+  }
+  function poRenderEtLinhas(){
+    var body = document.getElementById('poO-etapas');
+    body.innerHTML = poEdit.linhas.map(function(l, i){
+      return '<tr data-i="' + i + '"><td>' + (i + 1) + '</td>' +
+        '<td><input data-f="nome" value="' + esc(l.nome) + '" placeholder="Nome da etapa"></td>' +
+        '<td><input data-f="receita" class="num" inputmode="decimal" value="' + (l.receita ? poFmt0(l.receita) : '') + '" placeholder="0,00"></td>' +
+        '<td><input data-f="orcado" class="num" inputmode="decimal" value="' + (l.orcado ? poFmt0(l.orcado) : '') + '" placeholder="0,00"></td>' +
+        '<td><input data-f="ini" type="date" value="' + esc(l.ini || '') + '"></td>' +
+        '<td><input data-f="fim" type="date" value="' + esc(l.fim || '') + '"></td>' +
+        '<td style="white-space:nowrap;"><button type="button" class="icon-mini" data-up="' + i + '" title="Subir">▲</button><button type="button" class="icon-mini" data-rm="' + i + '" title="Remover">✕</button></td></tr>';
+    }).join('') || '<tr><td colspan="7" class="ct-itens-vazio">Nenhuma etapa. Escolha um modelo acima ou clique em "+ Adicionar etapa".</td></tr>';
+    Array.prototype.forEach.call(body.querySelectorAll('tr[data-i]'), function(tr){
+      var i = +tr.getAttribute('data-i');
+      Array.prototype.forEach.call(tr.querySelectorAll('[data-f]'), function(inp){
+        inp.addEventListener(inp.type === 'date' ? 'change' : 'input', function(){
+          var f = inp.getAttribute('data-f');
+          poEdit.linhas[i][f] = (f === 'receita' || f === 'orcado') ? (poParseBR(inp.value) || 0) : inp.value;
+          poTotEtapas();
+        });
+      });
+    });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-rm]'), function(b){ b.addEventListener('click', function(){ poEdit.linhas.splice(+b.getAttribute('data-rm'), 1); poRenderEtLinhas(); }); });
+    Array.prototype.forEach.call(body.querySelectorAll('[data-up]'), function(b){ b.addEventListener('click', function(){ var i = +b.getAttribute('data-up'); if(i < 1) return; var t = poEdit.linhas[i]; poEdit.linhas[i] = poEdit.linhas[i - 1]; poEdit.linhas[i - 1] = t; poRenderEtLinhas(); }); });
+    poTotEtapas();
+  }
+  function poTotEtapas(){
+    var r = poEdit.linhas.reduce(function(s, l){ return s + (+l.receita || 0); }, 0), m = poEdit.linhas.reduce(function(s, l){ return s + (+l.orcado || 0); }, 0);
+    document.getElementById('poO-tot').innerHTML = poEdit.linhas.length + ' etapa(s) · receita total <b>' + poFmt(r) + '</b> · meta de custo <b>' + poFmt(m) + '</b>' + (r > 0 && m > 0 ? ' · margem bruta ' + poPc((r - m) / r) : '');
+  }
+  function poNaoUteisTexto(arr){
+    var ds = (arr || []).slice().sort(); var out = []; var i = 0;
+    while(i < ds.length){ var j = i; while(j + 1 < ds.length && poDn(ds[j + 1]) === poDn(ds[j]) + 1) j++; out.push(j > i ? poDbr(ds[i]) + ' a ' + poDbr(ds[j]) : poDbr(ds[i])); i = j + 1; }
+    return out.join(', ');
+  }
+  function poParseNaoUteis(txt){
+    var res = [], erro = null;
+    var toIso = function(s){ var m = String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) return null; var iso = m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2); return poOkd(iso) ? iso : null; };
+    String(txt || '').split(/[,;\n]/).map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(tok){
+      var p = tok.split(/\s+a\s+|\s+até\s+/i);
+      var a = toIso(p[0]), b = p[1] ? toIso(p[1]) : a;
+      if(!a || !b){ erro = '"' + tok + '" não é uma data válida (use dd/mm/aaaa).'; return; }
+      if(b < a){ var t = a; a = b; b = t; }
+      for(var n = poDn(a); n <= poDn(b) && res.length < 800; n++) res.push(poDs(n));
+    });
+    return {datas: Array.from(new Set(res)).sort(), erro: erro};
+  }
+  function poAbrirModalObra(id){
+    if(!exigir('paineis')) return;
+    var o = id ? (PO.id === id && PO.cfg ? PO.cfg : state.obras.find(function(x){ return x.id === id; })) : null;
+    poEdit = { id: o ? o.id : null, linhas: [], importado: null };
+    document.getElementById('poObraTitulo').textContent = o ? 'Editar obra' : 'Nova obra — criar painel';
+    document.getElementById('poObraTag').textContent = o ? (o.nome || '') : 'Painel de Obras';
+    setVal('poO-nome', o ? o.nome : ''); setVal('poO-contrato', o ? o.contrato : ''); setVal('poO-cliente', o ? o.cliente : '');
+    setVal('poO-desc', o ? o.descricao : ''); setVal('poO-end', o ? o.endereco : '');
+    setVal('poO-imp', o && typeof o.impostosPct === 'number' ? o.impostosPct : 6);
+    setVal('poO-status', o ? (o.status || 'ativa') : 'ativa');
+    document.getElementById('poO-status-wrap').style.visibility = o ? 'visible' : 'hidden';
+    document.getElementById('poO-projeto').innerHTML = '<option value="">Não vincular</option>' + state.projetos.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(trim(p.servico)) + ' — ' + esc(p.contratante) + '</option>'; }).join('');
+    setVal('poO-projeto', o ? (o.projetoId || '') : '');
+    var nu = o ? (o.naoUteis || []) : [];
+    setVal('poO-naouteis', poNaoUteisTexto(nu));
+    document.getElementById('poO-recesso') && (document.getElementById('poO-recesso').checked = o ? o.recesso !== false : true);
+    poEdit.linhas = o ? (o.etapas || []).filter(function(e){ return e.id !== 'aditivos'; }).map(function(e){ return Object.assign({}, e); }) : [];
+    if(!o) poAplicarTemplateSilencioso('residencial');
+    poRenderEtLinhas();
+    document.getElementById('poO-tpls').style.display = '';
+    document.getElementById('poO-import-wrap').style.display = o ? 'none' : '';
+    setVal('poO-import', ''); document.getElementById('poO-import-info').textContent = 'Traz as etapas (com valores e datas), os gastos, os recebimentos e o histórico de avanços.';
+    document.getElementById('poO-excluir').style.display = (o && pode('excluirObra')) ? '' : 'none';
+    var b = document.getElementById('poO-save'); b.disabled = false; b.textContent = o ? 'Salvar alterações' : 'Criar painel da obra';
+    setOverlayVisible('poObraOverlay', true, 'flex');
+    setTimeout(function(){ document.getElementById('poO-nome').focus(); }, 60);
+  }
+  function poAplicarTemplateSilencioso(nome){ poEdit.linhas = (PO_TEMPLATES[nome] || []).map(function(n){ return {id: poNovaEtapaId(), nome: n, receita: 0, orcado: 0, ini: '', fim: ''}; }); }
+  function poFecharModalObra(){ setOverlayVisible('poObraOverlay', false); }
+
+  function poLerImport(file){
+    if(!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var d; try{ d = JSON.parse(fr.result); }catch(e){ toast('Arquivo inválido: não é um JSON.'); return; }
+      var cfg = d && (d.config || d.cfg);
+      if(!cfg || !Array.isArray(cfg.etapas)){ toast('Este arquivo não parece ser um backup de painel de obra (faltam as etapas).'); setVal('poO-import', ''); return; }
+      poEdit.importado = d;
+      poEdit.linhas = cfg.etapas.filter(function(e){ return e && e.id !== 'aditivos'; }).map(function(e){ return {id: e.id || poNovaEtapaId(), nome: e.nome || '', receita: +e.receita || 0, orcado: +e.orcado || 0, ini: poOkd(e.ini) ? e.ini : '', fim: poOkd(e.fim) ? e.fim : '', concluida: !!e.concluida}; });
+      poRenderEtLinhas();
+      if(typeof cfg.impostosPct === 'number') setVal('poO-imp', cfg.impostosPct);
+      if(d.obra && !val('poO-nome')){
+        var partes = String(d.obra).split(/\s+[–-]\s+Contrato\s*(?:N[ºo°]\s*)?/i);
+        setVal('poO-nome', partes[0].trim()); if(partes[1] && !val('poO-contrato')) setVal('poO-contrato', partes[1].trim());
+      }
+      ['cliente', 'descricao', 'contrato'].forEach(function(k){ var map = {cliente: 'poO-cliente', descricao: 'poO-desc', contrato: 'poO-contrato'}; if(cfg[k] && !val(map[k])) setVal(map[k], cfg[k]); });
+      var n = function(k){ return Array.isArray(d[k]) ? d[k].length : 0; };
+      document.getElementById('poO-import-info').innerHTML = '<b style="color:var(--green)">Backup lido:</b> ' + poEdit.linhas.length + ' etapas, ' + n('gastos') + ' gastos, ' + n('receitas') + ' recebimentos, ' + n('avancos') + ' avanços' + (n('lixeira') ? ', ' + n('lixeira') + ' itens na lixeira' : '') + (d.quando ? ' · cópia de ' + fmtDataHora(d.quando) : '') + '. Confira as etapas acima e clique em "Criar painel da obra".';
+    };
+    fr.readAsText(file);
+  }
+
+  function poSalvarObra(){
+    if(!exigir('paineis')) return;
+    var nome = val('poO-nome');
+    if(!nome){ toast('Informe o nome da obra.'); return; }
+    var linhas = poEdit.linhas.filter(function(l){ return (l.nome || '').trim(); });
+    if(!linhas.length){ toast('Cadastre pelo menos uma etapa com nome.'); return; }
+    for(var i = 0; i < linhas.length; i++){ var l = linhas[i]; if(l.ini && l.fim && l.fim < l.ini){ toast('Etapa "' + l.nome + '": o fim não pode ser antes do início.'); return; } }
+    var imp = poParseBR(val('poO-imp')); if(!isFinite(imp) || imp < 0 || imp > 40){ toast('Impostos: informe um percentual entre 0 e 40.'); return; }
+    var nu = poParseNaoUteis(val('poO-naouteis')); if(nu.erro){ toast(nu.erro); return; }
+    var atual = poEdit.id ? (PO.id === poEdit.id && PO.cfg ? PO.cfg : state.obras.find(function(x){ return x.id === poEdit.id; })) : null;
+    var adit = (atual && (atual.etapas || []).find(function(e){ return e.id === 'aditivos'; })) || {id: 'aditivos', nome: 'Aditivos', receita: 0, orcado: 0};
+    var etapas = linhas.map(function(l){ return {id: l.id || poNovaEtapaId(), nome: l.nome.trim(), receita: Math.round((+l.receita || 0) * 100) / 100, orcado: Math.round((+l.orcado || 0) * 100) / 100, ini: poOkd(l.ini) ? l.ini : null, fim: poOkd(l.fim) ? l.fim : null, concluida: !!l.concluida}; }).concat([adit]);
+    var dados = {nome: nome, contrato: val('poO-contrato'), cliente: val('poO-cliente'), descricao: val('poO-desc'), endereco: val('poO-end'),
+      projetoId: val('poO-projeto') || null, impostosPct: Math.round(imp * 100) / 100, etapas: etapas, naoUteis: nu.datas,
+      recesso: document.getElementById('poO-recesso') ? document.getElementById('poO-recesso').checked : true,
+      atualizado: new Date().toISOString(), atualizadoPor: state.currentUser || ''};
+    var btn = document.getElementById('poO-save'); btn.disabled = true; btn.textContent = 'Salvando…';
+    var liberar = function(){ btn.disabled = false; btn.textContent = poEdit.id ? 'Salvar alterações' : 'Criar painel da obra'; };
+    if(atual){
+      var removidas = (atual.etapas || []).filter(function(e){ return !etapas.some(function(n){ return n.id === e.id; }); });
+      if(removidas.length && PO.id === atual.id){
+        var comGasto = removidas.filter(function(e){ return PO.gastos.some(function(g){ return g.etapa === e.id; }); });
+        if(comGasto.length && !confirm('As etapas ' + comGasto.map(function(e){ return '"' + e.nome + '"'; }).join(', ') + ' têm gastos lançados. Se removê-las, esses gastos aparecerão como "sem etapa válida". Continuar?')){ liberar(); return; }
+      }
+      dados.status = val('poO-status') || 'ativa';
+      poDB().doc('obras/' + atual.id).update(dados).then(function(){
+        liberar(); poFecharModalObra(); toast('Obra atualizada.');
+        if(PO.id === atual.id){ PO.resumoChecado = false; poScheduleResumo(); }
+      }).catch(function(e){ liberar(); console.error(e); toast(traduzErroAuth(e, 'Não consegui salvar a obra.')); });
+      return;
+    }
+    var id = 'ob_' + Math.random().toString(36).slice(2, 10);
+    var obra = Object.assign({id: id, status: 'ativa', equipe: [], criadoEm: todayISO(), criadoPor: state.currentUser || ''}, dados);
+    var proj = obra.projetoId ? state.projetos.find(function(p){ return p.id === obra.projetoId; }) : null;
+    if(proj && proj.responsavel) obra.equipe = [{id: 'pe_' + Math.random().toString(36).slice(2, 8), funcao: 'Responsável técnico', nome: proj.responsavel, sup: null, tel: ''}];
+    var imp0 = poEdit.importado;
+    dbSet('obras', obra).then(function(ok){
+      if(!ok){ liberar(); return; }
+      if(!state.obras.some(function(o){ return o.id === id; })) state.obras.push(obra);
+      if(!imp0) return true;
+      var ops = [], base = 'obras/' + id;
+      var limpar = function(x){ var o = Object.assign({}, x); var did = o.id || o._id || poNovoId(); delete o._id; o.id = did; return o; };
+      ['gastos', 'receitas', 'avancos'].forEach(function(col){ (imp0[col] || []).forEach(function(x){ ops.push({op: 'set', col: base + '/' + col, obj: limpar(x)}); }); });
+      (imp0.lixeira || []).forEach(function(l){ if(l && l.colecao && l.idOriginal) ops.push({op: 'set', col: base + '/lixeira', obj: {id: l.colecao + '__' + l.idOriginal, colecao: l.colecao, idOriginal: l.idOriginal, apagadoEm: l.apagadoEm || null, dados: l.dados || {}}}); });
+      return dbBatch(ops);
+    }).then(function(ok){
+      if(ok === undefined) return;
+      liberar(); poFecharModalObra();
+      toast(imp0 ? 'Painel criado com os dados importados.' : 'Painel da obra criado. Agora lance gastos, recebimentos e avanços.');
+      poAbrir(id);
+    }).catch(function(e){ liberar(); console.error(e); toast(traduzErroAuth(e, 'Não consegui criar a obra.')); });
+  }
+
+  function poExcluirObra(){
+    if(!exigir('excluirObra') || !poEdit.id) return;
+    var o = state.obras.find(function(x){ return x.id === poEdit.id; }) || PO.cfg || {};
+    var conf = prompt('Excluir a obra "' + o.nome + '" e TODOS os lançamentos dela (gastos, recebimentos, avanços, lixeira e cópias)?\n\nIsto não pode ser desfeito. Recomendado: baixe o backup antes.\n\nPara confirmar, digite o nome da obra:');
+    if(conf === null) return;
+    if(conf.trim().toLowerCase() !== String(o.nome || '').trim().toLowerCase()){ toast('O nome digitado não confere. Nada foi excluído.'); return; }
+    var id = poEdit.id, base = 'obras/' + id, D = poDB();
+    Promise.all(['gastos', 'receitas', 'avancos', 'lixeira', 'backups'].map(function(col){ return D.collection(base + '/' + col).get().then(function(s){ var ids = []; s.forEach(function(d){ ids.push(d.id); }); return ids.map(function(x){ return {op: 'del', col: base + '/' + col, id: x}; }); }); }))
+      .then(function(listas){ var ops = [].concat.apply([], listas); ops.push({op: 'del', col: 'obras', id: id}); return dbBatch(ops); })
+      .then(function(ok){ if(!ok) return; state.obras = state.obras.filter(function(x){ return x.id !== id; }); poFecharModalObra(); if(PO.id === id) poFechar(); else renderPaineis(); toast('Obra excluída.'); })
+      .catch(function(e){ console.error(e); toast(traduzErroAuth(e, 'Não consegui excluir a obra.')); });
+  }
+
+  /* ---------- equipe e estrutura organizacional ---------- */
+  var poOrgEditId = null;
+  function poEquipe(){ return (PO.cfg && Array.isArray(PO.cfg.equipe)) ? PO.cfg.equipe : []; }
+  function poRenderOrg(){
+    var eq = poEquipe(); var tree = $po('org-tree'), tb = $po('t-org').querySelector('tbody');
+    var porId = {}; eq.forEach(function(p){ porId[p.id] = p; });
+    var filhos = {}; var raizes = [];
+    eq.forEach(function(p){ if(p.sup && porId[p.sup] && p.sup !== p.id) (filhos[p.sup] = filhos[p.sup] || []).push(p); else raizes.push(p); });
+    var visit = {};
+    var no = function(p, nivel){
+      if(visit[p.id] || nivel > 12) return ''; visit[p.id] = 1;
+      var fs = filhos[p.id] || [];
+      return '<li><div class="nd' + (nivel === 0 ? ' top' : '') + '"><span>' + esc(p.funcao) + '</span><b>' + esc(p.nome) + '</b>' + (p.tel ? '<small>' + esc(p.tel) + '</small>' : '') + '</div>' + (fs.length ? '<ul>' + fs.map(function(f){ return no(f, nivel + 1); }).join('') + '</ul>' : '') + '</li>';
+    };
+    tree.innerHTML = eq.length ? '<ul>' + raizes.map(function(r){ return no(r, 0); }).join('') + '</ul>' : '<div class="po-empty">Nenhuma pessoa cadastrada na equipe desta obra.' + (poPode() ? ' Clique em "+ Adicionar pessoa / função".' : '') + '</div>';
+    tb.innerHTML = eq.length ? eq.map(function(p){
+      return '<tr><td>' + esc(p.funcao) + '</td><td><b>' + esc(p.nome) + '</b></td><td>' + esc(porId[p.sup] ? porId[p.sup].nome + ' (' + porId[p.sup].funcao + ')' : '—') + '</td><td>' + esc(p.tel || '—') + '</td><td style="text-align:right;">' + (poPode() ? '<button class="icon-mini" data-po-org="' + esc(p.id) + '" title="Editar">✎</button>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="muted">—</td></tr>';
+    Array.prototype.forEach.call(tb.querySelectorAll('[data-po-org]'), function(b){ b.addEventListener('click', function(){ poAbrirOrg(b.getAttribute('data-po-org')); }); });
+  }
+  function poAbrirOrg(id){
+    if(!exigir('paineis') || !PO.cfg) return;
+    poOrgEditId = id || null;
+    var p = id ? poEquipe().find(function(x){ return x.id === id; }) : null;
+    document.getElementById('poOrgTitulo').textContent = p ? 'Editar pessoa / função' : 'Adicionar à equipe da obra';
+    setVal('poG-funcao', p ? p.funcao : ''); setVal('poG-nome', p ? p.nome : ''); setVal('poG-tel', p ? p.tel : '');
+    document.getElementById('poG-funcoes').innerHTML = PO_FUNCOES.map(function(f){ return '<option value="' + esc(f) + '">'; }).join('');
+    var nomes = {}; state.colaboradores.forEach(function(c){ nomes[c.nome] = c.funcao || ''; }); (state.usuarios || []).forEach(function(u){ if(!nomes[u.nome]) nomes[u.nome] = ''; }); (equipe || []).forEach(function(n){ if(!nomes[n]) nomes[n] = 'Responsável técnico'; });
+    document.getElementById('poG-nomes').innerHTML = Object.keys(nomes).sort().map(function(n){ return '<option value="' + esc(n) + '">' + esc(nomes[n]) + '</option>'; }).join('');
+    document.getElementById('poG-sup').innerHTML = '<option value="">— Ninguém (topo da estrutura) —</option>' + poEquipe().filter(function(x){ return !p || x.id !== p.id; }).map(function(x){ return '<option value="' + esc(x.id) + '">' + esc(x.nome + ' · ' + x.funcao) + '</option>'; }).join('');
+    setVal('poG-sup', p ? (p.sup || '') : (poEquipe()[0] ? poEquipe()[0].id : ''));
+    document.getElementById('poG-del').style.display = p ? '' : 'none';
+    setOverlayVisible('poOrgOverlay', true, 'flex');
+  }
+  function poSalvarOrg(remover){
+    if(!PO.cfg) return;
+    var eq = poEquipe().map(function(x){ return Object.assign({}, x); });
+    if(remover){
+      if(!confirm('Remover esta pessoa da equipe da obra?')) return;
+      eq = eq.filter(function(x){ return x.id !== poOrgEditId; }).map(function(x){ if(x.sup === poOrgEditId) x.sup = null; return x; });
+    } else {
+      var funcao = val('poG-funcao'), nome = val('poG-nome');
+      if(!funcao || !nome){ toast('Informe a função e o nome.'); return; }
+      var sup = val('poG-sup') || null;
+      if(poOrgEditId){
+        var chk = sup, n = 0; while(chk && n < 20){ if(chk === poOrgEditId){ toast('Essa ligação criaria um ciclo na estrutura.'); return; } var px = eq.find(function(x){ return x.id === chk; }); chk = px ? px.sup : null; n++; }
+        eq = eq.map(function(x){ return x.id === poOrgEditId ? Object.assign(x, {funcao: funcao, nome: nome, sup: sup, tel: val('poG-tel')}) : x; });
+      } else eq.push({id: 'pe_' + Math.random().toString(36).slice(2, 8), funcao: funcao, nome: nome, sup: sup, tel: val('poG-tel')});
+    }
+    var base = PO.base;
+    poQueue(function(){ return poDB().doc(base).update({equipe: eq}); }, {noResumo: true}).then(function(){ setOverlayVisible('poOrgOverlay', false); });
+  }
+
+  /* ---------- eventos ---------- */
+  function poWireAll(){
+    poWireCore(); poWireDash();
+    $po('nova').addEventListener('click', function(){ poAbrirModalObra(null); });
+    $po('editar').addEventListener('click', function(){ if(PO.id) poAbrirModalObra(PO.id); });
+    $po('lbusca').addEventListener('input', renderPaineis);
+    $po('lstatus').addEventListener('change', renderPaineis);
+    $po('org-add').addEventListener('click', function(){ poAbrirOrg(null); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-po-tpl]'), function(b){ b.addEventListener('click', function(){ poAplicarTemplate(b.getAttribute('data-po-tpl')); }); });
+    on('poO-add-et', 'click', function(){ poEdit.linhas.push({id: poNovaEtapaId(), nome: '', receita: 0, orcado: 0, ini: '', fim: ''}); poRenderEtLinhas(); var ins = document.querySelectorAll('#poO-etapas input[data-f="nome"]'); if(ins.length) ins[ins.length - 1].focus(); });
+    on('poO-import', 'change', function(e){ poLerImport(e.target.files[0]); });
+    on('poO-cancel', 'click', poFecharModalObra);
+    on('poO-save', 'click', poSalvarObra);
+    on('poO-excluir', 'click', poExcluirObra);
+    on('poG-cancel', 'click', function(){ setOverlayVisible('poOrgOverlay', false); });
+    on('poG-save', 'click', function(){ poSalvarOrg(false); });
+    on('poG-del', 'click', function(){ poSalvarOrg(true); });
+    try{ var t = localStorage.getItem('nf_po_tab'); if(t) PO.tab = t; }catch(e){}
   }
 
   /* ---------- master render ---------- */
@@ -5395,6 +7055,7 @@
     mapa:{title:'Mapa', sub:'Todos os projetos geolocalizados'},
     cautelas:{title:'Cautelas', sub:'Entrega de equipamentos e materiais à equipe de campo, devoluções e termos'},
     usuarios:{title:'Usuários', sub:'Quem pode entrar no sistema e o que cada um pode fazer'},
+    paineis:{title:'Painel de Obras', sub:'Cronograma, custos, receitas e dashboards de cada obra'},
     config:{title:'Configurações', sub:'Equipe, etapas do fluxo, dados da empresa e informações do sistema'}
   };
   function switchView(view){
@@ -5405,7 +7066,7 @@
     closeDocModal();
     if(!podeVer(view)) view = viewPadrao();
     state.currentView = view;
-    ['dashboard','projetos','cronograma','financeiro','obras','materiais','cautelas','documentos','mapa','usuarios','config'].forEach(function(v){
+    ['dashboard','projetos','cronograma','financeiro','obras','paineis','materiais','cautelas','documentos','mapa','usuarios','config'].forEach(function(v){
       document.getElementById('view-'+v).hidden = view !== v;
     });
     document.getElementById('pageTitle').textContent = VIEW_META[view].title;
@@ -5423,6 +7084,7 @@
     if(view==='materiais') renderMateriais();
     if(view==='cautelas') renderCautelas();
     if(view==='usuarios') renderUsuarios();
+    if(view==='paineis'){ if(PO.id) poRender(); else renderPaineis(); }
     if(view==='dashboard') renderDashAlmox();
     document.getElementById('newProjectBtn').style.display = (pode('projetos') && ['dashboard','projetos','cronograma','obras','mapa'].indexOf(view) !== -1) ? '' : 'none';
   }

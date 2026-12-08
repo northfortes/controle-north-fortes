@@ -115,6 +115,25 @@ Envie o endereço do site para a equipe. Cada pessoa pode ganhar acesso de duas 
    O sistema gera um comprovante em PDF.
 4. **Itens em campo** mostra o que está com cada colaborador e as devoluções atrasadas.
 
+## Painel de Obras
+
+A aba **Painel de Obras** (menu Operação) é um painel completo por obra, igual ao painel do Sítio Castro. Só **Administrador** e **Técnico / Engenharia** veem essa aba.
+
+**Ao abrir a aba**, você escolhe entre:
+- **abrir o painel de uma obra existente**: os cards mostram avanço físico × previsto, contrato, gasto, lucro projetado e situação (No prazo / Atrasada);
+- **+ Nova obra**: cadastre nome, cliente, contrato e impostos, e as etapas com receita, meta de custo e datas. Há modelos prontos de etapas (obra residencial, reforma, topografia).
+
+**Trazer o painel antigo do Sítio Castro:** no painel antigo, clique em **Baixar backup (.json)**. Aqui, em **+ Nova obra**, escolha esse arquivo no campo "Importar um painel antigo". O sistema traz etapas, gastos, recebimentos, avanços e a lixeira, e preenche o nome e o contrato.
+
+**Dentro de cada obra**, três abas:
+1. **Dashboards**: indicadores, evolução financeira, andamento, despesas por período, composição do custo, custo × meta, físico × financeiro, lucro por etapa, rentabilidade, alertas, fornecedores e últimos lançamentos. Tudo com filtros por período, etapa e tipo de custo.
+2. **Lançamentos e controle**: avanço físico por etapa com Curva S, gasto × meta × receita, resultado por etapa (meta e receita editáveis na tabela), lançar gasto, recebimentos e aditivos, lista de gastos com CSV, e materiais do almoxarifado enviados à obra (se ela estiver vinculada a um projeto). Inclui também lixeira e cópias de segurança.
+3. **Equipe e estrutura**: organograma da obra (quem responde a quem) e a lista da equipe.
+
+Só o **Administrador** pode excluir uma obra (em Editar obra → Excluir obra, digitando o nome para confirmar).
+
+> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o Painel de Obras.
+
 ## Backup
 
 Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. Guarde o arquivo como documento confidencial.
