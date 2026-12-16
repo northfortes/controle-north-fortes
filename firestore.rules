@@ -16,6 +16,10 @@ service cloud.firestore {
     // e-mail interno do administrador padrão (ADMIN_INICIAL no código: admin-north)
     function adminInicial() { return logado() && request.auth.token.email == 'admin-north@northfortes.app'; }
     function semBootstrap() { return !exists(/databases/$(database)/documents/sistema/bootstrap); }
+    // Mapa Estratégico: administrador, técnico/engenharia e técnico/arquitetura
+    function equipeMapa()   { return perfil(['admin','tecnico','arquiteto']); }
+    function mesmoDono()    { return request.resource.data.get('criadoPorUid', '') == resource.data.get('criadoPorUid', ''); }
+    function souDono()      { return resource.data.get('criadoPorUid', '') == request.auth.uid; }
 
     // marca de "sistema já configurado"
     match /sistema/{doc} {
@@ -35,16 +39,34 @@ service cloud.firestore {
     }
     match /config/{doc}      { allow read: if ativo(); allow write: if perfil(['admin']); }
     match /lancamentos/{doc} { allow read, write: if perfil(['admin']); }
-    match /projetos/{doc}    { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
-    match /rdos/{doc}        { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
-    match /pendencias/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico']); }
-    match /documentos/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','almoxarife']); }
+    match /projetos/{doc}    { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
+    match /rdos/{doc}        { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
+    match /pendencias/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
+    match /documentos/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto','almoxarife']); }
     match /materiais/{doc}     { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /movimentacoes/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /almoxarifados/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /cautelas/{doc}      { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /colaboradores/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /contadores/{doc}    { allow read, write: if perfil(['admin','almoxarife']); }
+
+    // Mapa Estratégico: a equipe técnica vê, cria e edita; cada um exclui o que criou; o administrador exclui tudo
+    match /mapa_pontos/{doc} {
+      allow read: if equipeMapa();
+      allow create: if equipeMapa() && request.resource.data.criadoPorUid == request.auth.uid;
+      allow update: if equipeMapa() && mesmoDono();
+      allow delete: if perfil(['admin']) || (equipeMapa() && souDono());
+    }
+    match /mapa_planos/{doc} {
+      allow read: if equipeMapa();
+      allow create: if equipeMapa() && request.resource.data.criadoPorUid == request.auth.uid;
+      allow update: if equipeMapa() && mesmoDono();
+      allow delete: if perfil(['admin']) || (equipeMapa() && souDono());
+    }
+    match /mapa_fotos/{doc} {
+      allow read, delete: if equipeMapa();
+      allow create: if equipeMapa() && request.resource.data.criadoPorUid == request.auth.uid;
+    }
 
     // Painel de Obras: somente o administrador vê, cria, lança e exclui
     match /obras/{obraId} {
