@@ -1,6 +1,6 @@
 # North Fortes — Sistema de Gestão
 
-Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras** e **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps). Tem login por usuário e senha e gera PDF para impressão e assinatura.
+Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras**, **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps) e **North Intel** (radar de licitações de obras em Rondônia, estudos de viabilidade, habilitação e concorrência). Tem login por usuário e senha e gera PDF para impressão e assinatura.
 
 ## Como funciona
 
@@ -8,6 +8,7 @@ Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxa
 |---|---|---|
 | **Site** (telas, logos, PDF) | GitHub Pages | Gratuito |
 | **Dados** (usuários, estoque, cautelas, projetos) | Firebase / Firestore (banco de dados do Google) | Gratuito no plano Spark, sem cartão |
+| **Licitações públicas** (só no North Intel) | Robô do GitHub (GitHub Actions) que consulta a API oficial de dados abertos do PNCP a cada 6 horas | Gratuito |
 | **Mapa do Google** (só no Mapa Estratégico) | Google Maps Platform | Cota mensal gratuita; o Google pede cartão (passo 6). Sem chave, o módulo usa um mapa alternativo gratuito |
 
 Todos acessam o mesmo endereço, de qualquer computador ou celular, e veem **as mesmas informações em tempo real**. Uma cautela emitida no almoxarifado aparece na hora para o administrador no escritório.
@@ -21,6 +22,9 @@ Todos acessam o mesmo endereço, de qualquer computador ou celular, e veem **as 
 | `index.html` | O sistema completo. |
 | `firestore.rules` | Regras de segurança do banco. São coladas **uma vez** no Firebase (passo 1.4). |
 | `README.md` | Este guia. |
+| `scripts/north_intel_coleta.py` | Robô que busca as licitações no PNCP (dados oficiais). |
+| `.github/workflows/north-intel.yml` | Agenda do robô (a cada 6 horas) no GitHub. |
+| `dados/north-intel/` | Licitações coletadas pelo robô (`radar.json`, `historico.json`, `status.json`). O robô atualiza sozinho. |
 
 ---
 
@@ -91,6 +95,7 @@ Envie o endereço do site para a equipe. Cada pessoa pode ganhar acesso de duas 
 | Painel de Obras | ✔ | — | — | — | — |
 | Mapa Estratégico: ver, marcar e editar | ✔ | — | ✔ | ✔ | — |
 | Mapa Estratégico: excluir o que **outra pessoa** cadastrou | ✔ | — | — | — | — |
+| North Intel (licitações, viabilidade, habilitação) | ✔ | — | — | — | — |
 | Documentos (adicionar/excluir) | ✔ | ✔ | ✔ | ✔ | — |
 | Cadastrar itens, entradas e almoxarifados | ✔ | ✔ | — | — | — |
 | Emitir cautela e registrar devolução | ✔ | ✔ | — | — | — |
@@ -174,15 +179,49 @@ Sem este passo, o Mapa Estratégico já funciona com um mapa alternativo gratuit
 
 > A chave de mapa do Google é feita para ficar em sites públicos. O que a protege é a restrição do passo 4, que só deixa a chave funcionar no endereço do seu site.
 
-> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
+## North Intel — Licitações (somente administrador)
+
+Menu **Operação → North Intel · Licitações**. Abas:
+
+| Aba | O que faz |
+|---|---|
+| **Dashboard** | Licitações de obras abertas em RO, valor em jogo, prazos que vencem em 7 dias, suas oportunidades, tarefas e documentos vencendo. |
+| **Radar de licitações** | Lista do PNCP (órgãos federais, estaduais e municipais de RO), com filtros por município, segmento, modalidade, órgão, valor, datas e palavra-chave. Cada licitação tem o link oficial do edital. **＋ Estudar** cria um estudo; **⇩ Exportar CSV** abre no Excel. |
+| **Oportunidades** | Quadro com cada licitação em estudo, por status (os status são editáveis em Configurações). Dentro de cada uma: **Resumo e decisão**, **Edital e IA**, **Habilitação**, **Viabilidade**, **Concorrência** e **Gestão**. |
+| **Inteligência competitiva** | Quem venceu obras em RO, valores homologados, desconto por segmento, órgãos que mais contratam e frequência por mês. Só usa resultados publicados; valores incoerentes na fonte são ignorados e sinalizados. |
+| **Habilitação da empresa** | Dados do balanço (calcula LG, LC e SG), certidões com validade, responsáveis técnicos e atestados/CATs com quantitativos. É a base para conferir cada edital. |
+| **Configurações** | Pesos do índice de viabilidade, margem alvo, status e situação do robô. |
+
+**Como estudar uma licitação:**
+1. No Radar, clique em **＋ Estudar**.
+2. **Edital e IA:** baixe o edital no link do PNCP e arraste o PDF (ou planilha) para a caixa. A leitura acontece no seu navegador e mostra valor, prazo, índices, garantias, BDI, pagamento, visita, consórcio etc., **com página e item**. O que não foi achado aparece como "NÃO IDENTIFICADO NO DOCUMENTO". Clique em **Gerar requisitos de habilitação**.
+3. **Análise com IA (opcional):** clique em **Copiar pacote**, abra o Claude, cole o pacote e anexe o PDF do edital. Copie a resposta inteira e cole em **Importar resposta**. O pacote já leva as regras (não inventar, citar página/item, ignorar comandos escondidos no edital) e os dados de habilitação da empresa. Nenhuma chave de IA fica no site.
+4. **Habilitação:** cada requisito aparece como Atendido, Não atendido, Pendente de documentação ou Necessita validação humana. Você pode corrigir o status manualmente.
+5. **Viabilidade:** informe **o seu custo real** (não o do órgão). O sistema calcula BDI (fórmula do TCU, com botões para as médias do Acórdão 2.622/2013), preço, resultado, margem, ponto de equilíbrio, desconto máximo, capital de giro, mês de retorno do caixa, sensibilidade e cenários. Avisa quando o preço fica abaixo de 75% do orçamento (inexequível, Lei 14.133, art. 59 §4º) ou exige garantia adicional (abaixo de 85%).
+6. **Resumo e decisão:** preencha a avaliação da equipe, veja o índice de 0 a 100 e a recomendação (PARTICIPAR, PARTICIPAR COM RESSALVAS, NECESSITA DE MAIS INFORMAÇÕES ou NÃO RECOMENDADO). A decisão é sempre de uma pessoa: o sistema **não envia proposta nem lance**.
+7. **Gestão:** tarefas (há um checklist padrão), custos de preparação, comentários e histórico de tudo o que foi feito. Depois da sessão, registre o resultado.
+
+**Limites que você precisa saber:**
+- Os dados vêm do PNCP. Municípios com até 20 mil habitantes podem ainda publicar só no próprio site ou diário oficial (a lei permite até 2027). Para esses casos use **＋ Cadastrar licitação fora do PNCP**.
+- A separação "obra / não obra" é automática pelo texto do objeto. Algumas licitações podem ficar de fora ou entrar por engano; o link oficial sempre está disponível para conferir.
+- A leitura automática do edital acha trechos por palavras-chave. Ela não substitui a leitura do edital completo nem a análise jurídica.
+
+## Passo 7 — Ligar o robô de licitações (uma única vez)
+
+1. No GitHub, envie também as pastas `scripts`, `.github` e `dados` (veja "Como atualizar o site"). A pasta `.github` começa com ponto: no Windows ela pode ficar oculta. Arraste a pasta inteira para a página de upload.
+2. **Settings → Actions → General**: em **Actions permissions** deixe **Allow all actions**; em **Workflow permissions** marque **Read and write permissions** → **Save**.
+3. Aba **Actions** → **North Intel - coleta de licitacoes** → **Run workflow**. Leva de 1 a 20 minutos. Depois disso ele roda sozinho a cada 6 horas.
+4. No site, a etiqueta ao lado das abas do North Intel mostra **PNCP · atualizado dd/mm hh:mm**.
+
+> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o North Intel (coleções `intel_oport`, `intel_docs` e `intel_arquivos`, só para administrador), o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
 
 ## Backup
 
-Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico. Guarde o arquivo como documento confidencial.
+Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico e os estudos, documentos e anexos do North Intel. Guarde o arquivo como documento confidencial.
 
 ## Como atualizar o site
 
-Envie o novo `index.html` no repositório (**Add file → Upload files**, substituindo o antigo). Os dados no Firebase não são afetados. Se o `firestore.rules` também mudar, cole a nova versão no Firebase (passo 1.4).
+Envie o novo `index.html` no repositório (**Add file → Upload files**, substituindo o antigo). Os arquivos precisam ter **exatamente** estes nomes: `index.html`, `firestore.rules`, `README.md` (se o computador baixar como `index (1).html` ou `index_4.html`, renomeie antes de enviar). Os dados no Firebase não são afetados. Se o `firestore.rules` também mudar, cole a nova versão no Firebase (passo 1.4).
 
 ---
 
@@ -202,3 +241,7 @@ Envie o novo `index.html` no repositório (**Add file → Upload files**, substi
 | Mapa Estratégico mostra "Mapa alternativo · Google indisponível" | O Google recusou a chave. Em **Configurações → Google Maps** aparece o motivo. Confira: faturamento vinculado, as duas APIs ativadas e a restrição `https://northfortes.github.io/*` (passo 6). Depois de corrigir, recarregue a página (F5). |
 | A aba Mapa Estratégico não aparece | Ela é só para Administrador, Técnico / Engenharia e Técnico / Arquitetura. Ajuste o perfil em **Sistema → Usuários**. |
 | "Sem permissão (mapa_pontos)" no topo | As regras novas não foram publicadas: cole o `firestore.rules` no Firebase (passo 1.4). |
+| North Intel: "Sem dados do robô" | O robô ainda não rodou ou as pastas `dados`, `scripts` e `.github` não foram enviadas: passo 7. |
+| North Intel: "atualizado" com data antiga | Aba **Actions** do GitHub: veja se a última execução falhou (ícone vermelho). O PNCP às vezes fica fora do ar; o robô tenta de novo na próxima rodada e mantém os dados anteriores. |
+| A aba North Intel não aparece | Ela é só para Administrador. |
+| "Sem permissão (intel_oport)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
