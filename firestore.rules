@@ -68,6 +68,11 @@ service cloud.firestore {
       allow create: if equipeMapa() && request.resource.data.criadoPorUid == request.auth.uid;
     }
 
+    // North Intel (licitações): somente o administrador
+    match /intel_oport/{doc}    { allow read, write: if perfil(['admin']); }
+    match /intel_docs/{doc}     { allow read, write: if perfil(['admin']); }
+    match /intel_arquivos/{doc} { allow read, write: if perfil(['admin']); }
+
     // Painel de Obras: somente o administrador vê, cria, lança e exclui
     match /obras/{obraId} {
       allow read, write: if perfil(['admin']);
