@@ -24,7 +24,9 @@ from datetime import datetime, timedelta, timezone
 BASE = 'https://dadosabertos.compras.gov.br'
 EP_CONTRATACOES = '/modulo-contratacoes/1_consultarContratacoes_PNCP_14133'
 EP_RESULTADOS = '/modulo-contratacoes/3.1_consultarResultadoItensContratacoes_PNCP_14133_Id'
-PASTA = os.environ.get('NI_PASTA', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dados', 'north-intel'))
+_AQUI = os.path.dirname(os.path.abspath(__file__))
+_RAIZ = os.path.dirname(_AQUI) if os.path.basename(_AQUI) == 'scripts' else _AQUI
+PASTA = os.environ.get('NI_PASTA') or os.path.join(_RAIZ, 'dados', 'north-intel')
 UFS = [u.strip().upper() for u in os.environ.get('NI_UFS', 'RO').split(',') if u.strip()]
 MODALIDADES = [int(m) for m in os.environ.get('NI_MODALIDADES', '3,5,6').split(',') if m.strip()]
 DIAS_RADAR = int(os.environ.get('NI_DIAS_RADAR', '150'))

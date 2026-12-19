@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- jsPDF (geração do PDF da cautela, gratuito, roda no navegador) -->
-<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<script src="https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script defer src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script defer src="https://unpkg.com/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <style>
   :root{
     --bg:#0a0a0d;
@@ -662,6 +662,7 @@
     .ct-itens-table tbody tr{ display:table-row; padding:0; }
     .ct-itens-table tbody td{ display:table-cell; width:auto; padding:6px; }
   }
+  .anexo-carregando{ font-size:11.5px; color:var(--text-3, #8a8f98); padding:6px 2px; }
 
   /* =====================================================================
      PAINEL DE OBRAS (escopo #view-paineis) — mesmo painel do Sítio Castro,
@@ -3174,12 +3175,8 @@
   }
 
   /* ---------- gravações usadas pelos módulos originais ---------- */
-  function saveRdoDoc(r){ dbSet('rdos', r); }
-  function deleteRdoDoc(id){ dbDel('rdos', id); }
   function savePendenciaDoc(p){ dbSet('pendencias', p); }
   function deletePendenciaDoc(id){ dbDel('pendencias', id); }
-  function saveDocumentoDoc(d){ dbSet('documentos', d); }
-  function deleteDocumentoDoc(id){ dbDel('documentos', id); }
   function saveProjetoDoc(p){ dbSet('projetos', p); }
   function deleteProjetoDoc(id){ dbDel('projetos', id); }
   function saveLancamentoDoc(l){ dbSet('lancamentos', l); }
@@ -3259,8 +3256,9 @@
     var d = new Date(iso+"T00:00:00");
     return d.toLocaleDateString('pt-BR');
   }
+  var _fmtMoeda = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'});
   function fmtMoeda(v){
-    return (v||0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+    return typeof v === 'number' ? _fmtMoeda.format(v) : (v||0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
   }
   function daysBetween(a,b){ return Math.round((b-a)/86400000); }
 
@@ -3993,12 +3991,12 @@
         '<span class="rdo-actions"><button class="icon-mini" data-rdo-edit="'+r.id+'" title="Editar">✎</button>'+
         '<button class="icon-mini" data-rdo-del="'+r.id+'" title="Excluir">🗑</button></span></div>'+
         '<div class="rdo-body">'+esc(r.atividades||'—')+(r.ocorrencia && r.ocorrenciaDesc ? ('<br><br><b>Ocorrência:</b> '+esc(r.ocorrenciaDesc)) : '')+'</div>'+
-        (r.fotos && r.fotos.length ? ('<div class="rdo-fotos" data-rdo-id="'+r.id+'">'+r.fotos.map(function(u,i){ return '<img class="rdo-foto-thumb" data-foto-idx="'+i+'" src="'+u+'">'; }).join('')+'</div>') : '')+
+        rdoFotosHtml(r)+
         '<div class="rdo-meta">Equipe: '+esc(r.equipe||'—')+(r.autor?(' • Registrado por '+esc(r.autor)):'')+(r.editadoPor?(' • Editado por '+esc(r.editadoPor)):'')+'</div></div>';
     }).join('') : '<div class="empty-mini">Nenhum RDO registrado ainda para este projeto.</div>';
 
     rdos.forEach(function(r){
-      if(r.fotos && r.fotos.length){ wireFotoThumbClicks('[data-rdo-id="'+r.id+'"]', 'data-foto-idx', r.fotos); }
+      ligarFotosRdo(r);
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-rdo-edit]'), function(btn){
       btn.addEventListener('click', function(){ openRdoModal(btn.getAttribute('data-rdo-edit')); });
@@ -4064,7 +4062,15 @@
     document.getElementById('rdoOcorrenciaCheck').checked = r ? !!r.ocorrencia : false;
     document.getElementById('rdoOcorrenciaDesc').value = r ? (r.ocorrenciaDesc||'') : '';
     document.getElementById('rdoOcorrenciaWrap').hidden = r ? !r.ocorrencia : true;
-    rdoFotosBuffer = r && r.fotos ? r.fotos.slice() : [];
+    rdoFotosBuffer = r ? (rdoFotosDe(r) || []).slice() : [];
+    rdoFotosCarregando = !!(r && r.nFotos && !rdoFotosDe(r));
+    if(rdoFotosCarregando){
+      var rid = r.id;
+      carregarFotosRdo(rid).then(function(f){
+        if(state.editingRdoId !== rid) return;
+        rdoFotosBuffer = f.concat(rdoFotosBuffer).slice(0, 3); rdoFotosCarregando = false; renderRdoFotosPreview();
+      }).catch(function(){ if(state.editingRdoId === rid){ rdoFotosCarregando = 'erro'; toast('Não consegui carregar as fotos deste RDO.'); } });
+    }
     renderRdoFotosPreview();
     setOverlayVisible('rdoModalOverlay', true, 'flex');
   }
@@ -4081,6 +4087,7 @@
     if(!projetoId){ toast('Selecione um projeto.'); return; }
     if(!data || !atividades){ toast('Preencha data e atividades do dia.'); return; }
 
+    if(state.editingRdoId && rdoFotosCarregando){ toast(rdoFotosCarregando === 'erro' ? 'Não consegui carregar as fotos deste RDO. Feche e abra de novo.' : 'Aguarde as fotos do RDO carregarem.'); return; }
     if(state.editingRdoId){
       var r = state.rdos.find(function(x){return x.id===state.editingRdoId;});
       if(r){
@@ -4131,7 +4138,7 @@
     document.getElementById('docGrid').innerHTML = list.length ? list.map(function(d){
       var proj = state.projetos.find(function(p){return p.id===d.projetoId;});
       return '<div class="doc-card">'+
-        (d.arquivo && /^data:image\//.test(d.arquivo) ? '<img class="doc-thumb" data-doc-foto="'+esc(d.id)+'" src="'+d.arquivo+'">' : '<div class="doc-icon">'+(DOC_ICONS[d.tipo]||'📁')+'</div>')+
+        docThumbHtml(d)+
         '<div class="doc-nome">'+esc(d.nome)+'</div>'+
         '<div class="doc-tags"><span class="doc-tag">'+esc(d.tipo)+'</span>'+(proj?('<span class="doc-tag">'+esc(trim(proj.servico))+'</span>'):'')+(d.categoria?('<span class="doc-tag">'+esc(d.categoria)+'</span>'):'')+'</div>'+
         '<div class="doc-meta">'+(d.criadoEm?fmtData(d.criadoEm.slice(0,10)):'')+(d.autor?(' • '+esc(d.autor)):'')+'</div>'+
@@ -4140,11 +4147,12 @@
           '<button class="btn-secondary" data-doc-del="'+d.id+'">Excluir</button>'+
         '</div></div>';
     }).join('') : '<div class="empty-mini">Nenhum documento cadastrado ainda.</div>';
+    carregarThumbsDocs();
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-doc-foto]'), function(img){
       img.addEventListener('click', function(){
         var d = state.documentos.find(function(x){return x.id===img.getAttribute('data-doc-foto');});
-        if(d) openLightbox(d.arquivo);
+        if(d && docArquivoDe(d)) openLightbox(docArquivoDe(d));
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-doc-del]'), function(btn){
@@ -4384,6 +4392,7 @@
   function deleteAlmoxDoc(id){ dbDel('almoxarifados', id); }
 
   function calcEstoque(itemId){
+    if(_memo){ var xm = memoEstoque()[itemId] || {e: 0, s: 0, i: 0}; return { emEstoque: xm.i + xm.e - xm.s, entradas: xm.e, saidas: xm.s, inicial: xm.i }; }
     var entradas = 0, saidas = 0;
     var item = state.materiais.find(function(m){ return m.id===itemId; });
     var inicial = item ? (item.qtdInicial||0) : 0;
@@ -4404,7 +4413,8 @@
     return porObra;
   }
 
-  function renderMateriais(){
+  function renderMateriais(){ return comMemo(renderMateriais0); }
+  function renderMateriais0(){
     var filtro = state.filtroMat || {};
     var podeAlmox = pode('almox');
     var items = state.materiais.filter(function(m){
@@ -5082,7 +5092,8 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function round2(n){ return Math.round((Number(n) || 0) * 100) / 100; }
-  function fmtQ(n){ return round2(n).toLocaleString('pt-BR', {maximumFractionDigits: 2}); }
+  var _fmtQ = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
+  function fmtQ(n){ return _fmtQ.format(round2(n)); }
   function fmtDataHora(iso){
     if(!iso) return '—';
     var d = new Date(iso);
@@ -5091,7 +5102,7 @@
   function fmtDataCurta(iso){ return iso ? new Date(iso + 'T00:00:00').toLocaleDateString('pt-BR') : '—'; }
   function val(id){ var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; }
   function setVal(id, v){ var el = document.getElementById(id); if(el) el.value = (v === null || v === undefined) ? '' : v; }
-  function getMat(id){ return state.materiais.find(function(m){ return m.id === id; }); }
+  function getMat(id){ if(_memo) return memoMat()[id]; return state.materiais.find(function(m){ return m.id === id; }); }
   function getColab(id){ return state.colaboradores.find(function(c){ return c.id === id; }); }
   function slug(s){ return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function normUser(u){ return (u || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '.').replace(/[^a-z0-9._-]/g, ''); }
@@ -5475,14 +5486,14 @@
     dbSub('projetos', function(list){
       state.projetos = sanitizeProjects(list) || [];
       if(MODO === 'firebase') setSyncStatus('on', 'sincronizado em tempo real');
-      renderAll();
+      agendarRender('tudo');
     });
     if(pode('financeiro')){
-      dbSub('lancamentos', function(list){ state.lancamentos = sanitizeLancamentos(list); renderFinanceiro(); });
+      dbSub('lancamentos', function(list){ state.lancamentos = sanitizeLancamentos(list); agendarRender('financeiro'); });
     } else { state.lancamentos = []; }
-    dbSub('rdos', function(list){ state.rdos = list.filter(function(r){ return r && r.projetoId; }); renderObras(); });
-    dbSub('pendencias', function(list){ state.pendencias = list.filter(function(p){ return p && p.projetoId; }); renderObras(); });
-    dbSub('documentos', function(list){ state.documentos = list.filter(function(d){ return d && d.nome; }); renderDocumentos(); });
+    dbSub('rdos', function(list){ state.rdos = list.filter(function(r){ return r && r.projetoId; }); migrarAnexos('rdo'); agendarRender('obras'); });
+    dbSub('pendencias', function(list){ state.pendencias = list.filter(function(p){ return p && p.projetoId; }); agendarRender('obras'); });
+    dbSub('documentos', function(list){ state.documentos = list.filter(function(d){ return d && d.nome; }); migrarAnexos('doc'); agendarRender('documentos'); });
     dbSub('config', function(list){
       meAplicarConfig(list);
       niAplicarConfig(list);
@@ -5492,22 +5503,22 @@
         if(Array.isArray(g.equipe)) equipe = g.equipe.slice();
         EMPRESA = Object.assign({}, EMPRESA_DEFAULT, g.empresa || {});
         state.projetos = sanitizeProjects(state.projetos) || state.projetos;
-        renderAll();
+        agendarRender('tudo');
       }
     });
-    dbSub('materiais', function(list){ state.materiais = list.filter(function(m){ return m && m.nome; }); renderMateriais(); renderCautelas(); });
+    dbSub('materiais', function(list){ state.materiais = list.filter(function(m){ return m && m.nome; }); agendarRender('materiais', 'cautelas'); });
     dbSub('movimentacoes', function(list){
       state.movimentacoes = list.filter(function(m){ return m && m.itemId; }).sort(function(a, b){ return ((b.data || '') + (b.criadoEm || '')).localeCompare((a.data || '') + (a.criadoEm || '')); });
-      renderMateriais();
+      agendarRender('materiais');
     });
-    dbSub('almoxarifados', function(list){ state.almoxarifados = list.filter(function(a){ return a && a.nome; }); renderMateriais(); });
+    dbSub('almoxarifados', function(list){ state.almoxarifados = list.filter(function(a){ return a && a.nome; }); agendarRender('materiais'); });
     dbSub('cautelas', function(list){
       state.cautelas = list.filter(function(c){ return c && c.numero; }).sort(function(a, b){ return ((b.ano || 0) - (a.ano || 0)) || ((b.seq || 0) - (a.seq || 0)); });
-      renderCautelas(); renderMateriais(); renderDashAlmox();
+      agendarRender('cautelas', 'materiais', 'dashAlmox');
     });
     dbSub('colaboradores', function(list){
       state.colaboradores = list.filter(function(c){ return c && c.nome; }).sort(function(a, b){ return a.nome.localeCompare(b.nome, 'pt-BR'); });
-      renderCautelas();
+      agendarRender('cautelas');
     });
     if(podeVer('paineis')){
       dbSub('obras', function(list){
@@ -5547,6 +5558,7 @@
   function pendenteLinha(l){ return l.devolvivel ? Math.max(0, round2(l.qtd - (l.qtdDevolvida || 0) - (l.qtdExtraviada || 0))) : 0; }
   function pendenteCautela(c){ return c.status === 'CANCELADA' ? 0 : (c.itens || []).reduce(function(a, l){ return a + pendenteLinha(l); }, 0); }
   function calcEmCampo(itemId){
+    if(_memo) return round2(memoEmCampo()[itemId] || 0);
     var t = 0;
     state.cautelas.forEach(function(c){
       if(c.status === 'CANCELADA') return;
@@ -5574,7 +5586,8 @@
   }
 
   /* ---------- render: tela de cautelas ---------- */
-  function renderCautelas(){
+  function renderCautelas(){ return comMemo(renderCautelas0); }
+  function renderCautelas0(){
     if(!document.getElementById('ctBody')) return;
     var abertas = state.cautelas.filter(function(c){ return c.status === 'ABERTA' || c.status === 'PARCIAL'; });
     var emCampo = state.cautelas.reduce(function(a, c){ return a + pendenteCautela(c); }, 0);
@@ -5612,7 +5625,8 @@
       return true;
     });
     var podeCt = pode('cautela');
-    document.getElementById('ctBody').innerHTML = lista.length ? lista.map(function(c){
+    var ctLim = state.ctLimite || 150, ctMais = lista.length - ctLim;
+    document.getElementById('ctBody').innerHTML = lista.length ? lista.slice(0, ctLim).map(function(c){
       var pend = pendenteCautela(c);
       var nItens = (c.itens || []).length;
       return '<tr data-ct="' + esc(c.id) + '">' +
@@ -5627,8 +5641,10 @@
           '<button class="btn-secondary btn-sm" data-ct-print="' + esc(c.id) + '" title="Imprimir">🖨</button>' +
           (podeCt && pend > 0 ? '<button class="btn-primary btn-sm" data-ct-dev="' + esc(c.id) + '">↩ Devolução</button>' : '') +
         '</td></tr>';
-    }).join('') : '<tr><td colspan="7" style="text-align:center; color:var(--gray); padding:26px;">' +
+    }).join('') + (ctMais > 0 ? '<tr><td colspan="7" style="text-align:center; padding:14px;"><button class="btn-secondary btn-sm" id="ctVerMais">Mostrar mais ' + Math.min(ctMais, 150) + ' de ' + ctMais + ' cautela(s) restantes</button> <span class="muted">— use a busca e os filtros para achar uma cautela específica</span></td></tr>' : '') : '<tr><td colspan="7" style="text-align:center; color:var(--gray); padding:26px;">' +
       (state.cautelas.length ? 'Nenhuma cautela encontrada com esses filtros.' : 'Nenhuma cautela emitida ainda.' + (podeCt ? ' Clique em "+ Nova Cautela" para começar.' : '')) + '</td></tr>';
+    var ctVM = document.getElementById('ctVerMais');
+    if(ctVM) ctVM.addEventListener('click', function(){ state.ctLimite = (state.ctLimite || 150) + 150; renderCautelas(); });
 
     // itens em campo (agrupado por colaborador)
     var porColab = {};
@@ -5704,7 +5720,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.ct-section'), function(s){ s.classList.toggle('active', s.id === 'ctSec-' + tab); });
   }
 
-  function renderDashAlmox(){
+  function renderDashAlmox(){ return comMemo(renderDashAlmox0); }
+  function renderDashAlmox0(){
     var box = document.getElementById('dashAlmoxPanel');
     if(!box) return;
     box.style.display = podeVer('cautelas') ? '' : 'none';
@@ -6279,7 +6296,7 @@
   /* =====================================================================
      BACKUP (os dados ficam no navegador: baixar e restaurar arquivo .json)
      ===================================================================== */
-  var COLECOES = ['projetos','lancamentos','rdos','pendencias','documentos','config','materiais','movimentacoes','almoxarifados','cautelas','colaboradores','usuarios','contadores','mapa_pontos','mapa_planos','mapa_fotos','intel_oport','intel_docs','intel_arquivos'];
+  var COLECOES = ['projetos','lancamentos','rdos','pendencias','documentos','config','materiais','movimentacoes','almoxarifados','cautelas','colaboradores','usuarios','contadores','mapa_pontos','mapa_planos','mapa_fotos','intel_oport','intel_docs','intel_arquivos','rdo_fotos','doc_arquivos'];
   var LIMITE_CHARS = 5000000; // limite aproximado do navegador para este site
   function usoArmazenamento(){
     var t = 0;
@@ -6357,7 +6374,7 @@
         '.\n\nATENÇÃO: TODOS os dados atuais deste computador serão SUBSTITUÍDOS pelos do backup, inclusive usuários e senhas.')) return;
       try{
         COLECOES.forEach(function(c){
-          if((c.indexOf('mapa_') === 0 || c.indexOf('intel_') === 0) && !dados.colecoes[c]) return; // backups antigos não têm o Mapa Estratégico: mantém o atual
+          if((c.indexOf('mapa_') === 0 || c.indexOf('intel_') === 0 || c === 'rdo_fotos' || c === 'doc_arquivos') && !dados.colecoes[c]) return; // backups antigos não têm o Mapa Estratégico: mantém o atual
           localStorage.setItem(lsKey(c), JSON.stringify(dados.colecoes[c] || {}));
         });
         localStorage.removeItem('nf_sessao'); sessionStorage.removeItem('nf_sessao');
@@ -9838,8 +9855,14 @@
   function niUrlActions(){ var r = niRepo(); return r ? 'https://github.com/' + r + '/actions/workflows/north-intel.yml' : 'https://github.com'; }
   function niBuscarJson(nome){
     var repo = niRepo(), ts = Date.now(), urls = [];
-    if(repo) urls.push({u: 'https://raw.githubusercontent.com/' + repo + '/' + (NI.cfg.branch || 'main') + '/dados/north-intel/' + nome + '?t=' + ts, f: 'GitHub (raw)'});
+    // procura na pasta dados/north-intel/ e também na raiz do repositório (quando os arquivos foram enviados soltos)
+    if(repo){
+      var raw = 'https://raw.githubusercontent.com/' + repo + '/' + (NI.cfg.branch || 'main') + '/';
+      urls.push({u: raw + 'dados/north-intel/' + nome + '?t=' + ts, f: 'GitHub (raw)'});
+      urls.push({u: raw + nome + '?t=' + ts, f: 'GitHub (raw, raiz)'});
+    }
     urls.push({u: 'dados/north-intel/' + nome + '?t=' + ts, f: 'site'});
+    urls.push({u: nome + '?t=' + ts, f: 'site (raiz)'});
     var erros = [];
     return urls.reduce(function(p, x){
       return p.then(function(r){
@@ -11510,7 +11533,205 @@
     });
   }
   /* ---------- master render ---------- */
-  function renderAll(){
+  /* =====================================================================
+     DESEMPENHO
+     1) Fotos dos RDOs e imagens dos documentos ficam em coleções próprias
+        (rdo_fotos e doc_arquivos) e só são baixadas quando alguém abre a
+        tela que as mostra. Antes, cada login baixava todas as fotos de
+        todos os RDOs e documentos.
+     2) Cálculos de estoque e "em campo" são feitos uma vez por desenho de
+        tela (antes eram refeitos para cada item, percorrendo tudo).
+     3) As atualizações em tempo real que chegam juntas são agrupadas
+        num único redesenho.
+     ===================================================================== */
+  var ANEXOS = {rdo: {}, doc: {}, carregando: {}};
+  var rdoFotosCarregando = false;
+  function lerDocUnico(col, id){
+    if(MODO === 'firebase'){
+      if(!db) return Promise.resolve(null);
+      return db.collection(col).doc(id).get().then(function(s){ return s.exists ? (s.data() || null) : null; });
+    }
+    return Promise.resolve(lsLoad(col)[id] || null);
+  }
+  function rdoFotosDe(r){
+    if(!r) return null;
+    if(r.fotos && r.fotos.length) return r.fotos;
+    return ANEXOS.rdo[r.id] || null;
+  }
+  function docArquivoDe(d){
+    if(!d) return null;
+    if(d.arquivo && /^data:image\//.test(d.arquivo)) return d.arquivo;
+    return ANEXOS.doc[d.id] || null;
+  }
+  function carregarFotosRdo(id){
+    var k = 'rdo:' + id;
+    if(ANEXOS.rdo[id]) return Promise.resolve(ANEXOS.rdo[id]);
+    if(ANEXOS.carregando[k]) return ANEXOS.carregando[k];
+    var p = lerDocUnico('rdo_fotos', id).then(function(o){
+      var f = (o && Array.isArray(o.fotos)) ? o.fotos : [];
+      ANEXOS.rdo[id] = f; delete ANEXOS.carregando[k]; return f;
+    }, function(err){ delete ANEXOS.carregando[k]; throw err; });
+    ANEXOS.carregando[k] = p;
+    return p;
+  }
+  function carregarArquivoDoc(id){
+    var k = 'doc:' + id;
+    if(ANEXOS.doc[id]) return Promise.resolve(ANEXOS.doc[id]);
+    if(ANEXOS.carregando[k]) return ANEXOS.carregando[k];
+    var p = lerDocUnico('doc_arquivos', id).then(function(o){
+      var a = (o && typeof o.arquivo === 'string') ? o.arquivo : null;
+      if(a) ANEXOS.doc[id] = a;
+      delete ANEXOS.carregando[k]; return a;
+    }, function(err){ delete ANEXOS.carregando[k]; throw err; });
+    ANEXOS.carregando[k] = p;
+    return p;
+  }
+  function rdoFotosHtml(r){
+    var f = rdoFotosDe(r);
+    if(f && f.length) return '<div class="rdo-fotos" data-rdo-id="' + esc(r.id) + '">' + f.map(function(u, i){ return '<img class="rdo-foto-thumb" data-foto-idx="' + i + '" src="' + u + '" loading="lazy">'; }).join('') + '</div>';
+    if(r.nFotos) return '<div class="rdo-fotos" data-rdo-id="' + esc(r.id) + '"><span class="anexo-carregando">📷 carregando ' + r.nFotos + ' foto(s)…</span></div>';
+    return '';
+  }
+  function ligarFotosRdo(r){
+    var f = rdoFotosDe(r);
+    if(f && f.length){ wireFotoThumbClicks('[data-rdo-id="' + r.id + '"]', 'data-foto-idx', f); return; }
+    if(!r.nFotos) return;
+    carregarFotosRdo(r.id).then(function(fotos){
+      var el = document.querySelector('[data-rdo-id="' + r.id + '"]');
+      if(!el) return;
+      if(!fotos.length){ el.innerHTML = '<span class="anexo-carregando">fotos não encontradas</span>'; return; }
+      el.innerHTML = fotos.map(function(u, i){ return '<img class="rdo-foto-thumb" data-foto-idx="' + i + '" src="' + u + '">'; }).join('');
+      wireFotoThumbClicks('[data-rdo-id="' + r.id + '"]', 'data-foto-idx', fotos);
+    }).catch(function(){
+      var el = document.querySelector('[data-rdo-id="' + r.id + '"]');
+      if(el) el.innerHTML = '<span class="anexo-carregando">não consegui carregar as fotos (confira as regras do Firebase)</span>';
+    });
+  }
+  function docThumbHtml(d){
+    var a = docArquivoDe(d);
+    if(a) return '<img class="doc-thumb" data-doc-foto="' + esc(d.id) + '" src="' + a + '" loading="lazy">';
+    if(d.temArquivo) return '<div class="doc-icon" data-doc-carregar="' + esc(d.id) + '" title="carregando imagem…">🖼</div>';
+    return '<div class="doc-icon">' + (DOC_ICONS[d.tipo] || '📁') + '</div>';
+  }
+  function carregarThumbsDocs(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-doc-carregar]'), function(el){
+      var id = el.getAttribute('data-doc-carregar');
+      carregarArquivoDoc(id).then(function(a){
+        if(!a || !el.isConnected) return;
+        var img = document.createElement('img');
+        img.className = 'doc-thumb'; img.src = a; img.setAttribute('data-doc-foto', id);
+        img.addEventListener('click', function(){ openLightbox(a); });
+        el.parentNode.replaceChild(img, el);
+      }).catch(function(){ el.title = 'não consegui carregar a imagem'; });
+    });
+  }
+
+  /* gravação: o documento principal fica leve; a imagem vai para a coleção própria.
+     Se a coleção nova for recusada (regras antigas), grava no formato antigo para não perder nada. */
+  function saveRdoDoc(r){
+    var fotos = (r.fotos || []).slice();
+    var base = Object.assign({}, r); delete base.fotos; base.nFotos = fotos.length;
+    var passo = fotos.length ? dbSet('rdo_fotos', {id: r.id, projetoId: r.projetoId || null, fotos: fotos}) : (r.nFotos ? dbDel('rdo_fotos', r.id) : Promise.resolve(true));
+    return passo.then(function(ok){
+      if(!ok && fotos.length) return dbSet('rdos', r).then(function(){ return false; });
+      ANEXOS.rdo[r.id] = fotos;
+      return dbSet('rdos', base);
+    });
+  }
+  function deleteRdoDoc(id){
+    var r = state.rdos.find(function(x){ return x.id === id; });
+    dbDel('rdos', id);
+    if(!r || r.nFotos) dbDel('rdo_fotos', id);
+    delete ANEXOS.rdo[id];
+  }
+  function saveDocumentoDoc(d){
+    var a = (d.arquivo && /^data:image\//.test(d.arquivo)) ? d.arquivo : null;
+    if(!a) return dbSet('documentos', d);
+    var base = Object.assign({}, d); delete base.arquivo; base.temArquivo = 'imagem';
+    return dbSet('doc_arquivos', {id: d.id, arquivo: a}).then(function(ok){
+      if(!ok) return dbSet('documentos', d).then(function(){ return false; });
+      ANEXOS.doc[d.id] = a;
+      return dbSet('documentos', base);
+    });
+  }
+  function deleteDocumentoDoc(id){
+    var d = state.documentos.find(function(x){ return x.id === id; });
+    dbDel('documentos', id);
+    if(!d || d.temArquivo) dbDel('doc_arquivos', id);
+    delete ANEXOS.doc[id];
+  }
+
+  /* migração automática: quem pode editar move as fotos antigas para as coleções novas, uma vez por sessão */
+  var MIGRACAO = {rdo: false, doc: false};
+  function migrarAnexos(tipo){
+    if(MIGRACAO[tipo]) return;
+    var lista, pode1, salvar;
+    if(tipo === 'rdo'){ lista = state.rdos.filter(function(r){ return r.fotos && r.fotos.length; }); pode1 = pode('projetos'); salvar = saveRdoDoc; }
+    else { lista = state.documentos.filter(function(d){ return d.arquivo && /^data:image\//.test(d.arquivo); }); pode1 = pode('docs'); salvar = saveDocumentoDoc; }
+    if(!lista.length || !pode1) return;
+    MIGRACAO[tipo] = true;
+    var i = 0;
+    (function prox(){
+      if(i >= lista.length) return;
+      var item = JSON.parse(JSON.stringify(lista[i++]));
+      salvar(item).then(function(ok){ if(ok !== false) setTimeout(prox, 250); });
+    })();
+  }
+
+  /* cálculos de estoque reaproveitados durante um mesmo desenho de tela */
+  var _memo = null;
+  function comMemo(fn){
+    var externo = !_memo;
+    if(externo) _memo = {};
+    try{ return fn(); } finally { if(externo) _memo = null; }
+  }
+  function memoEstoque(){
+    if(_memo.est) return _memo.est;
+    var mp = {};
+    state.materiais.forEach(function(m){ if(!mp[m.id]) mp[m.id] = {e: 0, s: 0, i: m.qtdInicial || 0}; });
+    state.movimentacoes.forEach(function(mv){
+      var x = mp[mv.itemId] || (mp[mv.itemId] = {e: 0, s: 0, i: 0});
+      if(mv.tipo === 'entrada') x.e += mv.qtd; else x.s += mv.qtd;
+    });
+    return (_memo.est = mp);
+  }
+  function memoEmCampo(){
+    if(_memo.campo) return _memo.campo;
+    var mp = {};
+    state.cautelas.forEach(function(c){
+      if(c.status === 'CANCELADA') return;
+      (c.itens || []).forEach(function(l){ mp[l.itemId] = (mp[l.itemId] || 0) + pendenteLinha(l); });
+    });
+    return (_memo.campo = mp);
+  }
+  function memoMat(){
+    if(_memo.mat) return _memo.mat;
+    var mp = {};
+    state.materiais.forEach(function(m){ if(!mp[m.id]) mp[m.id] = m; });
+    return (_memo.mat = mp);
+  }
+
+  /* redesenhos pedidos pelas atualizações em tempo real: agrupa os que chegam juntos */
+  var _fila = {itens: {}, t: null};
+  function agendarRender(){
+    for(var i = 0; i < arguments.length; i++) _fila.itens[arguments[i]] = true;
+    if(_fila.t) return;
+    _fila.t = setTimeout(function(){
+      var f = _fila.itens; _fila.itens = {}; _fila.t = null;
+      comMemo(function(){
+        if(f.tudo){ renderAll(); return; }
+        if(f.materiais) renderMateriais();
+        if(f.cautelas) renderCautelas();
+        if(f.dashAlmox) renderDashAlmox();
+        if(f.obras) renderObras();
+        if(f.documentos) renderDocumentos();
+        if(f.financeiro) renderFinanceiro();
+      });
+    }, 30);
+  }
+
+  function renderAll(){ return comMemo(renderAll0); }
+  function renderAll0(){
     var kpi = renderKPIs();
     renderTower(kpi.mediaExec);
     renderDonut(kpi.counts, kpi.total);
