@@ -20,6 +20,9 @@ service cloud.firestore {
     function equipeMapa()   { return perfil(['admin','tecnico','arquiteto']); }
     function mesmoDono()    { return request.resource.data.get('criadoPorUid', '') == resource.data.get('criadoPorUid', ''); }
     function souDono()      { return resource.data.get('criadoPorUid', '') == request.auth.uid; }
+    // Banco de Preços: administrador e equipe técnica (engenharia e arquitetura)
+    function equipePrecos() { return perfil(['admin','tecnico','arquiteto']); }
+    function criouAgora()   { return request.resource.data.get('criadoPorUid', '') == request.auth.uid; }
 
     // marca de "sistema já configurado"
     match /sistema/{doc} {
@@ -43,6 +46,9 @@ service cloud.firestore {
     match /rdos/{doc}        { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
     match /pendencias/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
     match /documentos/{doc}  { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto','almoxarife']); }
+    // fotos dos RDOs e imagens dos documentos (guardadas à parte para o site abrir mais rápido)
+    match /rdo_fotos/{doc}    { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto']); }
+    match /doc_arquivos/{doc} { allow read: if ativo(); allow write: if perfil(['admin','tecnico','arquiteto','almoxarife']); }
     match /materiais/{doc}     { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /movimentacoes/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
     match /almoxarifados/{doc} { allow read: if ativo(); allow write: if perfil(['admin','almoxarife']); }
@@ -66,6 +72,29 @@ service cloud.firestore {
     match /mapa_fotos/{doc} {
       allow read, delete: if equipeMapa();
       allow create: if equipeMapa() && request.resource.data.criadoPorUid == request.auth.uid;
+    }
+
+    // Banco de Preços · Cotações
+    //   serviços e ajustes: a equipe vê, só o administrador altera
+    //   cotações e orçamentos: a equipe registra; cada um altera o que registrou; o administrador altera e exclui tudo
+    //   empreiteiros: a equipe cadastra e atualiza; só o administrador exclui
+    match /precos_servicos/{doc}     { allow read: if equipePrecos(); allow write: if perfil(['admin']); }
+    match /precos_config/{doc}       { allow read: if equipePrecos(); allow write: if perfil(['admin']); }
+    match /precos_cotacoes/{doc} {
+      allow read: if equipePrecos();
+      allow create: if perfil(['admin']) || (equipePrecos() && criouAgora());
+      allow update: if perfil(['admin']) || (equipePrecos() && souDono() && mesmoDono());
+      allow delete: if perfil(['admin']);
+    }
+    match /precos_empreiteiros/{doc} {
+      allow read, create, update: if equipePrecos();
+      allow delete: if perfil(['admin']);
+    }
+    match /precos_orcamentos/{doc} {
+      allow read: if equipePrecos();
+      allow create: if perfil(['admin']) || (equipePrecos() && criouAgora());
+      allow update: if perfil(['admin']) || (equipePrecos() && souDono() && mesmoDono());
+      allow delete: if perfil(['admin']) || (equipePrecos() && souDono());
     }
 
     // North Intel (licitações): somente o administrador

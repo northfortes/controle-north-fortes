@@ -1,6 +1,6 @@
 # North Fortes — Sistema de Gestão
 
-Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras**, **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps) e **North Intel** (radar de licitações de obras em Rondônia, estudos de viabilidade, habilitação e concorrência). Tem login por usuário e senha e gera PDF para impressão e assinatura.
+Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras**, **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps) **North Intel** (radar de licitações de obras em Rondônia, estudos de viabilidade, habilitação e concorrência) e **Banco de Preços · Cotações** (custo de mão de obra por serviço, cotações de empreiteiros, negociação e orçamentos). Tem login por usuário e senha e gera PDF para impressão e assinatura.
 
 ## Como funciona
 
@@ -96,6 +96,8 @@ Envie o endereço do site para a equipe. Cada pessoa pode ganhar acesso de duas 
 | Mapa Estratégico: ver, marcar e editar | ✔ | — | ✔ | ✔ | — |
 | Mapa Estratégico: excluir o que **outra pessoa** cadastrou | ✔ | — | — | — | — |
 | North Intel (licitações, viabilidade, habilitação) | ✔ | — | — | — | — |
+| Banco de Preços: ver preços, registrar cotações, empreiteiros e orçamentos | ✔ | — | ✔ | ✔ | — |
+| Banco de Preços: definir o preço da empresa, custo da hora, taxa e importar a base | ✔ | — | — | — | — |
 | Documentos (adicionar/excluir) | ✔ | ✔ | ✔ | ✔ | — |
 | Cadastrar itens, entradas e almoxarifados | ✔ | ✔ | — | — | — |
 | Emitir cautela e registrar devolução | ✔ | ✔ | — | — | — |
@@ -206,6 +208,39 @@ Menu **Operação → North Intel · Licitações**. Abas:
 - A separação "obra / não obra" é automática pelo texto do objeto. Algumas licitações podem ficar de fora ou entrar por engano; o link oficial sempre está disponível para conferir.
 - A leitura automática do edital acha trechos por palavras-chave. Ela não substitui a leitura do edital completo nem a análise jurídica.
 
+## Banco de Preços · Cotações
+
+Menu **Gestão → Banco de Preços · Cotações**. É a base de valores de mão de obra da empresa, usada em orçamentos e negociações. Administrador, Técnico / Engenharia e Técnico / Arquitetura usam a aba; só o administrador define preços e altera os ajustes.
+
+**Primeiro uso (administrador, uma única vez):** abra a aba e clique em **Carregar base inicial**. O sistema mostra uma prévia e, ao confirmar, grava a base pesquisada em 30/12/2026 para Porto Velho/RO: **150 serviços** em 13 etapas (113 com custo de referência e 37 sem), o custo da hora de 22 profissões, 9 fontes com link e as 3 cotações já registradas. Os valores entram exatamente como estão no arquivo.
+
+| Aba | O que faz |
+|---|---|
+| **Painel** | Quantos serviços têm custo, quantos estão pendentes de cotação, desatualizados ou com preço definido; cobertura por etapa; maior variação de preço; cotações fora do padrão; o que cotar primeiro. |
+| **Banco de preços** | Todos os serviços por etapa, com custo de referência (SINAPI/RO ou estimativa), mínimo, médio e máximo das cotações locais, preço NORTH FORTES, fonte e data. Filtros por etapa, tipo, unidade e situação; exporta CSV. O administrador digita o preço da empresa direto na tabela. |
+| **Cotações** | Registro das cotações de Porto Velho (serviço, empreiteiro, valor por unidade, data, origem, o que está incluso). Avisa quando o valor parece diária ou serviço fechado em vez de preço por unidade. |
+| **Empreiteiros** | Cadastro de profissionais e empreiteiras, com contato, WhatsApp, especialidades, avaliação e o histórico de preços de cada um comparado ao médio local. |
+| **Orçamentos** | Monta a mão de obra de uma obra: escolha serviços e quantidades, a base de preço (preço da empresa, custo de referência ou cotações) e ajuste item a item. Salva e exporta em **PDF** e CSV. |
+| **Fontes e ajustes** | Taxa sobre o custo, validade dos preços, janela das cotações, custo da hora por profissão, fontes consultadas, importação e exportação da base. |
+
+Clicando no nome de um serviço: composição da mão de obra (horas × custo da hora), fonte com link, comparação com a faixa de fora de Rondônia, simulação de quantidade e uma **calculadora de negociação**. Nela você digita o valor pedido pelo empreiteiro e vê a margem, a posição em relação ao mercado local e o valor máximo para manter a margem da empresa.
+
+**Regras de cálculo:**
+- **Custo com composição** = soma, por profissional, de horas × custo da hora, cada parcela cortada (sem arredondar) em 2 casas. **Diária** = 8 × custo da hora.
+- **Preço sugerido** = custo × (1 + taxa ÷ 100), arredondado em 2 casas. **Preço em uso** = o definido pela empresa; se não houver, o sugerido, sempre marcado como sugerido.
+- **Mínimo, médio e máximo locais** saem das cotações dos últimos 365 dias. Sem cotação, aparece **"Pendente de cotação local"**.
+- **Desatualizado**: a informação mais recente do serviço tem mais de 90 dias.
+
+**Limites:**
+- Valor vazio quer dizer sem dado: nunca vira zero.
+- A estimativa por coeficiente aparece sempre como estimativa, e não como cotação.
+- A faixa de fora de Rondônia é só comparação e não entra em nenhum cálculo.
+- O custo é só mão de obra (regime desonerado, com encargos). Não inclui material, BDI, lucro nem impostos sobre a nota.
+
+**Importar de novo:** em **Fontes e ajustes → Importar arquivo .json** (ou **Atualizar com a base**). A importação compara por código: cria o que falta, atualiza os campos de referência, nunca apaga cotações e não troca preço que a empresa já definiu. Pode repetir sem duplicar. **Exportar banco (.json)** gera o arquivo no mesmo formato, para backup ou para levar a outro sistema.
+
+> A cotação de R$ 900,00 da Pintura interna (11.05) entra como foi registrada, mas parece valor de diária ou de serviço fechado, e não por m². Confirme com quem cotou. Se for o caso, o administrador pode clicar em **tirar da média**: ela continua guardada, mas sai do mínimo, médio e máximo.
+
 ## Passo 7 — Ligar o robô de licitações (uma única vez)
 
 1. No GitHub, envie também as pastas `scripts`, `.github` e `dados` (veja "Como atualizar o site"). A pasta `.github` começa com ponto: no Windows ela pode ficar oculta. Arraste a pasta inteira para a página de upload.
@@ -213,11 +248,11 @@ Menu **Operação → North Intel · Licitações**. Abas:
 3. Aba **Actions** → **North Intel - coleta de licitacoes** → **Run workflow**. Leva de 1 a 20 minutos. Depois disso ele roda sozinho a cada 6 horas.
 4. No site, a etiqueta ao lado das abas do North Intel mostra **PNCP · atualizado dd/mm hh:mm**.
 
-> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o North Intel (coleções `intel_oport`, `intel_docs` e `intel_arquivos`, só para administrador), o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
+> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o Banco de Preços (coleções `precos_servicos`, `precos_cotacoes`, `precos_empreiteiros`, `precos_orcamentos` e `precos_config`), as fotos dos RDOs e imagens dos documentos guardadas à parte (`rdo_fotos`, `doc_arquivos`), o North Intel (coleções `intel_oport`, `intel_docs` e `intel_arquivos`, só para administrador), o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
 
 ## Backup
 
-Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico e os estudos, documentos e anexos do North Intel. Guarde o arquivo como documento confidencial.
+Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico os estudos, documentos e anexos do North Intel e todo o Banco de Preços (serviços, cotações, empreiteiros, orçamentos e ajustes). Guarde o arquivo como documento confidencial.
 
 ## Como atualizar o site
 
@@ -245,3 +280,5 @@ Envie o novo `index.html` no repositório (**Add file → Upload files**, substi
 | North Intel: "atualizado" com data antiga | Aba **Actions** do GitHub: veja se a última execução falhou (ícone vermelho). O PNCP às vezes fica fora do ar; o robô tenta de novo na próxima rodada e mantém os dados anteriores. |
 | A aba North Intel não aparece | Ela é só para Administrador. |
 | "Sem permissão (intel_oport)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
+| Banco de Preços: "O banco de preços ainda não foi carregado" | O administrador abre a aba e clica em **Carregar base inicial**. |
+| Banco de Preços: "sem permissão (precos_…)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
