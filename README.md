@@ -1,6 +1,6 @@
 # North Fortes — Sistema de Gestão
 
-Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras**, **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps) **North Intel** (radar de licitações de obras em Rondônia, estudos de viabilidade, habilitação e concorrência) e **Banco de Preços · Cotações** (custo de mão de obra por serviço, cotações de empreiteiros, negociação e orçamentos). Tem login por usuário e senha e gera PDF para impressão e assinatura.
+Sistema web da **North Fortes Construtora** para projetos, obras, estoque/almoxarifado, **cautelas de equipamentos e materiais** da equipe de campo, **Painel de Obras**, **Mapa Estratégico** (prospecção de fachadas, pontos de interesse e obras no Google Maps) **North Intel** (radar de licitações de obras em Rondônia, estudos de viabilidade, habilitação e concorrência) **Banco de Preços · Cotações** (custo de mão de obra por serviço, cotações de empreiteiros, negociação e orçamentos) e **Gestão de Contratos** (contratos de prestação de serviço com bonificação e multa por prazo). Tem login por usuário e senha e gera PDF para impressão e assinatura.
 
 ## Como funciona
 
@@ -98,6 +98,7 @@ Envie o endereço do site para a equipe. Cada pessoa pode ganhar acesso de duas 
 | North Intel (licitações, viabilidade, habilitação) | ✔ | — | — | — | — |
 | Banco de Preços: ver preços, registrar cotações, empreiteiros e orçamentos | ✔ | — | ✔ | ✔ | — |
 | Banco de Preços: definir o preço da empresa, custo da hora, taxa e importar a base | ✔ | — | — | — | — |
+| Gestão de Contratos: criar, editar, excluir e gerar o PDF dos contratos | ✔ | — | — | — | — |
 | Documentos (adicionar/excluir) | ✔ | ✔ | ✔ | ✔ | — |
 | Cadastrar itens, entradas e almoxarifados | ✔ | ✔ | — | — | — |
 | Emitir cautela e registrar devolução | ✔ | ✔ | — | — | — |
@@ -248,11 +249,48 @@ Clicando no nome de um serviço: composição da mão de obra (horas × custo da
 3. Aba **Actions** → **North Intel - coleta de licitacoes** → **Run workflow**. Leva de 1 a 20 minutos. Depois disso ele roda sozinho a cada 6 horas.
 4. No site, a etiqueta ao lado das abas do North Intel mostra **PNCP · atualizado dd/mm hh:mm**.
 
-> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem o Banco de Preços (coleções `precos_servicos`, `precos_cotacoes`, `precos_empreiteiros`, `precos_orcamentos` e `precos_config`), as fotos dos RDOs e imagens dos documentos guardadas à parte (`rdo_fotos`, `doc_arquivos`), o North Intel (coleções `intel_oport`, `intel_docs` e `intel_arquivos`, só para administrador), o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
+> **Ao atualizar para esta versão:** cole de novo o arquivo `firestore.rules` no Firebase (Firestore → Regras → Publicar). As regras novas incluem a Gestão de Contratos (coleções `contratos` e `contratos_config`, só para administrador), o Banco de Preços (coleções `precos_servicos`, `precos_cotacoes`, `precos_empreiteiros`, `precos_orcamentos` e `precos_config`), as fotos dos RDOs e imagens dos documentos guardadas à parte (`rdo_fotos`, `doc_arquivos`), o North Intel (coleções `intel_oport`, `intel_docs` e `intel_arquivos`, só para administrador), o perfil Técnico / Arquitetura e o Mapa Estratégico. Os dados que já estão no sistema não mudam.
 
 ## Backup
 
-Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico os estudos, documentos e anexos do North Intel e todo o Banco de Preços (serviços, cotações, empreiteiros, orçamentos e ajustes). Guarde o arquivo como documento confidencial.
+Os dados ficam guardados no servidor do Google. Mesmo assim, uma cópia extra é recomendada: em **Configurações → Backup dos dados → ⬇ Baixar backup agora** (somente administrador), 1 vez por mês. O backup inclui os pontos, planejamentos e fotos do Mapa Estratégico os estudos, documentos e anexos do North Intel todo o Banco de Preços (serviços, cotações, empreiteiros, orçamentos e ajustes) e todos os contratos da Gestão de Contratos. Guarde o arquivo como documento confidencial.
+
+## Gestão de Contratos (somente administrador)
+
+Menu **Gestão → Gestão de Contratos**. Monta o **Contrato de Prestação de Serviços** da NORTH FORTES (mão de obra e empreitada por serviço determinado) no padrão do modelo oficial e gera o PDF pronto para imprimir e assinar.
+
+**Tela inicial:** botão **+ Novo contrato de prestação de serviço**, indicadores (em execução, valor dos ativos, saldo a pagar, prazos vencidos, concluídos), lista com busca e filtro por situação, e as ações **Abrir**, **PDF**, **Duplicar** (cria um contrato novo com os mesmos dados, sem pagamentos nem datas de execução) e **Excluir**.
+
+**Dados fixos da contratante** (entram em todo contrato e não são digitados; na Cláusula 1ª do PDF saem só razão social, CNPJ e endereço, e quem assina aparece na Cláusula 12ª): NORTH FORTES CONSTRUCOES LTDA (NORTH FORTES CONSTRUTORA), CNPJ 67.116.683/0001-18, R. Neuza, 6333, Bairro Igarapé, CEP 76.824-322, Porto Velho/RO, representante legal Anne Karoline Oliveira dos Santos. Só o **CPF da representante** é cadastrado uma vez na tela inicial, porque não consta no modelo.
+
+**Outro responsável da empresa assinando:** no passo 1 de cada contrato, em **Quem assina este contrato pela NORTH FORTES**, escolha **Outro responsável da empresa** e informe nome, CPF e cargo (por exemplo, engenheiro responsável ou procurador). Essa pessoa aparece no quadro de assinaturas do PDF (Cláusula 12ª). Responsáveis usados antes aparecem em **Puxar de contratos anteriores**. Quem assina sem ser a representante legal precisa de procuração ou autorização da empresa.
+
+**Preenchimento em 7 passos** (cada passo mostra quantas lacunas obrigatórias faltam; o quadro de controle ao lado se atualiza enquanto você digita):
+
+| Passo | Cláusula | O que se preenche |
+|---|---|---|
+| 1. Identificação e partes | 1ª | Quem assina pela NORTH FORTES (representante legal ou outro responsável), código da contratação (sequência automática CT-ano-número, pode alterar), nome curto do serviço, situação, dados do contratado (nome, CPF/CNPJ conferido pelos dígitos, telefone, endereço, função). Pode puxar do cadastro de empreiteiros do Banco de Preços. Se for CNPJ, pede o representante que assina. |
+| 2. Serviço contratado | 2ª | Obra e local (pode puxar do Painel de Obras ou de Projetos), descrição, quantidade e unidade (m², m³, ml, unidade, diária), etapas e atividades (pode puxar de um orçamento do Banco de Preços), materiais da contratante, ferramentas do contratado, quem fornece os EPIs e critérios de qualidade. |
+| 3. Valor e pagamentos | 3ª | Valor total, registro de pagamentos (data, tipo, forma, valor, saldo após cada um) e condições para liberar o saldo. |
+| 4. Prazo e cronograma | 4ª | Início, prazo em dias ou prazo final (o total é contado em dias corridos, incluindo o primeiro e o último dia), etapas intermediárias, data efetiva de conclusão e prorrogação aprovada por escrito (cláusula 4.3: o novo prazo passa a valer para multa e bonificação). |
+| 5. Multa e bonificação | 5ª e 6ª | Prazo de justificativa (5.4), tabela com os valores do contrato, simulação de conclusão e, depois de concluído, a apuração (A) a (L) e o saldo final. |
+| 6. Conferência e aceite | 9ª | Os 6 itens de conferência, observações e data. |
+| 7. Rescisão e assinaturas | 10ª a 12ª | Prazo de regularização (10.2), data da assinatura e as duas testemunhas. |
+
+**Regra de prazo (igual ao modelo):**
+- **Multa por atraso injustificado:** 2,5% do valor total por dia corrido, a partir do dia seguinte ao prazo final, limitada a **10%**. O teto é atingido no **4º dia** (4 × 2,5%). Dias justificados (caso fortuito, força maior, impedimento causado pela contratante) são descontados.
+- **Bonificação por entrega antecipada:** 2,5% por dia de antecipação, contando no máximo 5 dias, limitada a **10%** (também atingido no 4º dia e mantido no 5º).
+- Contas como no contrato: (D) = 2,5% do valor; (E) = C × D, até 10%; (G) = 2,5% do valor; (H) = F × G, até 10%; **saldo final = I – J – K + L**.
+- Exemplo, contrato de R$ 5.000,00: 1 dia = R$ 125,00; 2 dias = R$ 250,00; 3 dias = R$ 375,00; 4 dias ou mais = R$ 500,00.
+
+**O sistema calcula, a pessoa decide:**
+- A multa só entra no saldo (K) depois que o administrador marca a confirmação: contratado comunicado por escrito, prazo de justificativa encerrado e atraso atribuível a ele (5.2 e 5.4). Se as datas ou os dias justificados mudarem, a multa é recalculada e precisa ser confirmada de novo.
+- A bonificação só entra no saldo (L) com os 6 itens da conferência da Cláusula 9ª marcados (6.2).
+- A situação do contrato (em execução, concluído, atrasado, rescindido) é escolhida por quem preenche. O sistema só avisa quando a data de conclusão foi informada ou quando o prazo venceu.
+
+**PDF:** segue o modelo página por página: cabeçalho preto com a logo, quadro de controle, as 12 cláusulas com os textos do modelo, tabelas, caixas de destaque e quadro de assinaturas. Tudo fica dentro das margens da folha A4; textos longos quebram linha e as tabelas continuam na página seguinte com o cabeçalho repetido. O que não foi preenchido sai com a linha em branco para completar à mão, e as tabelas de etapas, pagamentos e cronograma sempre trazem pelo menos 5 ou 6 linhas. O rodapé mostra o código da contratação e "Página X de Y". Antes de gerar, o sistema salva o contrato e avisa se ainda há lacunas obrigatórias.
+
+> Se duas pessoas editarem o mesmo contrato ao mesmo tempo, quem estiver com ele aberto recebe um aviso de que ele foi alterado em outro aparelho.
 
 ## Como atualizar o site
 
@@ -282,3 +320,6 @@ Envie o novo `index.html` no repositório (**Add file → Upload files**, substi
 | "Sem permissão (intel_oport)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
 | Banco de Preços: "O banco de preços ainda não foi carregado" | O administrador abre a aba e clica em **Carregar base inicial**. |
 | Banco de Preços: "sem permissão (precos_…)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
+| A aba Gestão de Contratos não aparece | Ela é só para Administrador. |
+| Gestão de Contratos: "sem permissão (contratos)" no topo | Cole o `firestore.rules` novo no Firebase (passo 1.4). |
+| Contrato: o CPF da representante sai em branco | Cadastre em **Gestão de Contratos → Dados fixos da contratante → CPF da representante legal**. |

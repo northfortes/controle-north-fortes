@@ -97,6 +97,10 @@ service cloud.firestore {
       allow delete: if perfil(['admin']) || (equipePrecos() && souDono());
     }
 
+    // Gestão de Contratos (contratos de prestação de serviço, com CPF e valores): somente o administrador
+    match /contratos/{doc}        { allow read, write: if perfil(['admin']); }
+    match /contratos_config/{doc} { allow read, write: if perfil(['admin']); }
+
     // North Intel (licitações): somente o administrador
     match /intel_oport/{doc}    { allow read, write: if perfil(['admin']); }
     match /intel_docs/{doc}     { allow read, write: if perfil(['admin']); }

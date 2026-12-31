@@ -1576,6 +1576,178 @@
     .bp-cot-ac{ justify-content:flex-start; }
     .bp-mh h2{ font-size:17px; }
   }
+  /* ===== Gestão de Contratos ===== */
+  #view-contratos{ padding:16px 22px 40px; }
+  .gc-hero{ display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; background:linear-gradient(135deg, var(--panel-2), var(--panel)); border-left:3px solid var(--gold); }
+  .gc-hero h2{ margin:0 0 6px; font-family:var(--font-display); font-size:21px; }
+  .gc-hero p{ margin:0; color:var(--gray); font-size:13px; line-height:1.55; max-width:680px; }
+  .gc-hero p b{ color:var(--white); }
+  .gc-novo{ font-size:14.5px; padding:13px 20px; white-space:nowrap; }
+  .gc-cols{ display:grid; grid-template-columns:minmax(0, 1fr) 330px; gap:14px; align-items:start; }
+  .gc-side .ni-card h3, .gc-main .ni-card h3{ margin:0 0 10px; font-size:15px; }
+  .gc-filtros{ display:flex; gap:8px; flex-wrap:wrap; flex:1; justify-content:flex-end; }
+  .gc-filtros input, .gc-filtros select{ width:auto; min-width:150px; background:var(--panel-2); border:1px solid var(--border); color:var(--white); border-radius:10px; padding:8px 10px; font:inherit; font-size:13px; }
+  .gc-filtros input{ flex:1; max-width:340px; }
+  .gc-item{ display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(170px, 1fr) auto; gap:14px; align-items:center; padding:12px 4px; border-top:1px solid var(--border); }
+  .gc-item:first-child{ border-top:0; }
+  .gc-item.gc-alerta{ background:linear-gradient(90deg, rgba(239,91,91,.07), transparent 60%); border-radius:10px; padding-left:10px; }
+  .gc-item-a{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .gc-item-t{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:12px; }
+  .gc-item-t b{ font-family:var(--font-display); font-size:13px; letter-spacing:.3px; color:var(--gold); }
+  .gc-item-n{ color:var(--white); font-weight:700; font-size:14px; text-decoration:none; overflow-wrap:anywhere; }
+  .gc-item-n:hover{ color:var(--gold); }
+  .gc-item-a small{ color:var(--gray); font-size:12px; overflow-wrap:anywhere; }
+  .gc-item-v{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .gc-item-v b{ font-size:14px; } .gc-item-v small{ color:var(--gray); font-size:11.5px; }
+  .gc-item-v .ni-barra{ height:6px; background:var(--panel-3); border-radius:6px; overflow:hidden; }
+  .gc-item-v .ni-barra i{ display:block; height:100%; background:linear-gradient(90deg, var(--gold-2), var(--gold)); border-radius:6px; }
+  .gc-item-ac{ display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .gc-mb{ font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .gc-mb.bad{ background:rgba(239,91,91,.14); color:var(--red); } .gc-mb.ok{ background:rgba(62,207,142,.14); color:var(--green); }
+  .gc-regra td, .gc-regra th{ padding:6px 8px; } .gc-r{ text-align:right !important; } .gc-regra small{ color:var(--gray); font-size:11px; }
+  .gc-fixos{ display:grid; gap:8px; } .gc-fixos-2{ grid-template-columns:1fr 1fr; gap:10px 16px; }
+  .gc-fixos div{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .gc-fixos small{ color:var(--gray); font-size:11px; } .gc-fixos b{ font-size:12.5px; overflow-wrap:anywhere; } .gc-fixos div small + b + small{ margin-top:2px; }
+  .gc-sep{ border-top:1px solid var(--border); margin:14px 0 12px; }
+  .gc-chips[data-gc-fixo] .gc-chip{ white-space:normal; text-align:left; }
+  .gc-linha{ display:flex; gap:8px; } .gc-linha input{ flex:1; min-width:0; background:var(--panel-2); border:1px solid var(--border); color:var(--white); border-radius:9px; padding:9px 11px; font:inherit; font-size:13.5px; }
+  /* editor */
+  .gc-barra{ position:sticky; top:76px; z-index:6; display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:rgba(10,10,13,.92); backdrop-filter:blur(8px); border:1px solid var(--border); border-radius:12px; padding:9px 12px; margin-bottom:14px; }
+  .gc-barra-t{ flex:1; min-width:0; display:flex; flex-direction:column; }
+  .gc-barra-t b{ font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gc-barra-t small{ color:var(--gray); font-size:11.5px; } .gc-barra-t small.gc-sujo{ color:var(--gold); font-weight:700; }
+  .gc-barra-ac{ display:flex; gap:6px; flex-wrap:wrap; }
+  .gc-ed{ display:grid; grid-template-columns:230px minmax(0, 1fr) 300px; gap:14px; align-items:start; }
+  .gc-passos{ position:sticky; top:142px; display:flex; flex-direction:column; gap:4px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:8px; }
+  .gc-passo{ display:flex; align-items:center; gap:10px; background:none; border:1px solid transparent; color:var(--gray); border-radius:10px; padding:8px 32px 8px 9px; cursor:pointer; text-align:left; font:inherit; position:relative; }
+  .gc-passo:hover{ background:var(--panel-2); color:var(--white); }
+  .gc-passo.on{ background:var(--gold-soft); border-color:rgba(242,183,5,.35); color:var(--white); }
+  .gc-passo b{ display:block; font-size:12.5px; } .gc-passo small{ display:block; font-size:10.5px; color:var(--gray); }
+  .gc-passo i{ position:absolute; right:8px; top:50%; transform:translateY(-50%); font-style:normal; font-size:10px; font-weight:800; background:rgba(242,183,5,.16); color:var(--gold); border-radius:10px; padding:1px 7px; }
+  .gc-num{ flex:none; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; background:var(--panel-3); color:var(--white); border:1px solid var(--border); }
+  .gc-passo.on .gc-num{ background:var(--gold); color:#141414; border-color:var(--gold); }
+  .gc-passo.ok .gc-num{ background:rgba(62,207,142,.15); color:var(--green); border-color:rgba(62,207,142,.35); }
+  .gc-passo.ok.on .gc-num{ background:var(--gold); color:#141414; border-color:var(--gold); }
+  .gc-cab{ display:flex; align-items:center; gap:12px; margin:2px 0 14px; }
+  .gc-cab .gc-num{ width:34px; height:34px; font-size:15px; background:var(--gold); color:#141414; border-color:var(--gold); }
+  .gc-cab h2{ margin:0; font-family:var(--font-display); font-size:20px; } .gc-cab small{ color:var(--gray); font-size:12px; }
+  .gc-form .ni-card h3{ margin:0 0 12px; font-size:15px; }
+  .gc-form .ni-card-h h3{ margin:0; }
+  .gc-g2{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .gc-g3{ grid-template-columns:repeat(3, minmax(0, 1fr)); } .gc-g4{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .gc-span2{ grid-column:span 2; }
+  .gc-f{ min-width:0; }
+  .gc-f[hidden]{ display:none !important; }
+  .gc-dica{ display:block; color:var(--gray); font-size:11px; margin-top:4px; line-height:1.4; }
+  .gc-err{ display:block; font-size:11px; margin-top:3px; font-weight:700; } .gc-err:empty{ display:none; }
+  .gc-err.ok{ color:var(--green); } .gc-err.bad{ color:var(--red); }
+  .gc-rs{ position:relative; } .gc-rs span{ position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--gray); font-size:13px; pointer-events:none; }
+  .gc-rs input{ padding-left:36px !important; font-weight:700; }
+  .gc-ro{ background:var(--panel-3); border:1px solid var(--border); border-radius:9px; padding:10px 12px; font-size:13.5px; font-weight:700; min-height:41px; }
+  .gc-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .gc-chip{ background:var(--panel-2); border:1px solid var(--border); color:var(--gray); border-radius:20px; padding:8px 14px; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .gc-chip:hover{ color:var(--white); border-color:var(--gray-dim); }
+  .gc-chip.on{ background:var(--gold); color:#141414; border-color:var(--gold); font-weight:800; }
+  .gc-puxar{ width:auto; max-width:320px; background:var(--panel-2); border:1px solid rgba(242,183,5,.35); color:var(--gold); border-radius:9px; padding:7px 10px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .gc-puxar option, .gc-puxar optgroup{ color:var(--white); background:var(--panel-2); }
+  .gc-check{ display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; padding:9px 11px; background:var(--panel-2); border:1px solid var(--border); border-radius:10px; margin:6px 0 10px; cursor:pointer; }
+  .gc-check input{ width:17px; height:17px; flex:none; margin-top:1px; accent-color:var(--gold); }
+  .gc-check[hidden]{ display:none; }
+  .gc-conf{ display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .gc-lista{ border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:10px; }
+  .gc-lh, .gc-lr{ display:grid; gap:6px; align-items:center; padding:6px 8px; }
+  .gc-lh{ background:var(--panel-2); font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--gray); font-weight:700; }
+  .gc-lr{ border-top:1px solid var(--border); }
+  .gc-lr input, .gc-lr select{ width:100%; min-width:0; background:var(--panel-2); border:1px solid var(--border); color:var(--white); border-radius:8px; padding:7px 8px; font:inherit; font-size:12.5px; }
+  .gc-l-et .gc-lh, .gc-l-et .gc-lr{ grid-template-columns:28px minmax(0, 1fr) 100px 90px 28px; }
+  .gc-l-pg .gc-lh, .gc-l-pg .gc-lr{ grid-template-columns:28px 140px minmax(0, 1fr) minmax(0, 1fr) 120px 110px 28px; }
+  .gc-l-cr .gc-lh, .gc-l-cr .gc-lr{ grid-template-columns:28px minmax(0, 1fr) 138px 138px 138px 28px; }
+  .gc-n{ color:var(--gray); font-size:12px; font-weight:700; text-align:center; }
+  .gc-x{ background:none; border:0; color:var(--gray); font-size:18px; cursor:pointer; line-height:1; padding:4px; border-radius:6px; } .gc-x:hover{ color:var(--red); background:rgba(239,91,91,.1); }
+  .gc-calc-c{ font-size:12px; color:var(--gray); text-align:right; font-weight:700; }
+  .gc-caixas{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:4px; }
+  .gc-caixas > div{ padding:12px 14px; display:flex; flex-direction:column; gap:4px; border-left:1px solid var(--border); min-width:0; }
+  .gc-caixas > div:first-child{ border-left:0; }
+  .gc-caixas > div.on{ background:linear-gradient(145deg, var(--gold), var(--gold-2)); color:#141414; }
+  .gc-caixas small{ font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; font-weight:800; color:var(--gray); } .gc-caixas .on small{ color:#3a2a00; }
+  .gc-caixas span{ font-size:18px; font-weight:800; font-family:var(--font-display); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gc-status{ font-size:12.5px; font-weight:700; padding:9px 12px; border-radius:10px; background:var(--panel-2); border:1px solid var(--border); margin-top:4px; }
+  .gc-status:empty{ display:none; }
+  .gc-status.ok{ color:var(--green); background:rgba(62,207,142,.08); border-color:rgba(62,207,142,.3); }
+  .gc-status.bad{ color:var(--red); background:rgba(239,91,91,.08); border-color:rgba(239,91,91,.3); }
+  .gc-status.warn{ color:var(--gold); background:var(--gold-soft); border-color:rgba(242,183,5,.3); }
+  .gc-faixa{ background:linear-gradient(145deg, var(--gold), var(--gold-2)); color:#141414; border-radius:12px; padding:12px 16px; margin-bottom:14px; display:flex; flex-direction:column; gap:3px; text-align:center; }
+  .gc-faixa b{ font-size:13.5px; } .gc-faixa small{ font-size:12px; font-weight:600; }
+  .gc-apur{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin:12px 0 6px; }
+  .gc-apur > div{ background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .gc-apur > div > small{ color:var(--gray); font-size:11px; font-weight:700; }
+  .gc-apur > div > span{ font-size:16px; font-weight:800; }
+  .gc-apur .gc-apur-in{ padding:8px 10px 2px; } .gc-apur .gc-apur-in .field{ margin-bottom:6px; } .gc-apur .gc-apur-in label{ font-size:11px; margin-bottom:4px; }
+  .gc-apur .gc-apur-in input{ padding:7px 9px !important; }
+  .gc-neg{ color:var(--red); } .gc-pos{ color:var(--green); }
+  .gc-demo{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:12px; }
+  .gc-demo > div{ padding:10px 12px; display:flex; flex-direction:column; gap:3px; border-left:1px solid var(--border); min-width:0; }
+  .gc-demo > div:first-child{ border-left:0; }
+  .gc-demo small{ font-size:10.5px; color:var(--gray); font-weight:700; } .gc-demo span{ font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gc-demo .gc-demo-t{ grid-column:1 / -1; border-left:0; border-top:1px solid var(--border); background:linear-gradient(145deg, var(--gold), var(--gold-2)); flex-direction:row; justify-content:space-between; align-items:center; }
+  .gc-demo .gc-demo-t small{ color:#3a2a00; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; } .gc-demo .gc-demo-t span{ color:#141414; font-size:18px; font-family:var(--font-display); }
+  .gc-ass{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 14px; }
+  .gc-ass > div{ background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .gc-ass b{ font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--gold); } .gc-ass span{ font-size:13px; font-weight:700; overflow-wrap:anywhere; } .gc-ass small{ color:var(--gray); font-size:11.5px; }
+  .gc-nav{ display:flex; justify-content:space-between; gap:10px; margin:4px 0 20px; }
+  .gc-resumo{ position:sticky; top:142px; max-height:calc(100vh - 156px); overflow:auto; border-radius:var(--radius); }
+  .gc-resumo .ni-card{ padding:14px 15px; } .gc-resumo h3{ margin:0 0 8px; font-size:14px; }
+  .gc-rl{ display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed var(--border); font-size:12.5px; }
+  .gc-rl small{ color:var(--gray); font-size:11.5px; flex:none; } .gc-rl b{ text-align:right; min-width:0; overflow-wrap:anywhere; font-weight:700; } .gc-rl b small{ color:var(--gray); font-weight:600; }
+  .gc-rbox{ background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:4px 10px; margin:10px 0 0; }
+  .gc-rbox .gc-rl:last-child{ border-bottom:0; }
+  .gc-big{ font-size:15px; color:var(--gold); }
+  .gc-pend{ margin-top:12px; display:flex; flex-direction:column; gap:3px; font-size:12px; }
+  .gc-pend > b{ color:var(--gold); font-size:12px; margin-bottom:2px; } .gc-pend.ok > b{ color:var(--green); }
+  .gc-pend a, .gc-avisos a{ color:var(--gray); text-decoration:none; line-height:1.4; padding:2px 0 2px 10px; border-left:2px solid rgba(242,183,5,.4); }
+  .gc-pend a:hover, .gc-avisos a:hover{ color:var(--white); }
+  .gc-avisos{ margin-top:10px; display:flex; flex-direction:column; gap:4px; font-size:11.5px; }
+  .gc-avisos a{ border-left-color:rgba(239,91,91,.5); }
+  .gc-rac{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; } .gc-rac button{ flex:1; white-space:nowrap; }
+  .gc-final .gc-rac button{ flex:none; }
+  @keyframes gcFlash{ 0%{ box-shadow:0 0 0 0 rgba(242,183,5,.6); } 100%{ box-shadow:0 0 0 10px rgba(242,183,5,0); } }
+  .gc-flash input, .gc-flash textarea, .gc-flash select, .gc-flash .gc-chip{ animation:gcFlash .9s ease-out 2; border-color:var(--gold) !important; }
+  @media (max-width:1380px){
+    .gc-ed{ grid-template-columns:210px minmax(0, 1fr); }
+    .gc-resumo{ grid-column:2; position:static; max-height:none; overflow:visible; }
+  }
+  @media (max-width:1100px){
+    .gc-cols{ grid-template-columns:minmax(0, 1fr); }
+    .gc-g4{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width:860px){
+    #view-contratos{ padding:12px 10px 40px; }
+    .gc-novo{ width:100%; white-space:normal; }
+    .gc-ed{ grid-template-columns:minmax(0, 1fr); }
+    .gc-resumo{ grid-column:auto; }
+    .gc-passos{ position:static; flex-direction:row; overflow-x:auto; padding:6px; gap:4px; }
+    .gc-passo{ flex:none; padding:6px 8px; }
+    .gc-passos{ top:auto; } .gc-passo small{ display:none; } .gc-passo b{ font-size:12px; white-space:nowrap; } .gc-passo i{ position:static; transform:none; margin-left:4px; }
+    .gc-barra{ position:static; } .gc-barra-ac{ width:100%; } .gc-barra-ac button{ flex:1; }
+    .gc-g2, .gc-g3, .gc-g4, .gc-fixos-2, .gc-conf, .gc-ass, .gc-apur{ grid-template-columns:minmax(0, 1fr); }
+    .gc-span2{ grid-column:auto; }
+    .gc-caixas{ grid-template-columns:minmax(0, 1fr); } .gc-caixas > div{ border-left:0; border-top:1px solid var(--border); } .gc-caixas > div:first-child{ border-top:0; }
+    .gc-demo{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .gc-demo > div:nth-child(3){ border-left:0; } .gc-demo > div:nth-child(n+3){ border-top:1px solid var(--border); }
+    .gc-item{ grid-template-columns:minmax(0, 1fr); gap:8px; } .gc-item-ac{ justify-content:flex-start; }
+    .gc-filtros{ justify-content:stretch; } .gc-filtros input, .gc-filtros select{ flex:1 1 100%; max-width:none; min-width:0; }
+    .gc-puxar{ max-width:100%; width:100% !important; }
+    .gc-lh{ display:none; }
+    .gc-lr{ grid-template-columns:28px minmax(0, 1fr) 28px !important; grid-auto-rows:auto; }
+    .gc-lr > .gc-n{ grid-column:1; grid-row:1 / span 6; align-self:start; padding-top:8px; }
+    .gc-lr > .gc-x{ grid-column:3; grid-row:1; }
+    .gc-lr > input, .gc-lr > select, .gc-lr > .gc-calc-c{ grid-column:2; }
+    .gc-lr > .gc-calc-c{ text-align:left; }
+    .gc-lr > .gc-calc-c::before{ content:'Saldo após: '; font-weight:600; }
+    .gc-nav button{ flex:1; font-size:12.5px; padding:10px 8px; }
+    /* tabelas da regra continuam como tabela no celular */
+    .gc-regra thead{ display:table-header-group; } .gc-regra tbody{ display:table-row-group; }
+    .gc-regra tbody tr{ display:table-row; padding:0; } .gc-regra tbody td{ display:table-cell; width:auto; padding:6px 5px; border-bottom:1px solid var(--border); }
+    .gc-regra th{ padding:6px 5px; font-size:9.5px; white-space:normal; } .gc-regra td small{ display:block; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -1643,8 +1815,9 @@
     <div class="nav-item" data-view="materiais"><span class="ic">⬡</span> Estoque e Materiais</div>
     <div class="nav-item" data-view="cautelas"><span class="ic">▨</span> Cautelas <span class="nav-count" id="navCtCount" style="display:none"></span></div>
 
-    <div class="nav-group-label" data-views="precos,financeiro,documentos,mapa">Gestão</div>
+    <div class="nav-group-label" data-views="precos,contratos,financeiro,documentos,mapa">Gestão</div>
     <div class="nav-item" data-view="precos"><span class="ic">¤</span> Banco de Preços · Cotações</div>
+    <div class="nav-item" data-view="contratos"><span class="ic">§</span> Gestão de Contratos</div>
     <div class="nav-item" data-view="financeiro"><span class="ic">$</span> Financeiro</div>
     <div class="nav-item" data-view="documentos"><span class="ic">▥</span> Documentos</div>
     <div class="nav-item" data-view="mapa"><span class="ic">◎</span> Mapa</div>
@@ -2425,6 +2598,11 @@
       <div id="bpP_orcamentos" hidden></div>
       <div id="bpP_ajustes" hidden></div>
       <input type="file" id="bpImpArquivo" accept=".json,application/json" hidden>
+    </section>
+
+    <!-- ============ GESTÃO DE CONTRATOS ============ -->
+    <section class="view" id="view-contratos" hidden>
+      <div id="gcRaiz"></div>
     </section>
 
     <!-- ============ CONFIGURAÇÕES ============ -->
@@ -5340,7 +5518,7 @@
 
   /* ---------- perfis de acesso ---------- */
   var PERFIS = {
-    admin:      {label: 'Administrador',        views: ['dashboard','projetos','cronograma','obras','paineis','estrategico','intel','materiais','cautelas','precos','financeiro','documentos','mapa','usuarios','config'], caps: ['projetos','paineis','excluirObra','estrategico','estrategicoAdmin','intel','precos','precosAdmin','docs','almox','cautela','financeiro','config','usuarios','cancelar']},
+    admin:      {label: 'Administrador',        views: ['dashboard','projetos','cronograma','obras','paineis','estrategico','intel','materiais','cautelas','precos','contratos','financeiro','documentos','mapa','usuarios','config'], caps: ['projetos','paineis','excluirObra','estrategico','estrategicoAdmin','intel','precos','precosAdmin','contratos','docs','almox','cautela','financeiro','config','usuarios','cancelar']},
     almoxarife: {label: 'Almoxarife',           views: ['dashboard','materiais','cautelas','documentos','mapa'], caps: ['docs','almox','cautela']},
     tecnico:    {label: 'Técnico / Engenharia',  views: ['dashboard','projetos','cronograma','obras','estrategico','materiais','cautelas','precos','documentos','mapa'], caps: ['projetos','estrategico','precos','docs']},
     arquiteto:  {label: 'Técnico / Arquitetura', views: ['dashboard','projetos','cronograma','obras','estrategico','materiais','cautelas','precos','documentos','mapa'], caps: ['projetos','estrategico','precos','docs']},
@@ -5357,6 +5535,7 @@
     ['North Intel: licitações, estudos de viabilidade e habilitação', 'intel'],
     ['Banco de Preços: ver preços, registrar cotações, empreiteiros e orçamentos', 'precos'],
     ['Banco de Preços: definir preço da empresa, custo da hora, taxa e importar a base', 'precosAdmin'],
+    ['Gestão de Contratos: criar, editar, excluir e gerar contratos de prestação de serviço', 'contratos'],
     ['Documentos (adicionar/excluir)', 'docs'],
     ['Cadastrar itens, entradas e almoxarifados', 'almox'],
     ['Emitir cautela e registrar devolução', 'cautela'],
@@ -5688,6 +5867,7 @@
     meEncerrar(); setOverlayVisible('mePlanoOverlay', false);
     niEncerrar(); ['niManualOverlay', 'niDocOverlay', 'niIaOverlay', 'niReqOverlay'].forEach(function(o){ setOverlayVisible(o, false); });
     bpEncerrar();
+    gcEncerrar();
     document.getElementById('po-painel').classList.add('po-hidden'); document.getElementById('po-lista').classList.remove('po-hidden');
     closeModal(); closeLancModal(); closeDrawer(); closeRdoModal(); closeDocModal(); closeMatModal(); closeMovModal(); closeAlmoxModal();
     state.usuario = null; state.currentUser = null;
@@ -5752,6 +5932,7 @@
       dbSub('intel_docs', niReceberDocs);
     } else { NI.oport = []; NI.docs = []; }
     bpAssinar();
+    gcAssinar();
     if(pode('usuarios')){
       var avisou = false;
       dbSub('usuarios', function(list){
@@ -6514,7 +6695,7 @@
   /* =====================================================================
      BACKUP (os dados ficam no navegador: baixar e restaurar arquivo .json)
      ===================================================================== */
-  var COLECOES = ['projetos','lancamentos','rdos','pendencias','documentos','config','materiais','movimentacoes','almoxarifados','cautelas','colaboradores','usuarios','contadores','mapa_pontos','mapa_planos','mapa_fotos','intel_oport','intel_docs','intel_arquivos','rdo_fotos','doc_arquivos','precos_servicos','precos_cotacoes','precos_empreiteiros','precos_orcamentos','precos_config'];
+  var COLECOES = ['projetos','lancamentos','rdos','pendencias','documentos','config','materiais','movimentacoes','almoxarifados','cautelas','colaboradores','usuarios','contadores','mapa_pontos','mapa_planos','mapa_fotos','intel_oport','intel_docs','intel_arquivos','rdo_fotos','doc_arquivos','precos_servicos','precos_cotacoes','precos_empreiteiros','precos_orcamentos','precos_config','contratos','contratos_config'];
   var LIMITE_CHARS = 5000000; // limite aproximado do navegador para este site
   function usoArmazenamento(){
     var t = 0;
@@ -6592,7 +6773,7 @@
         '.\n\nATENÇÃO: TODOS os dados atuais deste computador serão SUBSTITUÍDOS pelos do backup, inclusive usuários e senhas.')) return;
       try{
         COLECOES.forEach(function(c){
-          if((c.indexOf('mapa_') === 0 || c.indexOf('intel_') === 0 || c.indexOf('precos_') === 0 || c === 'rdo_fotos' || c === 'doc_arquivos') && !dados.colecoes[c]) return; // backups antigos não têm o Mapa Estratégico: mantém o atual
+          if((c.indexOf('mapa_') === 0 || c.indexOf('intel_') === 0 || c.indexOf('precos_') === 0 || c.indexOf('contratos') === 0 || c === 'rdo_fotos' || c === 'doc_arquivos') && !dados.colecoes[c]) return; // backups antigos não têm o Mapa Estratégico: mantém o atual
           localStorage.setItem(lsKey(c), JSON.stringify(dados.colecoes[c] || {}));
         });
         localStorage.removeItem('nf_sessao'); sessionStorage.removeItem('nf_sessao');
@@ -13317,6 +13498,1452 @@
     el.innerHTML = esc(s.codigo + ' · ' + s.servico) + ' — preço na base escolhida: <b>' + (pr === null ? 'sem preço (digite depois)' : bpBRL(pr) + '/' + esc(s.unidade)) + '</b> · referência ' + bpBRL(i.custo) + (i.est.n ? ' · médio local ' + bpBRL(i.est.med) : ' · pendente de cotação local');
   }
 
+  /* logo da NORTH FORTES para o cabeçalho escuro do contrato (mesma do modelo em PDF) */
+  var GC_LOGO = 'data:image/jpeg;base64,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';
+  /* =====================================================================
+     GESTÃO DE CONTRATOS — contratos de prestação de serviço (mão de obra)
+     Modelo: "Contrato de Prestação de Serviços – Modelo padrão" da NORTH FORTES.
+     Regra de prazo: 2,5% do valor total por dia, teto de 10% (multa e bonificação).
+     ===================================================================== */
+  // dados fixos da contratante (iguais ao modelo; não são preenchidos por contrato)
+  var GC_EMPRESA = {
+    razao: 'NORTH FORTES CONSTRUCOES LTDA', fantasia: 'NORTH FORTES CONSTRUTORA',
+    cnpj: '67.116.683/0001-18',
+    endereco: 'R. Neuza, 6333, Bairro Igarapé, CEP 76.824-322, Porto Velho/RO',
+    representante: 'Anne Karoline Oliveira dos Santos',
+    cidade: 'Porto Velho/RO'
+  };
+  // regra gravada em cada contrato: se um dia a regra mudar, os contratos antigos continuam com a deles
+  var GC_REGRA = {pctDia: 2.5, teto: 10, maxDiasBonus: 5};
+  var GC_SITUACOES = [
+    ['rascunho', 'Em elaboração', ''], ['em_execucao', 'Em execução', 'warn'], ['concluido', 'Concluído', 'ok'],
+    ['atrasado', 'Atrasado', 'bad'], ['rescindido', 'Rescindido', 'bad']
+  ];
+  var GC_UNIDADES = [['m2', 'm²'], ['m3', 'm³'], ['ml', 'ml'], ['un', 'Unidade'], ['diaria', 'Diária']];
+  var GC_EPI = [['contratante', 'Contratante'], ['contratado', 'Contratado']];
+  var GC_TIPOS_PG = [['adiantamento', 'Adiantamento'], ['parcial', 'Parcial'], ['final', 'Final']];
+  var GC_FORMAS_PG = [['pix', 'Pix'], ['transferencia', 'Transferência'], ['dinheiro', 'Dinheiro'], ['outro', 'Outro']];
+  var GC_CONFERENCIA = ['Serviço executado integralmente.', 'Serviço atende às especificações acordadas.', 'Acabamento aprovado.',
+    'Local de trabalho organizado.', 'Pendências corrigidas.', 'Serviço liberado para pagamento final.'];
+  var GC_PASSOS = [
+    ['partes', '1', 'Identificação e partes', 'Cláusula 1ª'],
+    ['servico', '2', 'Serviço contratado', 'Cláusula 2ª'],
+    ['valores', '3', 'Valor e pagamentos', 'Cláusula 3ª'],
+    ['prazo', '4', 'Prazo e cronograma', 'Cláusula 4ª'],
+    ['multa', '5', 'Multa e bonificação', 'Cláusulas 5ª e 6ª'],
+    ['aceite', '6', 'Conferência e aceite', 'Cláusula 9ª'],
+    ['assinaturas', '7', 'Rescisão e assinaturas', 'Cláusulas 10ª a 12ª']
+  ];
+  var GC_LIM = {etapas: 15, pagamentos: 30, cronograma: 12};
+  var GC_SUGESTAO = {
+    qualidade: 'Serviço executado conforme projeto, especificações acordadas e normas técnicas aplicáveis, com prumo, nível, esquadro e acabamento uniforme, sem falhas aparentes, conferido pela contratante na Cláusula 9ª.',
+    condicoesSaldo: 'Saldo liberado após a conclusão integral do serviço, a conferência e aceitação da Cláusula 9ª e a entrega do recibo ou nota fiscal pelo contratado.'
+  };
+
+  var GC = {
+    contratos: [], cfg: null, carregado: {contratos: false, config: false},
+    modo: 'lista', passo: 'partes', rasc: null, baseVersao: null, sujo: false, salvando: false, aviso: '',
+    filtro: {q: '', sit: ''}, simConclusao: ''
+  };
+
+  function gcEl(id){ return document.getElementById(id); }
+  function gcId(){ return 'ct_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function gcEu(){ return state.usuario || {}; }
+  function gcClone(o){ return JSON.parse(JSON.stringify(o === undefined ? null : o)); }
+  function gcOpc(lista, v){ var x = lista.find(function(i){ return i[0] === v; }); return x ? x[1] : ''; }
+  function gcSit(c){ return GC_SITUACOES.find(function(s){ return s[0] === (c && c.situacao); }) || GC_SITUACOES[0]; }
+
+  /* ---------- números, datas e documentos ---------- */
+  function gcNum(v){
+    if(v === null || v === undefined) return null;
+    if(typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v).replace(/R\$|\s/g, '');
+    if(!s) return null;
+    if(s.indexOf(',') !== -1) s = s.replace(/\./g, '').replace(',', '.');
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    var n = parseFloat(s);
+    return isFinite(n) && /^-?\d*\.?\d*$/.test(s) ? n : null;
+  }
+  function gcInt(v){ var n = gcNum(v); return n === null ? null : Math.max(0, Math.round(n)); }
+  function gcCent(v){ var n = gcNum(v); return n === null ? 0 : Math.round(n * 100); }
+  function gcBRL(v){ return v === null || v === undefined || !isFinite(v) ? '—' : fmtMoeda(Math.round(v * 100) / 100); }
+  function gcValBR(v){ return v === null || v === undefined || v === '' ? '' : (Math.round(+v * 100) / 100).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  function gcQtdBR(v){ return v === null || v === undefined || v === '' ? '' : (+v).toLocaleString('pt-BR', {maximumFractionDigits: 3}); }
+  function gcDataOk(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10))); }
+  function gcUTC(s){ return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
+  // b - a, em dias corridos (datas sem hora, sem efeito de fuso)
+  function gcDias(a, b){ return (gcDataOk(a) && gcDataOk(b)) ? Math.round((gcUTC(b) - gcUTC(a)) / 86400000) : null; }
+  function gcSomaDias(a, n){ if(!gcDataOk(a)) return ''; var d = new Date(gcUTC(a) + n * 86400000); return d.toISOString().slice(0, 10); }
+  function gcDataBR(s){ return gcDataOk(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : ''; }
+  function gcDig(s){ return String(s || '').replace(/\D/g, ''); }
+  function gcCpfValido(s){
+    var d = gcDig(s); if(d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    for(var t = 9; t < 11; t++){ var soma = 0; for(var i = 0; i < t; i++) soma += +d[i] * (t + 1 - i); var r = (soma * 10) % 11 % 10; if(r !== +d[t]) return false; }
+    return true;
+  }
+  function gcCnpjValido(s){
+    var d = gcDig(s); if(d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+    var calc = function(n){ var pesos = n === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2], soma = 0; for(var i = 0; i < n; i++) soma += +d[i] * pesos[i]; var r = soma % 11; return r < 2 ? 0 : 11 - r; };
+    return calc(12) === +d[12] && calc(13) === +d[13];
+  }
+  function gcTipoDoc(s){ var n = gcDig(s).length; return n === 11 ? 'cpf' : n === 14 ? 'cnpj' : ''; }
+  function gcDocValido(s){ var t = gcTipoDoc(s); return t === 'cpf' ? gcCpfValido(s) : t === 'cnpj' ? gcCnpjValido(s) : false; }
+  function gcFmtDoc(s){
+    var d = gcDig(s);
+    if(d.length === 11) return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+    if(d.length === 14) return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+    return String(s || '').trim();
+  }
+  function gcFmtTel(s){
+    var d = gcDig(s);
+    if(d.length === 11) return d.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+    if(d.length === 10) return d.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3');
+    return String(s || '').trim();
+  }
+  function gcTxt(v, n){ return v === null || v === undefined ? '' : String(v).replace(/\s+$/, '').slice(0, n || 500); }
+
+  // quem assina pela contratante neste contrato
+  function gcAssinaContratante(c){
+    var ct = (c && c.contratante) || {};
+    if(ct.tipo === 'outro') return {outro: true, nome: String(ct.nome || '').trim(), cpf: String(ct.cpf || '').trim(), cargo: String(ct.cargo || '').trim()};
+    return {outro: false, nome: GC_EMPRESA.representante, cpf: (GC.cfg && GC.cfg.repCpf) || '', cargo: 'Representante legal'};
+  }
+
+  /* ---------- contrato novo / normalização ---------- */
+  function gcProximoCodigo(){
+    var ano = hojeISO().slice(0, 4), max = 0;
+    GC.contratos.forEach(function(c){ var m = /^CT-(\d{4})-(\d+)$/.exec(String(c.codigo || '').trim()); if(m && m[1] === ano) max = Math.max(max, +m[2]); });
+    return 'CT-' + ano + '-' + String(max + 1).padStart(3, '0');
+  }
+  function gcNovo(){
+    return {
+      id: '', codigo: gcProximoCodigo(), situacao: 'rascunho', servicoTitulo: '',
+      contratado: {nome: '', doc: '', telefone: '', endereco: '', funcao: '', repNome: '', repCpf: '', empreiteiroId: ''},
+      // quem assina pela NORTH FORTES: a representante legal (padrão) ou outro responsável da empresa
+      contratante: {tipo: 'legal', nome: '', cpf: '', cargo: ''},
+      obra: {ref: '', nome: '', local: ''},
+      descricao: '', quantidade: null, unidade: '',
+      etapas: [], materiais: '', ferramentas: '', epi: '', qualidade: '',
+      valorTotal: null, pagamentos: [], condicoesSaldo: '',
+      dataInicio: '', prazoFinal: '', prorrogado: false, prazoProrrogado: '', prorrogacaoData: '', prorrogacaoMotivo: '',
+      cronograma: [], dataConclusao: '',
+      prazoJustificativa: null, diasJustificados: null, dataComunicacao: '', multaConfirmada: false, multaConfirmadaValor: null,
+      conferencia: [false, false, false, false, false, false], conferenciaObs: '', conferenciaData: '',
+      prazoRegularizacao: null, dataAssinatura: '', testemunhas: [{nome: '', cpf: ''}, {nome: '', cpf: ''}],
+      obsInternas: '', regra: gcClone(GC_REGRA)
+    };
+  }
+  // garante a forma completa (contratos antigos ou vindos de backup)
+  function gcNormalizar(c){
+    var b = gcNovo(), o = Object.assign(b, gcClone(c) || {});
+    o.contratado = Object.assign(gcNovo().contratado, o.contratado || {});
+    o.obra = Object.assign(gcNovo().obra, o.obra || {});
+    o.contratante = Object.assign(gcNovo().contratante, o.contratante || {});
+    if(o.contratante.tipo !== 'outro') o.contratante.tipo = 'legal';
+    ['etapas', 'pagamentos', 'cronograma'].forEach(function(k){ if(!Array.isArray(o[k])) o[k] = []; });
+    var conf = Array.isArray(o.conferencia) ? o.conferencia : [];
+    o.conferencia = GC_CONFERENCIA.map(function(x, i){ return !!conf[i]; });
+    var t = Array.isArray(o.testemunhas) ? o.testemunhas : [];
+    o.testemunhas = [0, 1].map(function(i){ return Object.assign({nome: '', cpf: ''}, t[i] || {}); });
+    o.regra = Object.assign(gcClone(GC_REGRA), o.regra || {});
+    o.pagamentos.forEach(function(p){ if(!p.id) p.id = 'pg_' + Math.random().toString(36).slice(2, 9); });
+    return o;
+  }
+
+  /* ---------- cálculo de valores, prazo, multa e bonificação ---------- */
+  function gcPrazoVigente(c){ return (c.prorrogado && gcDataOk(c.prazoProrrogado)) ? c.prazoProrrogado : (gcDataOk(c.prazoFinal) ? c.prazoFinal : ''); }
+  function gcPagamentosOrdenados(c){
+    return (c.pagamentos || []).map(function(p, i){ return {p: p, i: i}; })
+      .sort(function(a, b){ var x = a.p.data || '9999', y = b.p.data || '9999'; return x < y ? -1 : x > y ? 1 : a.i - b.i; });
+  }
+  // conclusaoSim: data hipotética de conclusão (simulação; não é gravada)
+  function gcCalc(c, conclusaoSim){
+    var r = c.regra || GC_REGRA, pct = +r.pctDia || 2.5, teto = +r.teto || 10, maxB = +r.maxDiasBonus || 5;
+    var totalC = gcCent(c.valorTotal), temTotal = gcNum(c.valorTotal) !== null && gcNum(c.valorTotal) > 0;
+    var acum = 0, saldos = {};
+    gcPagamentosOrdenados(c).forEach(function(x){ acum += gcCent(x.p.valor); saldos[x.i] = totalC - acum; });
+    var pagoC = acum;
+    var prazo = gcPrazoVigente(c);
+    var concl = gcDataOk(conclusaoSim) ? conclusaoSim : (gcDataOk(c.dataConclusao) ? c.dataConclusao : '');
+    var prazoTotal = (gcDataOk(c.dataInicio) && prazo) ? gcDias(c.dataInicio, prazo) + 1 : null;
+    var diff = (concl && prazo) ? gcDias(prazo, concl) : null; // > 0 atraso; < 0 antecipação
+    var A = diff !== null && diff > 0 ? diff : 0;
+    var B = Math.min(A, gcInt(c.diasJustificados) || 0);
+    var C = A - B;
+    var pctMulta = Math.min(C * pct, teto);
+    var antecip = diff !== null && diff < 0 ? -diff : 0;
+    var F = Math.min(antecip, maxB);
+    var pctBonus = Math.min(F * pct, teto);
+    // como no contrato: (D) = 2,5% do valor; (E) = C × D, até 10%; (G) = 2,5% do valor; (H) = F × G, até 10%
+    var diaC = Math.round(totalC * pct / 100), tetoC = Math.round(totalC * teto / 100);
+    var E = Math.min(C * diaC, tetoC), H = Math.min(F * diaC, tetoC);
+    var aceito = (c.conferencia || []).length === GC_CONFERENCIA.length && c.conferencia.every(Boolean);
+    // a confirmação vale para o valor confirmado: se a multa for recalculada (datas, dias justificados), precisa confirmar de novo
+    var confOk = !!c.multaConfirmada && gcNum(c.multaConfirmadaValor) !== null && Math.round(gcNum(c.multaConfirmadaValor) * 100) === E;
+    var K = (confOk && !conclusaoSim) ? E : 0;
+    var L = (aceito && !conclusaoSim) ? H : 0;
+    var hoje = hojeISO();
+    var vencido = !concl && prazo && hoje > prazo ? gcDias(prazo, hoje) : 0;
+    var restam = !concl && prazo && hoje <= prazo ? gcDias(hoje, prazo) : null;
+    var entrega = '';
+    if(concl && prazo){
+      if(diff > 0) entrega = 'Concluído com ' + diff + ' dia' + (diff > 1 ? 's' : '') + ' de atraso';
+      else if(diff === 0) entrega = 'Concluído no prazo final';
+      else entrega = 'Concluído com ' + antecip + ' dia' + (antecip > 1 ? 's' : '') + ' de antecipação' + (antecip > maxB ? ' (bonificação limitada a ' + maxB + ' dias)' : '');
+    } else if(concl) entrega = 'Conclusão informada; falta o prazo final';
+    else if(vencido) entrega = 'Prazo vencido há ' + vencido + ' dia' + (vencido > 1 ? 's' : '');
+    else if(restam !== null) entrega = restam === 0 ? 'Prazo final é hoje' : 'Faltam ' + restam + ' dia' + (restam > 1 ? 's' : '') + ' para o prazo final';
+    return {
+      pct: pct, teto: teto, maxB: maxB, temTotal: temTotal,
+      total: totalC / 100, pago: pagoC / 100, saldo: (totalC - pagoC) / 100, excedeu: pagoC > totalC && temTotal,
+      saldos: Object.keys(saldos).reduce(function(m, k){ m[k] = saldos[k] / 100; return m; }, {}),
+      prazo: prazo, prazoTotal: prazoTotal, concl: concl, diff: diff, vencido: vencido, restam: restam, entrega: entrega,
+      A: A, B: B, C: C, pctMulta: pctMulta, D: diaC / 100, E: E / 100,
+      F: F, antecip: antecip, pctBonus: pctBonus, G: diaC / 100, H: H / 100,
+      aceito: aceito, K: K / 100, L: L / 100, multaPendente: E > 0 && !confOk, multaRecalculada: !!c.multaConfirmada && E > 0 && !confOk, bonusPendente: H > 0 && !aceito,
+      saldoFinal: (totalC - pagoC - K + L) / 100
+    };
+  }
+  // tabela da regra para um valor: dias 1..5 → multa e bonificação acumuladas
+  function gcTabelaRegra(valor, regra){
+    var r = regra || GC_REGRA, tc = gcCent(valor), dia = Math.round(tc * r.pctDia / 100), teto = Math.round(tc * r.teto / 100);
+    return [1, 2, 3, 4, 5].map(function(d){
+      var db = Math.min(d, r.maxDiasBonus);
+      return {dias: d, pctMulta: Math.min(d * r.pctDia, r.teto), multa: Math.min(d * dia, teto) / 100, pctBonus: Math.min(db * r.pctDia, r.teto), bonus: Math.min(db * dia, teto) / 100};
+    });
+  }
+
+  /* ---------- pendências (campos que o contrato precisa) e avisos ---------- */
+  function gcPendencias(c){
+    var p = [], av = [];
+    var req = function(passo, campo, ok, msg){ if(!ok) p.push({passo: passo, campo: campo, msg: msg}); };
+    var t = function(v){ return String(v || '').trim() !== ''; };
+    var k = c.contratado || {};
+    req('partes', 'codigo', t(c.codigo), 'Código da contratação');
+    req('partes', 'servicoTitulo', t(c.servicoTitulo), 'Serviço (nome curto do quadro de controle)');
+    req('partes', 'contratado.nome', t(k.nome), 'Nome completo do contratado');
+    req('partes', 'contratado.doc', t(k.doc), 'CPF/CNPJ do contratado');
+    if(t(k.doc) && !gcDocValido(k.doc)) av.push({passo: 'partes', campo: 'contratado.doc', msg: 'CPF/CNPJ do contratado não confere (dígitos verificadores).'});
+    req('partes', 'contratado.telefone', t(k.telefone), 'Telefone do contratado');
+    req('partes', 'contratado.endereco', t(k.endereco), 'Endereço do contratado');
+    req('partes', 'contratado.funcao', t(k.funcao), 'Função ou especialidade');
+    if(gcTipoDoc(k.doc) === 'cnpj'){
+      req('partes', 'contratado.repNome', t(k.repNome), 'Representante da empresa contratada (assina o contrato)');
+      req('partes', 'contratado.repCpf', t(k.repCpf), 'CPF do representante da contratada');
+    }
+    if(t(k.repCpf) && !gcCpfValido(k.repCpf)) av.push({passo: 'partes', campo: 'contratado.repCpf', msg: 'CPF do representante da contratada não confere.'});
+    var ct = c.contratante || {};
+    if(ct.tipo === 'outro'){
+      req('partes', 'contratante.nome', t(ct.nome), 'Nome do responsável que assina pela NORTH FORTES');
+      req('partes', 'contratante.cpf', t(ct.cpf), 'CPF do responsável que assina pela NORTH FORTES');
+      if(t(ct.cpf) && !gcCpfValido(ct.cpf)) av.push({passo: 'partes', campo: 'contratante.cpf', msg: 'CPF do responsável da NORTH FORTES não confere.'});
+    }
+    req('servico', 'obra.nome', t(c.obra && c.obra.nome), 'Nome da obra');
+    req('servico', 'obra.local', t(c.obra && c.obra.local), 'Local da execução');
+    req('servico', 'descricao', t(c.descricao), 'Descrição do serviço');
+    req('servico', 'quantidade', gcNum(c.quantidade) !== null && gcNum(c.quantidade) > 0, 'Quantidade estimada');
+    req('servico', 'unidade', t(c.unidade), 'Unidade de medição');
+    req('servico', 'epi', t(c.epi), 'Quem fornece os EPIs');
+    req('servico', 'qualidade', t(c.qualidade), 'Critérios de qualidade e aceitação');
+    req('valores', 'valorTotal', gcNum(c.valorTotal) !== null && gcNum(c.valorTotal) > 0, 'Valor total acordado');
+    req('valores', 'condicoesSaldo', t(c.condicoesSaldo), 'Condições para liberação do saldo');
+    req('prazo', 'dataInicio', gcDataOk(c.dataInicio), 'Data de início');
+    req('prazo', 'prazoFinal', gcDataOk(c.prazoFinal), 'Prazo final');
+    if(gcDataOk(c.dataInicio) && gcDataOk(c.prazoFinal) && c.prazoFinal < c.dataInicio) p.push({passo: 'prazo', campo: 'prazoFinal', msg: 'O prazo final está antes da data de início'});
+    if(c.prorrogado){
+      req('prazo', 'prazoProrrogado', gcDataOk(c.prazoProrrogado), 'Novo prazo final aprovado (prorrogação)');
+      if(gcDataOk(c.prazoProrrogado) && gcDataOk(c.prazoFinal) && c.prazoProrrogado <= c.prazoFinal) av.push({passo: 'prazo', campo: 'prazoProrrogado', msg: 'O novo prazo da prorrogação não é posterior ao prazo final original.'});
+    }
+    req('multa', 'prazoJustificativa', gcInt(c.prazoJustificativa) > 0, 'Prazo para o contratado justificar o atraso (5.4)');
+    req('assinaturas', 'prazoRegularizacao', gcInt(c.prazoRegularizacao) > 0, 'Prazo para regularização antes da rescisão (10.2)');
+    // avisos (não impedem o PDF)
+    var calc = gcCalc(c);
+    if(calc.excedeu) av.push({passo: 'valores', campo: 'valorTotal', msg: 'Os pagamentos registrados somam mais que o valor total do contrato.'});
+    (c.pagamentos || []).forEach(function(pg, i){ if(gcNum(pg.valor) !== null && !gcDataOk(pg.data)) av.push({passo: 'valores', campo: 'pagamentos.' + i + '.data', msg: 'Pagamento nº ' + (i + 1) + ' sem data.'}); });
+    if(gcDataOk(c.dataConclusao) && gcDataOk(c.dataInicio) && c.dataConclusao < c.dataInicio) av.push({passo: 'prazo', campo: 'dataConclusao', msg: 'A data de conclusão está antes da data de início.'});
+    if(gcDataOk(c.dataConclusao) && c.situacao !== 'concluido' && c.situacao !== 'rescindido') av.push({passo: 'partes', campo: 'situacao', msg: 'A data de conclusão foi informada: marque a situação como “Concluído”.'});
+    if(calc.vencido && c.situacao === 'em_execucao') av.push({passo: 'partes', campo: 'situacao', msg: 'O prazo final venceu há ' + calc.vencido + ' dia(s) sem conclusão: confira se a situação é “Atrasado”.'});
+    if(calc.A > 0 && !gcDataOk(c.dataComunicacao)) av.push({passo: 'multa', campo: 'dataComunicacao', msg: 'Houve atraso: registre a data da comunicação ao contratado (5.4).'});
+    if(calc.multaRecalculada) av.push({passo: 'multa', campo: 'multaConfirmada', msg: 'A multa foi recalculada para ' + gcBRL(calc.E) + ' depois da confirmação: confirme de novo.'});
+    else if(calc.multaPendente && calc.A > 0) av.push({passo: 'multa', campo: 'multaConfirmada', msg: 'Multa calculada de ' + gcBRL(calc.E) + ' aguardando confirmação (após o prazo de justificativa).'});
+    if(calc.bonusPendente) av.push({passo: 'aceite', campo: 'conferencia.0', msg: 'Bonificação de ' + gcBRL(calc.H) + ' só é aplicada com todos os itens da conferência marcados.'});
+    (c.cronograma || []).forEach(function(e, i){
+      if(gcDataOk(e.inicio) && gcDataOk(e.termino) && e.termino < e.inicio) av.push({passo: 'prazo', campo: 'cronograma.' + i + '.termino', msg: 'Etapa intermediária nº ' + (i + 1) + ': término antes do início.'});
+      if(gcDataOk(e.termino) && calc.prazo && e.termino > calc.prazo) av.push({passo: 'prazo', campo: 'cronograma.' + i + '.termino', msg: 'Etapa intermediária nº ' + (i + 1) + ': término previsto depois do prazo final.'});
+    });
+    [0, 1].forEach(function(i){ var x = c.testemunhas[i] || {}; if(t(x.cpf) && !gcCpfValido(x.cpf)) av.push({passo: 'assinaturas', campo: 'testemunhas.' + i + '.cpf', msg: 'CPF da testemunha ' + (i + 1) + ' não confere.'}); });
+    if(ct.tipo !== 'outro' && !(GC.cfg && GC.cfg.repCpf)) av.push({passo: 'assinaturas', campo: '', msg: 'CPF da representante legal da NORTH FORTES não cadastrado (sai em branco). Cadastre na tela inicial dos contratos.'});
+    return {pend: p, avisos: av};
+  }
+
+  /* ---------- dados (nuvem / local) ---------- */
+  function gcReceber(tipo){
+    return function(lista){
+      if(tipo === 'contratos') GC.contratos = (lista || []).filter(function(c){ return c && c.id; });
+      else GC.cfg = (lista || []).find(function(x){ return x && x.id === 'empresa'; }) || null;
+      GC.carregado[tipo] = true;
+      if(GC.modo === 'editor' && GC.rasc && GC.rasc.id && tipo === 'contratos' && !GC.salvando){
+        var r = GC.contratos.find(function(x){ return x.id === GC.rasc.id; });
+        if(!r) GC.aviso = 'Este contrato foi excluído em outro aparelho. Se salvar, ele será criado de novo.';
+        else if((r.atualizadoEm || r.criadoEm || '') !== GC.baseVersao) GC.aviso = 'Este contrato foi alterado' + (r.atualizadoPor ? ' por ' + r.atualizadoPor : '') + ' em outro aparelho depois que você abriu. Se salvar, a sua versão substitui a outra.';
+      }
+      var v = gcEl('view-contratos');
+      if(v && !v.hidden){ if(GC.modo === 'lista') gcRender(); else gcAtualizar(); }
+    };
+  }
+  function gcAssinar(){
+    if(!podeVer('contratos')){ GC.contratos = []; GC.cfg = null; return; }
+    dbSub('contratos', gcReceber('contratos'));
+    dbSub('contratos_config', gcReceber('config'));
+  }
+  function gcEncerrar(){
+    GC.contratos = []; GC.cfg = null; GC.carregado = {contratos: false, config: false};
+    GC.modo = 'lista'; GC.passo = 'partes'; GC.rasc = null; GC.baseVersao = null; GC.sujo = false; GC.salvando = false; GC.aviso = '';
+    GC.filtro = {q: '', sit: ''}; GC.simConclusao = '';
+    var r = gcEl('gcRaiz'); if(r) r.innerHTML = '';
+  }
+  // limpa o rascunho antes de gravar: tira linhas vazias e espaços
+  function gcParaGravar(c){
+    var o = gcNormalizar(c);
+    var t = function(v, n){ return gcTxt(v, n).trim(); };
+    o.codigo = t(o.codigo, 30).toUpperCase(); o.servicoTitulo = t(o.servicoTitulo, 120);
+    Object.keys(o.contratado).forEach(function(k){ o.contratado[k] = t(o.contratado[k], 200); });
+    o.contratado.doc = gcFmtDoc(o.contratado.doc); o.contratado.repCpf = gcFmtDoc(o.contratado.repCpf); o.contratado.telefone = gcFmtTel(o.contratado.telefone);
+    Object.keys(o.obra).forEach(function(k){ o.obra[k] = t(o.obra[k], 200); });
+    o.contratante = {tipo: o.contratante.tipo === 'outro' ? 'outro' : 'legal', nome: t(o.contratante.nome, 120), cpf: gcFmtDoc(t(o.contratante.cpf, 20)), cargo: t(o.contratante.cargo, 80)};
+    if(o.contratante.tipo !== 'outro'){ o.contratante.nome = ''; o.contratante.cpf = ''; o.contratante.cargo = ''; }
+    ['descricao', 'materiais', 'ferramentas', 'qualidade', 'condicoesSaldo', 'conferenciaObs', 'prorrogacaoMotivo', 'obsInternas'].forEach(function(k){ o[k] = t(o[k], 1500); });
+    o.quantidade = gcNum(o.quantidade); o.valorTotal = gcNum(o.valorTotal);
+    o.prazoJustificativa = gcInt(o.prazoJustificativa); o.prazoRegularizacao = gcInt(o.prazoRegularizacao); o.diasJustificados = gcInt(o.diasJustificados);
+    o.etapas = o.etapas.map(function(e){ return {atividade: t(e.atividade, 200), quantidade: gcNum(e.quantidade), unidade: t(e.unidade, 20)}; })
+      .filter(function(e){ return e.atividade || e.quantidade !== null || e.unidade; }).slice(0, GC_LIM.etapas);
+    o.pagamentos = o.pagamentos.map(function(p){ return {id: p.id, data: gcDataOk(p.data) ? p.data : '', tipo: p.tipo || '', forma: p.forma || '', valor: gcNum(p.valor), obs: t(p.obs, 200)}; })
+      .filter(function(p){ return p.valor !== null || p.data; }).slice(0, GC_LIM.pagamentos);
+    o.cronograma = o.cronograma.map(function(e){ return {etapa: t(e.etapa, 160), inicio: gcDataOk(e.inicio) ? e.inicio : '', termino: gcDataOk(e.termino) ? e.termino : '', terminoReal: gcDataOk(e.terminoReal) ? e.terminoReal : ''}; })
+      .filter(function(e){ return e.etapa || e.inicio || e.termino || e.terminoReal; }).slice(0, GC_LIM.cronograma);
+    o.testemunhas = o.testemunhas.map(function(x){ return {nome: t(x.nome, 120), cpf: gcFmtDoc(t(x.cpf, 20))}; });
+    if(!o.prorrogado){ o.prazoProrrogado = ''; o.prorrogacaoData = ''; o.prorrogacaoMotivo = ''; }
+    ['dataInicio', 'prazoFinal', 'prazoProrrogado', 'prorrogacaoData', 'dataConclusao', 'dataComunicacao', 'conferenciaData', 'dataAssinatura'].forEach(function(k){ if(!gcDataOk(o[k])) o[k] = ''; });
+    o.multaConfirmada = !!o.multaConfirmada; o.multaConfirmadaValor = o.multaConfirmada ? gcNum(o.multaConfirmadaValor) : null; o.prorrogado = !!o.prorrogado;
+    if(!GC_SITUACOES.some(function(s){ return s[0] === o.situacao; })) o.situacao = 'rascunho';
+    return o;
+  }
+  function gcSalvar(){
+    if(!exigir('contratos')) return Promise.resolve(false);
+    if(!GC.rasc) return Promise.resolve(false);
+    var o = gcParaGravar(GC.rasc);
+    if(!o.codigo){ toast('Informe o código da contratação.'); gcIrCampo('partes', 'codigo'); return Promise.resolve(false); }
+    if(GC.contratos.some(function(x){ return x.id !== o.id && String(x.codigo || '').trim().toUpperCase() === o.codigo; })){ toast('Já existe outro contrato com o código ' + o.codigo + '.'); gcIrCampo('partes', 'codigo'); return Promise.resolve(false); }
+    var agora = todayISO();
+    if(!o.id){ o.id = gcId(); o.criadoEm = agora; o.criadoPor = state.currentUser || ''; o.criadoPorUid = gcEu().id || ''; }
+    o.atualizadoEm = agora; o.atualizadoPor = state.currentUser || '';
+    GC.salvando = true;
+    return dbSet('contratos', o).then(function(ok){
+      GC.salvando = false;
+      if(!ok) return false;
+      var k = GC.contratos.findIndex(function(x){ return x.id === o.id; }); if(k >= 0) GC.contratos[k] = o; else GC.contratos.push(o);
+      GC.rasc = gcNormalizar(o); GC.baseVersao = o.atualizadoEm; GC.sujo = false; GC.aviso = '';
+      toast('Contrato ' + o.codigo + ' salvo.');
+      gcRender();
+      return true;
+    });
+  }
+  function gcExcluir(id){
+    if(!exigir('contratos')) return;
+    var c = GC.contratos.find(function(x){ return x.id === id; }); if(!c) return;
+    if(!confirm('Excluir definitivamente o contrato ' + (c.codigo || '') + ' (' + ((c.contratado && c.contratado.nome) || 'sem contratado') + ')?\n\nEssa ação não pode ser desfeita.')) return;
+    dbDel('contratos', id).then(function(ok){
+      if(!ok) return;
+      GC.contratos = GC.contratos.filter(function(x){ return x.id !== id; });
+      if(GC.rasc && GC.rasc.id === id){ GC.rasc = null; GC.sujo = false; GC.modo = 'lista'; }
+      toast('Contrato excluído.'); gcRender();
+    });
+  }
+  function gcSalvarCfg(repCpf){
+    if(!exigir('contratos')) return;
+    var v = gcFmtDoc(String(repCpf || '').trim());
+    if(v && !gcCpfValido(v)){ toast('CPF inválido: confira os números.'); return; }
+    var o = Object.assign({}, GC.cfg || {}, {id: 'empresa', repCpf: v, atualizadoEm: todayISO(), atualizadoPor: state.currentUser || ''});
+    dbSet('contratos_config', o).then(function(ok){ if(ok){ GC.cfg = o; toast('CPF da representante salvo.'); gcRender(); } });
+  }
+  /* ---------- PDF do contrato (padrão do modelo da NORTH FORTES, A4) ---------- */
+  // mantém os caracteres que a fonte padrão do PDF desenha (latin-1 + travessão, aspas e reticências)
+  function gcT(s){
+    return String(s === null || s === undefined ? '' : s).replace(/\r/g, '').replace(/\t/g, ' ')
+      .replace(/[^\x00-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2026\u2022\u20AC]/g, '');
+  }
+  function gcPdf(c0, opts){
+    opts = opts || {};
+    var J = window.jspdf && window.jspdf.jsPDF;
+    if(!J){ toast('A biblioteca de PDF ainda está carregando. Tente de novo em alguns segundos.'); return null; }
+    var c = gcNormalizar(c0), k0 = gcCalc(c);
+    var doc = new J({unit: 'mm', format: 'a4', compress: true});
+    if(typeof doc.autoTable !== 'function'){ toast('A biblioteca de tabelas do PDF ainda está carregando. Tente de novo em alguns segundos.'); return null; }
+    var M = 18, W = 174, R = M + W, YTOP = 42, YMAX = 277;
+    var OURO = [238, 184, 6], PRETO = [17, 17, 17], ROT = [244, 240, 232], BORDA = [191, 186, 176], TXT = [25, 25, 25], CINZA = [95, 95, 95];
+    var FS = 9, LH = 4.1;
+    var y = YTOP;
+    var DATA_VAZIA = '____/____/________', DATA_VAZIA_P = '___/___/_____';
+    var dt = function(s, vazio){ return gcDataOk(s) ? gcDataBR(s) : (vazio || DATA_VAZIA); };
+    var rs = function(v){ return v === null || v === undefined || v === '' || !isFinite(v) ? 'R$' : 'R$ ' + gcValBR(v); };
+    var nVal = function(v){ return v === null || v === undefined || v === '' ? '' : gcValBR(v); };
+    var cod = String(c.codigo || '').trim();
+    var concluido = !!k0.concl;
+
+    doc.setProperties({title: gcT('Contrato de Prestação de Serviços – ' + (cod || 'sem código')), subject: gcT('Prestação de serviços de mão de obra'), author: 'NORTH FORTES CONSTRUTORA', creator: 'Sistema NORTH FORTES'});
+    doc.setLineHeightFactor(1.15);
+    var fonte = function(estilo, tam, cor){ doc.setFont('helvetica', estilo || 'normal'); doc.setFontSize(tam || FS); doc.setTextColor.apply(doc, cor || TXT); };
+    var novaPagina = function(){ doc.addPage(); y = YTOP; };
+    var need = function(h){ if(y + h > YMAX) novaPagina(); };
+
+    /* blocos de texto */
+    var titulo = function(txt, minProx){
+      need(12 + (minProx || 18));
+      y += 1; fonte('bold', 11.5, PRETO); doc.text(gcT(txt), M, y + 4.2);
+      doc.setFillColor.apply(doc, OURO); doc.rect(M, y + 6.2, W, 0.55, 'F');
+      y += 10.5;
+    };
+    var sub = function(txt, minProx){ need(7 + (minProx || 12)); fonte('bold', 9.5, PRETO); doc.text(gcT(txt), M, y + 3.6); y += 6.2; };
+    var par = function(num, txt, recuo, largNum, numNormal){
+      var x0 = M + (recuo || 0), xt = x0 + (num ? (largNum || 11.5) : 0), larg = R - xt;
+      fonte('normal', FS); var linhas = doc.splitTextToSize(gcT(txt), larg);
+      // parágrafo curto não se divide entre páginas; longo deixa pelo menos 2 linhas juntas
+      need((linhas.length <= 6 ? linhas.length : 2) * LH + 1);
+      linhas.forEach(function(l, i){
+        if(i > 0) need(LH);
+        if(i === 0 && num){ fonte(numNormal ? 'normal' : 'bold', FS); doc.text(gcT(num), x0, y + 3.1); fonte('normal', FS); }
+        doc.text(l, xt, y + 3.1); y += LH;
+      });
+      y += 1.6;
+    };
+    var nota = function(txt){ fonte('normal', 7.8, CINZA); var l = doc.splitTextToSize(gcT(txt), W); need(l.length * 3.5); doc.text(l, M, y + 2.8); y += l.length * 3.5 + 1.5; };
+    var faixa = function(l1, l2){
+      need(15);
+      doc.setFillColor.apply(doc, OURO); doc.setDrawColor.apply(doc, PRETO); doc.setLineWidth(0.4); doc.rect(M, y, W, 13, 'FD');
+      fonte('bold', 9.6, PRETO); doc.text(gcT(l1), M + W / 2, y + 5.2, {align: 'center'}); doc.text(gcT(l2), M + W / 2, y + 10, {align: 'center'});
+      y += 16;
+    };
+    // três caixas de destaque (valores da Cláusula 3ª, datas da Cláusula 4ª)
+    var caixas = function(itens, destaque){
+      need(19);
+      var w = W / itens.length, h = 15.5;
+      itens.forEach(function(it, i){
+        var x = M + i * w;
+        if(i === destaque){ doc.setFillColor.apply(doc, OURO); doc.rect(x, y, w, h, 'F'); }
+        fonte('bold', 7.2, PRETO); doc.text(gcT(it[0]), x + w / 2, y + 4.6, {align: 'center'});
+        fonte('bold', 10.5, PRETO);
+        var v = gcT(it[1]); while(doc.getTextWidth(v) > w - 6 && doc.getFontSize() > 7) doc.setFontSize(doc.getFontSize() - 0.5);
+        doc.text(v, x + w / 2, y + 11.6, {align: 'center'});
+      });
+      doc.setDrawColor.apply(doc, PRETO); doc.setLineWidth(0.5); doc.rect(M, y, W, h, 'S');
+      for(var i = 1; i < itens.length; i++){ doc.setLineWidth(0.3); doc.line(M + i * w, y, M + i * w, y + h); }
+      y += h + 5;
+    };
+
+    /* tabelas (autoTable) */
+    var caixaMarca = function(x, yc, marcado){
+      doc.setDrawColor(40, 40, 40); doc.setLineWidth(0.25); doc.rect(x, yc - 1.45, 2.9, 2.9, 'S');
+      if(marcado){ doc.setLineWidth(0.45); doc.setDrawColor(17, 17, 17); doc.line(x + 0.55, yc - 0.9, x + 2.35, yc + 0.9); doc.line(x + 2.35, yc - 0.9, x + 0.55, yc + 0.9); }
+    };
+    var ganchos = {
+      willDrawCell: function(d){
+        var raw = d.cell.raw;
+        if(raw && typeof raw === 'object' && (raw._ops || raw._lab !== undefined || raw._chk !== undefined)) d.cell.text = [''];
+      },
+      didDrawCell: function(d){
+        var raw = d.cell.raw, cell = d.cell;
+        if(!raw || typeof raw !== 'object') return;
+        var k = doc.internal.scaleFactor;
+        if(raw._ops){
+          var x = cell.x + cell.padding('left'), yc = cell.y + cell.height / 2;
+          fonte('normal', FS);
+          raw._ops.forEach(function(o){ caixaMarca(x, yc, o[0] === raw._sel); doc.text(gcT(o[1]), x + 4.1, yc + 1.15); x += 4.1 + doc.getTextWidth(gcT(o[1])) + 4.6; });
+        } else if(raw._chk !== undefined){
+          caixaMarca(cell.x + cell.width / 2 - 1.45, cell.y + cell.height / 2, raw._chk);
+        } else if(raw._lab !== undefined){
+          var fs = cell.styles.fontSize / k, lh = fs * 1.15, n = Math.max(1, raw._linhas.length);
+          var yy = cell.getTextPos().y + fs * (2 - 1.15);
+          if(cell.styles.valign === 'middle') yy -= n / 2 * lh; else if(cell.styles.valign === 'bottom') yy -= n * lh;
+          var xx = cell.x + cell.padding('left');
+          doc.setFontSize(cell.styles.fontSize); doc.setTextColor.apply(doc, TXT);
+          doc.setFont('helvetica', 'bold'); doc.text(gcT(raw._lab), xx, yy);
+          var lw = doc.getTextWidth(gcT(raw._lab) + ' ');
+          doc.setFont('helvetica', 'normal');
+          raw._linhas.forEach(function(l, i){ doc.text(l, i === 0 ? xx + lw : xx, yy + i * lh); });
+        }
+      }
+    };
+    // célula "Rótulo: valor" com o rótulo em negrito (assinaturas)
+    var rotulo = function(lab, valor, largura, extra){
+      fonte('bold', FS); var lw = doc.getTextWidth(gcT(lab) + ' ');
+      fonte('normal', FS);
+      var v = gcT(valor || ''), linhas = [];
+      if(v){
+        var palavras = v.split(/\s+/), atual = '', max = largura - lw;
+        palavras.forEach(function(p){ var t = atual ? atual + ' ' + p : p; if(doc.getTextWidth(t) <= max || !atual){ atual = t; } else { linhas.push(atual); atual = p; max = largura; } });
+        if(atual) linhas.push(atual);
+        // palavra única maior que a largura: corta
+        linhas = linhas.map(function(l, i){ var m = i === 0 ? largura - lw : largura; return doc.getTextWidth(l) > m ? doc.splitTextToSize(l, m)[0] : l; });
+      } else linhas = [''];
+      return Object.assign({content: gcT(lab) + ' ' + linhas.join('\n'), _lab: lab, _linhas: linhas}, extra || {});
+    };
+    var base = function(o){
+      return Object.assign({
+        startY: y, theme: 'grid', margin: {left: M, right: M, top: YTOP, bottom: 297 - YMAX},
+        styles: {font: 'helvetica', fontSize: FS, textColor: TXT, lineColor: BORDA, lineWidth: 0.2, cellPadding: {top: 1.9, bottom: 1.9, left: 2.2, right: 2.2}, valign: 'middle', overflow: 'linebreak'},
+        rowPageBreak: 'avoid', showHead: 'everyPage', tableWidth: W
+      }, ganchos, o);
+    };
+    var fim = function(gap){ y = doc.lastAutoTable.finalY + (gap === undefined ? 5 : gap); };
+    // tabela de rótulo + valor (como o "Quadro de controle")
+    var kv = function(cab, linhas, gap){
+      var corpo = linhas.map(function(l){
+        var v = l[1];
+        var cel = (v && typeof v === 'object') ? v : {content: gcT(v === null || v === undefined ? '' : v)};
+        if(l[2]) cel.styles = Object.assign({}, cel.styles || {}, {minCellHeight: l[2]});
+        return [{content: gcT(l[0]), styles: {fillColor: ROT, fontStyle: 'bold'}}, cel];
+      });
+      need(Math.min(linhas.length, 3) * 7.2 + (cab ? 7.2 : 0));
+      doc.autoTable(base({
+        head: cab ? [[{content: gcT(cab), colSpan: 2}]] : undefined,
+        headStyles: {fillColor: OURO, textColor: PRETO, fontStyle: 'bold', fontSize: FS, lineColor: OURO},
+        body: corpo, columnStyles: {0: {cellWidth: 51}, 1: {cellWidth: W - 51}}
+      }));
+      fim(gap);
+    };
+    var grade = function(cab, corpo, cols, opc){
+      need(Math.min(corpo.length, 3) * 7 + 7.5);
+      doc.autoTable(base(Object.assign({
+        head: [cab.map(function(h){ return typeof h === 'object' ? h : {content: gcT(h)}; })],
+        headStyles: {fillColor: PRETO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.4, lineColor: PRETO},
+        body: corpo, columnStyles: cols
+      }, opc || {})));
+      fim();
+    };
+    var opcoes = function(lista, sel){ return {content: '', _ops: lista, _sel: sel}; };
+    var vazio = function(v){ return !String(v || '').trim(); };
+
+    /* ====== PÁGINA 1: título, quadro de controle e partes ====== */
+    fonte('bold', 16.5, PRETO); doc.text(gcT('CONTRATO DE PRESTAÇÃO DE SERVIÇOS'), M, 47.5);
+    fonte('normal', 10.5, CINZA); doc.text(gcT('Mão de obra e empreitada por serviço determinado'), M, 53.6);
+    y = 57.5;
+    var sitPdf = {em_execucao: 'exec', concluido: 'conc', atrasado: 'atr', rescindido: 'resc'}[c.situacao] || '';
+    kv('QUADRO DE CONTROLE', [
+      ['Código da contratação', cod],
+      ['Contratado', c.contratado.nome],
+      ['Serviço', c.servicoTitulo],
+      ['Valor contratado', rs(gcNum(c.valorTotal))],
+      ['Valor já recebido', k0.pago > 0 ? rs(k0.pago) : 'R$'],
+      ['Prazo final', dt(k0.prazo)],
+      ['Situação', opcoes([['exec', 'Em execução'], ['conc', 'Concluído'], ['atr', 'Atrasado'], ['resc', 'Rescindido']], sitPdf)]
+    ], 8);
+
+    titulo('CLÁUSULA 1ª – IDENTIFICAÇÃO DAS PARTES', 40);
+    kv('CONTRATANTE', [
+      ['Razão social', GC_EMPRESA.razao + ' (' + GC_EMPRESA.fantasia + ')'],
+      ['CNPJ', GC_EMPRESA.cnpj],
+      ['Endereço', GC_EMPRESA.endereco]
+    ], 3.5); // quem assina pela contratante aparece só no quadro de assinaturas (Cláusula 12ª)
+    var lc = [
+      ['Nome completo', c.contratado.nome],
+      ['CPF/CNPJ', c.contratado.doc],
+      ['Telefone', c.contratado.telefone],
+      ['Endereço', c.contratado.endereco],
+      ['Função ou especialidade', c.contratado.funcao]
+    ];
+    if(gcTipoDoc(c.contratado.doc) === 'cnpj' || !vazio(c.contratado.repNome)) lc.push(['Representante (assina)', [c.contratado.repNome, c.contratado.repCpf ? 'CPF ' + c.contratado.repCpf : ''].filter(Boolean).join(' – ')]);
+    kv('CONTRATADO / EMPREITEIRO', lc, 5);
+
+    /* ====== CLÁUSULA 2ª ====== */
+    novaPagina();
+    titulo('CLÁUSULA 2ª – SERVIÇO CONTRATADO', 30);
+    par('2.1', 'O contratado executará, por serviço determinado, os trabalhos descritos nesta cláusula.');
+    kv(null, [
+      ['Nome da obra', c.obra.nome],
+      ['Local da execução', c.obra.local, vazio(c.obra.local) ? 11 : 0],
+      ['Descrição do serviço', c.descricao, vazio(c.descricao) ? 14 : 0],
+      ['Quantidade estimada', gcNum(c.quantidade) !== null ? gcQtdBR(c.quantidade) + (c.unidade ? ' ' + gcOpc(GC_UNIDADES, c.unidade) : '') : ''],
+      ['Unidade de medição', opcoes(GC_UNIDADES, c.unidade)]
+    ], 6);
+    sub('Etapas e atividades', 30);
+    var et = c.etapas.filter(function(e){ return !vazio(e.atividade) || gcNum(e.quantidade) !== null || !vazio(e.unidade); });
+    var nEt = Math.max(5, et.length), corpoEt = [];
+    for(var i = 0; i < nEt; i++){ var e = et[i] || {}; corpoEt.push([{content: String(i + 1), styles: {halign: 'center'}}, gcT(e.atividade || ''), {content: gcNum(e.quantidade) !== null ? gcQtdBR(e.quantidade) : '', styles: {halign: 'center'}}, {content: gcT(e.unidade || ''), styles: {halign: 'center'}}]); }
+    grade([{content: 'Nº', styles: {halign: 'center'}}, 'Etapa / atividade', {content: 'Quantidade', styles: {halign: 'center'}}, {content: 'Unidade', styles: {halign: 'center'}}], corpoEt,
+      {0: {cellWidth: 14}, 1: {cellWidth: 102}, 2: {cellWidth: 30}, 3: {cellWidth: 28}}, {bodyStyles: {minCellHeight: 7}});
+    sub('Materiais, ferramentas e qualidade', 30);
+    kv(null, [
+      ['Materiais fornecidos pela contratante', c.materiais, vazio(c.materiais) ? 11 : 0],
+      ['Ferramentas e equipamentos do contratado', c.ferramentas, vazio(c.ferramentas) ? 11 : 0],
+      ['Fornecimento dos EPIs', opcoes(GC_EPI, c.epi)],
+      ['Critérios de qualidade e aceitação', c.qualidade, vazio(c.qualidade) ? 14 : 0]
+    ], 6);
+
+    /* ====== CLÁUSULA 3ª ====== */
+    titulo('CLÁUSULA 3ª – VALOR CONTRATADO E PAGAMENTOS', 22);
+    var tem = k0.temTotal;
+    caixas([
+      ['VALOR TOTAL ACORDADO', tem ? 'R$ ' + gcValBR(k0.total) : 'R$ ______________'],
+      ['VALOR JÁ RECEBIDO', (tem || k0.pago > 0) ? 'R$ ' + gcValBR(k0.pago) : 'R$ ______________'],
+      ['SALDO A RECEBER', tem ? 'R$ ' + gcValBR(k0.saldo) : 'R$ ______________']
+    ], 0);
+    par('3.1', 'O valor total acordado é o preço integral do serviço. O valor já recebido é a soma dos pagamentos registrados no quadro abaixo. O saldo a receber é a diferença entre os dois, antes de eventual multa (Cláusula 5ª) ou bonificação (Cláusula 6ª).');
+    par('3.2', 'Cada adiantamento, pagamento parcial ou pagamento final será registrado no quadro abaixo e confirmado pela rubrica do contratado.');
+    par('3.3', 'Os pagamentos observarão as retenções tributárias e previdenciárias previstas em lei. O contratado fornecerá recibo ou nota fiscal de cada valor recebido.');
+    sub('Registro de pagamentos', 32);
+    var pgs = gcPagamentosOrdenados(c).filter(function(x){ return gcNum(x.p.valor) !== null || gcDataOk(x.p.data); });
+    var nPg = Math.max(6, pgs.length), corpoPg = [];
+    for(var j = 0; j < nPg; j++){
+      var x = pgs[j];
+      if(x) corpoPg.push([{content: String(j + 1), styles: {halign: 'center'}}, dt(x.p.data, DATA_VAZIA_P), gcT(gcOpc(GC_TIPOS_PG, x.p.tipo)), gcT(gcOpc(GC_FORMAS_PG, x.p.forma)), {content: nVal(gcNum(x.p.valor)), styles: {halign: 'right'}}, {content: tem && gcNum(x.p.valor) !== null ? gcValBR(k0.saldos[x.i]) : '', styles: {halign: 'right'}}, '']);
+      else corpoPg.push([{content: String(j + 1), styles: {halign: 'center'}}, DATA_VAZIA_P, '', '', '', '', '']);
+    }
+    grade([{content: 'Nº', styles: {halign: 'center'}}, 'Data', 'Tipo', 'Forma', {content: 'Valor (R$)', styles: {halign: 'right'}}, {content: 'Saldo (R$)', styles: {halign: 'right'}}, 'Rubrica'], corpoPg,
+      {0: {cellWidth: 11}, 1: {cellWidth: 26}, 2: {cellWidth: 27}, 3: {cellWidth: 27}, 4: {cellWidth: 27}, 5: {cellWidth: 27}, 6: {cellWidth: 29}}, {bodyStyles: {minCellHeight: 7.5}});
+    y -= 3.2; nota('Tipo: adiantamento, parcial ou final. Forma: Pix, transferência, dinheiro ou outro.'); y += 1.5;
+    kv(null, [['Condições para liberação do saldo', c.condicoesSaldo, vazio(c.condicoesSaldo) ? 14 : 0]], 6);
+
+    /* ====== CLÁUSULA 4ª ====== */
+    titulo('CLÁUSULA 4ª – PRAZO DE EXECUÇÃO E CRONOGRAMA', 22);
+    caixas([
+      ['DATA DE INÍCIO', dt(c.dataInicio)],
+      ['PRAZO FINAL', dt(k0.prazo)],
+      ['PRAZO TOTAL', k0.prazoTotal !== null && k0.prazoTotal > 0 ? k0.prazoTotal + ' dias corridos' : '________ dias corridos']
+    ], 1);
+    sub('Etapas intermediárias', 32);
+    var cr = c.cronograma.filter(function(e){ return !vazio(e.etapa) || gcDataOk(e.inicio) || gcDataOk(e.termino) || gcDataOk(e.terminoReal); });
+    var nCr = Math.max(5, cr.length), corpoCr = [];
+    for(var q = 0; q < nCr; q++){ var ce = cr[q] || {}; corpoCr.push([{content: String(q + 1), styles: {halign: 'center'}}, gcT(ce.etapa || ''), {content: dt(ce.inicio, DATA_VAZIA_P), styles: {halign: 'center'}}, {content: dt(ce.termino, DATA_VAZIA_P), styles: {halign: 'center'}}, {content: dt(ce.terminoReal, DATA_VAZIA_P), styles: {halign: 'center'}}]); }
+    grade([{content: 'Nº', styles: {halign: 'center'}}, 'Etapa', {content: 'Início', styles: {halign: 'center'}}, {content: 'Término previsto', styles: {halign: 'center'}}, {content: 'Término real', styles: {halign: 'center'}}], corpoCr,
+      {0: {cellWidth: 11}, 1: {cellWidth: 76}, 2: {cellWidth: 29}, 3: {cellWidth: 29}, 4: {cellWidth: 29}}, {bodyStyles: {minCellHeight: 7.5}});
+    var lconc = [['Data efetiva de conclusão', dt(c.dataConclusao)]];
+    if(c.prorrogado && gcDataOk(c.prazoProrrogado)){
+      lconc.push(['Prazo final original', dt(c.prazoFinal)]);
+      lconc.push(['Prorrogação aprovada (4.3)', 'Novo prazo final: ' + dt(c.prazoProrrogado) + (gcDataOk(c.prorrogacaoData) ? ', aprovado por escrito em ' + gcDataBR(c.prorrogacaoData) : '') + (vazio(c.prorrogacaoMotivo) ? '' : '. Motivo: ' + c.prorrogacaoMotivo)]);
+    }
+    kv(null, lconc, 6);
+    sub('Do cumprimento do prazo', 16);
+    par('4.1', 'O contratado compromete-se a executar e concluir integralmente os serviços dentro do prazo estabelecido neste instrumento, observando o cronograma acordado, os padrões de qualidade e as especificações determinadas pela contratante.');
+    par('4.2', 'O contratado deverá comunicar previamente qualquer situação que possa comprometer o andamento ou a conclusão dos serviços.');
+    par('4.3', 'Toda prorrogação de prazo deverá ser formalizada por escrito e aprovada pela contratante. O novo prazo aprovado substitui o prazo final para todos os efeitos deste contrato.');
+
+    /* ====== CLÁUSULA 5ª ====== */
+    var pctTxt = String(c.regra.pctDia).replace('.', ','), tetoTxt = String(c.regra.teto).replace('.', ',');
+    var diaTeto = Math.ceil(c.regra.teto / c.regra.pctDia);
+    var ordinal = diaTeto + 'º';
+    titulo('CLÁUSULA 5ª – PENALIDADE POR ATRASO', 36);
+    faixa('Multa moratória de ' + pctTxt + '% do valor total contratado por dia de atraso injustificado', 'limitada a ' + tetoTxt + '% do valor total contratado');
+    par('5.1', 'A multa é calculada por dia corrido, a partir do dia seguinte ao prazo final e até a data efetiva de conclusão, ambos registrados na Cláusula 4ª. O limite de ' + tetoTxt + '% é atingido no ' + ordinal + ' dia de atraso.');
+    par('5.2', 'A multa somente será aplicada quando o atraso for injustificado e atribuível ao contratado.');
+    par('5.3', 'Não serão contados os dias de atraso decorrentes de caso fortuito, força maior ou impedimento comprovadamente causado pela contratante.');
+    var pj = gcInt(c.prazoJustificativa);
+    par('5.4', 'A contratante comunicará por escrito ao contratado a ocorrência e o cálculo da multa. O contratado poderá apresentar justificativa em até ' + (pj ? pj + ' (' + gcExtenso(pj) + ') dia' + (pj > 1 ? 's' : '') : '______ dias') + ', antes de qualquer desconto.');
+    par('5.5', 'Eventual desconto será discriminado no demonstrativo financeiro da Cláusula 6ª, respeitada a legislação aplicável.');
+    var exVal = tem ? k0.total : 5000, tabEx = gcTabelaRegra(exVal, c.regra);
+    sub((tem ? 'Valores aplicados a este contrato: R$ ' : 'Exemplo ilustrativo: contrato de R$ ') + gcValBR(exVal), 14);
+    var colsEx = {0: {cellWidth: 54}, 1: {cellWidth: 30}, 2: {cellWidth: 30}, 3: {cellWidth: 30}, 4: {cellWidth: 30}};
+    var celR = function(t){ return {content: gcT(t), styles: {halign: 'right'}}; }, celC = function(t){ return {content: gcT(t), styles: {halign: 'center'}}; };
+    grade(['Dias de atraso', celC('1'), celC('2'), celC('3'), celC(diaTeto <= 4 ? '4 ou mais' : '4')],
+      [[{content: 'Multa acumulada', styles: {fillColor: ROT, fontStyle: 'bold'}}].concat(tabEx.slice(0, 4).map(function(t){ return celR('R$ ' + gcValBR(t.multa)); }))], colsEx);
+    sub('Apuração da multa', 22);
+    var apur = function(linhas){
+      need(linhas.length * 7.2 + 1);
+      doc.autoTable(base({body: linhas, columnStyles: {0: {cellWidth: 54, fillColor: ROT, fontStyle: 'bold'}, 1: {cellWidth: 32}, 2: {cellWidth: 51, fillColor: ROT, fontStyle: 'bold'}, 3: {cellWidth: 37}}}));
+      fim(6);
+    };
+    var vD = tem ? rs(k0.D) : 'R$';
+    apur([
+      ['(A) Dias de atraso', concluido ? String(k0.A) : '', '(D) Multa diária (' + pctTxt + '% do valor)', vD],
+      ['(B) Dias justificados', concluido && k0.A > 0 ? String(k0.B) : (concluido ? '0' : ''), '(E) Multa (C × D, até ' + tetoTxt + '%)', concluido && tem ? rs(k0.E) : 'R$'],
+      ['(C) Dias injustificados (A – B)', concluido ? String(k0.C) : '', 'Data da comunicação', dt(c.dataComunicacao, DATA_VAZIA_P)]
+    ].map(function(l){ return l.map(function(v){ return gcT(v); }); }));
+
+    /* ====== CLÁUSULA 6ª ====== */
+    titulo('CLÁUSULA 6ª – BONIFICAÇÃO POR ENTREGA ANTECIPADA', 36);
+    faixa('Bonificação de ' + pctTxt + '% do valor total contratado por dia de antecipação, até ' + c.regra.maxDiasBonus + ' dias', 'limitada a ' + tetoTxt + '% do valor total contratado');
+    par('6.1', 'A bonificação é calculada por dia corrido entre a data efetiva de conclusão e o prazo final, ambos registrados na Cláusula 4ª. São considerados no máximo ' + c.regra.maxDiasBonus + ' dias de antecipação. O limite de ' + tetoTxt + '% é atingido no ' + ordinal + ' dia' + (diaTeto < c.regra.maxDiasBonus ? ' e se mantém no ' + c.regra.maxDiasBonus + 'º' : '') + '.');
+    par('6.2', 'A bonificação somente será devida quando o serviço estiver integralmente concluído e aceito na conferência da Cláusula 9ª. Se houver pendências, vale como data de conclusão aquela em que forem corrigidas.');
+    par('6.3', 'A antecipação não dispensa o cumprimento das especificações, dos critérios de qualidade e das normas de segurança do trabalho.');
+    par('6.4', 'A bonificação será paga com o saldo final e discriminada no demonstrativo financeiro abaixo.');
+    sub((tem ? 'Valores aplicados a este contrato: R$ ' : 'Exemplo ilustrativo: contrato de R$ ') + gcValBR(exVal), 14);
+    grade(['Dias de antecipação', celC('1'), celC('2'), celC('3'), celC('4'), celC('5')],
+      [[{content: 'Bonificação acumulada', styles: {fillColor: ROT, fontStyle: 'bold'}}].concat(tabEx.map(function(t){ return celR('R$ ' + gcValBR(t.bonus)); }))],
+      {0: {cellWidth: 49}, 1: {cellWidth: 25}, 2: {cellWidth: 25}, 3: {cellWidth: 25}, 4: {cellWidth: 25}, 5: {cellWidth: 25}});
+    sub('Apuração da bonificação e demonstrativo financeiro final', 40);
+    var entregaPdf = !concluido ? '' : (k0.diff > 0 ? 'Atrasada (' + k0.diff + (k0.diff > 1 ? ' dias)' : ' dia)') : k0.diff === 0 ? 'No prazo' : 'Antecipada (' + k0.antecip + (k0.antecip > 1 ? ' dias)' : ' dia)'));
+    need(5 * 7.2 + 2);
+    doc.autoTable(base({
+      body: [
+        ['(F) Dias de antecipação (até ' + c.regra.maxDiasBonus + ')', concluido ? String(k0.F) : '', '(I) Valor total contratado', rs(tem ? k0.total : null)],
+        ['(G) Bonificação diária (' + pctTxt + '% de I)', tem ? rs(k0.G) : 'R$', '(J) Total já recebido', (tem || k0.pago > 0) ? rs(k0.pago) : 'R$'],
+        ['(H) Bonificação (F × G, até ' + tetoTxt + '%)', concluido && tem ? rs(k0.H) : 'R$', '(K) Multa aplicada (E)', concluido && tem ? rs(k0.K) : 'R$'],
+        ['Situação da entrega', gcT(entregaPdf), '(L) Bonificação aplicada (H)', concluido && tem ? rs(k0.L) : 'R$'],
+        [{content: gcT('SALDO FINAL A PAGAR (I – J – K + L)'), colSpan: 3, styles: {fillColor: OURO, fontStyle: 'bold', textColor: PRETO}}, {content: gcT(concluido && tem ? rs(k0.saldoFinal) : 'R$'), styles: {fillColor: OURO, fontStyle: 'bold', textColor: PRETO}}]
+      ].map(function(l){ return l.map(function(v){ return typeof v === 'string' ? gcT(v) : v; }); }),
+      columnStyles: {0: {cellWidth: 54, fillColor: ROT, fontStyle: 'bold'}, 1: {cellWidth: 32}, 2: {cellWidth: 51, fillColor: ROT, fontStyle: 'bold'}, 3: {cellWidth: 37}}
+    }));
+    fim(4);
+    if(concluido && tem && (k0.multaPendente || k0.bonusPendente)){
+      nota([k0.multaPendente ? 'Multa calculada (E) de R$ ' + gcValBR(k0.E) + ' ainda não confirmada: só entra em (K) após o prazo de justificativa da cláusula 5.4.' : '', k0.bonusPendente ? 'Bonificação calculada (H) de R$ ' + gcValBR(k0.H) + ' só entra em (L) após a aceitação completa da Cláusula 9ª.' : ''].filter(Boolean).join(' '));
+    }
+    y += 2;
+
+    /* ====== CLÁUSULAS 7ª e 8ª ====== */
+    titulo('CLÁUSULA 7ª – OBRIGAÇÕES DO CONTRATADO', 20);
+    ['Executar os serviços conforme as especificações acordadas.', 'Cumprir rigorosamente o cronograma.', 'Manter o ambiente de trabalho organizado e limpo.',
+      'Utilizar corretamente os equipamentos de proteção individual (EPIs).', 'Respeitar as normas de segurança do trabalho.', 'Zelar pelos materiais e equipamentos disponibilizados.',
+      'Corrigir os serviços executados em desacordo com as especificações, quando de sua responsabilidade.', 'Comunicar imediatamente problemas que possam comprometer a execução.',
+      'Não alterar o escopo do serviço sem autorização da contratante.', 'Entregar o serviço finalizado e em condições de aceitação.'
+    ].forEach(function(t, i){ par('7.' + (i + 1), t); });
+    y += 1.5;
+    titulo('CLÁUSULA 8ª – OBRIGAÇÕES DA CONTRATANTE', 20);
+    ['Disponibilizar as informações necessárias à execução.', 'Garantir acesso ao local da obra conforme combinado.', 'Informar os critérios técnicos de execução.',
+      'Realizar os pagamentos conforme as condições estabelecidas.', 'Avaliar e registrar o recebimento dos serviços.'
+    ].forEach(function(t, i){ par('8.' + (i + 1), t); });
+    y += 1.5;
+
+    /* ====== CLÁUSULA 9ª ====== */
+    titulo('CLÁUSULA 9ª – CONFERÊNCIA E ACEITAÇÃO DO SERVIÇO', 108); // a cláusula inteira na mesma página
+    par('9.1', 'Concluído o serviço, as partes farão a conferência final e registrarão o resultado abaixo.');
+    grade([{content: 'Conf.', styles: {halign: 'center'}}, 'Item de conferência'], GC_CONFERENCIA.map(function(t, i){ return [{content: '', _chk: !!c.conferencia[i]}, gcT(t)]; }),
+      {0: {cellWidth: 16}, 1: {cellWidth: W - 16}}, {bodyStyles: {minCellHeight: 7}});
+    kv(null, [
+      ['Observações e ressalvas', c.conferenciaObs, vazio(c.conferenciaObs) ? 18 : 0],
+      ['Data da conferência', dt(c.conferenciaData)],
+      ['Rubrica da contratante', '', 8.5],
+      ['Rubrica do contratado', '', 8.5]
+    ], 7);
+
+    /* ====== CLÁUSULAS 10ª e 11ª ====== */
+    titulo('CLÁUSULA 10ª – RESCISÃO E DESCUMPRIMENTO CONTRATUAL', 34);
+    par('10.1', 'Este contrato poderá ser rescindido nas seguintes situações:');
+    y -= 0.8;
+    ['abandono injustificado da execução;', 'descumprimento reiterado do cronograma;', 'execução inadequada dos serviços sem a devida correção;', 'descumprimento das obrigações contratuais por qualquer das partes.']
+      .forEach(function(t, i){ par('abcd'[i] + ')', t, 12.5, 6.5, true); y -= 0.9; });
+    y += 1;
+    var pr = gcInt(c.prazoRegularizacao);
+    par('10.2', 'A rescisão será precedida de comunicação formal por escrito, com prazo de ' + (pr ? pr + ' (' + gcExtenso(pr) + ') dia' + (pr > 1 ? 's' : '') : '______ dias') + ' para regularização, quando a falha puder ser corrigida.');
+    par('10.3', 'Na rescisão, as partes apurarão os serviços efetivamente executados, os valores já pagos e os valores devidos, observadas as disposições legais aplicáveis.');
+    y += 1.5;
+    titulo('CLÁUSULA 11ª – DISPOSIÇÕES GERAIS', 20);
+    par('11.1', 'O contratado executará o serviço com autonomia técnica e organizacional e sem exclusividade, observadas as especificações deste contrato e a legislação aplicável.');
+    par('11.2', 'Qualquer alteração de escopo, valor ou prazo dependerá de registro por escrito, assinado pelas partes.');
+    par('11.3', 'Fica eleito o foro da Comarca de Porto Velho/RO para resolver questões decorrentes deste contrato, ressalvada a competência definida em lei.');
+    y += 1.5;
+
+    /* ====== CLÁUSULA 12ª — assinaturas (bloco inteiro na mesma página) ====== */
+    var conRep = gcTipoDoc(c.contratado.doc) === 'cnpj' || !vazio(c.contratado.repNome);
+    var sigNome = conRep ? (c.contratado.repNome || '') + (c.contratado.nome ? (c.contratado.repNome ? ', p/ ' : '') + c.contratado.nome : '') : c.contratado.nome;
+    var sigCpf = conRep ? c.contratado.repCpf : (gcTipoDoc(c.contratado.doc) === 'cpf' ? c.contratado.doc : '');
+    var hw = W / 2 - 4.4, assC = gcAssinaContratante(c);
+    var blocoAss = 11 + 14 + 4 * 7.3 + 14 + 5 + 3 * 7.3 + 14;
+    need(blocoAss);
+    titulo('CLÁUSULA 12ª – ASSINATURAS', 0);
+    par(null, 'Por estarem de acordo, as partes assinam este contrato em duas vias de igual teor.');
+    y -= 0.6;
+    par(null, GC_EMPRESA.cidade + ', ' + (gcDataOk(c.dataAssinatura) ? gcDataBR(c.dataAssinatura) : DATA_VAZIA) + '.');
+    y += 0.5;
+    var dAss = gcDataOk(c.dataAssinatura) ? gcDataBR(c.dataAssinatura) : DATA_VAZIA;
+    doc.autoTable(base({
+      head: [[gcT('CONTRATANTE – ' + GC_EMPRESA.fantasia), gcT('CONTRATADO – EMPREITEIRO')]],
+      headStyles: {fillColor: PRETO, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.4, lineColor: PRETO},
+      body: [
+        [rotulo('Nome:', assC.nome + (assC.outro && assC.cargo ? ' (' + assC.cargo + ')' : ''), hw), rotulo('Nome:', sigNome, hw)],
+        [rotulo('CPF:', assC.cpf, hw), rotulo('CPF:', sigCpf, hw)],
+        [rotulo('Assinatura:', '', hw, {styles: {minCellHeight: 14, valign: 'bottom'}}), rotulo('Assinatura:', '', hw, {styles: {minCellHeight: 14, valign: 'bottom'}})],
+        [rotulo('Data:', dAss, hw), rotulo('Data:', dAss, hw)]
+      ],
+      columnStyles: {0: {cellWidth: W / 2}, 1: {cellWidth: W / 2}}, rowPageBreak: 'avoid'
+    }));
+    fim(5);
+    var tt = c.testemunhas;
+    need(3 * 7.3 + 14 + 8);
+    doc.autoTable(base({
+      head: [[gcT('TESTEMUNHA 01'), gcT('TESTEMUNHA 02')]],
+      headStyles: {fillColor: OURO, textColor: PRETO, fontStyle: 'bold', fontSize: 8.4, lineColor: OURO},
+      body: [
+        [rotulo('Nome:', tt[0].nome, hw), rotulo('Nome:', tt[1].nome, hw)],
+        [rotulo('CPF:', tt[0].cpf, hw), rotulo('CPF:', tt[1].cpf, hw)],
+        [rotulo('Assinatura:', '', hw, {styles: {minCellHeight: 14, valign: 'bottom'}}), rotulo('Assinatura:', '', hw, {styles: {minCellHeight: 14, valign: 'bottom'}})]
+      ],
+      columnStyles: {0: {cellWidth: W / 2}, 1: {cellWidth: W / 2}}, rowPageBreak: 'avoid'
+    }));
+    fim(0);
+
+    /* ====== cabeçalho e rodapé em todas as páginas ====== */
+    var np = doc.internal.getNumberOfPages();
+    for(var pg = 1; pg <= np; pg++){
+      doc.setPage(pg);
+      doc.setFillColor.apply(doc, PRETO); doc.rect(M, 8, W, 26, 'F');
+      doc.setFillColor.apply(doc, OURO); doc.rect(M, 34, W, 1.1, 'F');
+      try{ doc.addImage(GC_LOGO, 'JPEG', M + 4.5, 9.2, 23.6, 23.6, 'gclogo', 'FAST'); }catch(e){ fonte('bold', 12, OURO); doc.text('NORTH FORTES', M + 5, 23); }
+      fonte('bold', 13, OURO); doc.text(gcT(GC_EMPRESA.fantasia), R - 5, 17.4, {align: 'right'});
+      fonte('normal', 8, [255, 255, 255]);
+      doc.text(gcT(GC_EMPRESA.razao + '  |  CNPJ ' + GC_EMPRESA.cnpj), R - 5, 23, {align: 'right'});
+      doc.text(gcT(GC_EMPRESA.endereco), R - 5, 27.4, {align: 'right'});
+      doc.setFillColor.apply(doc, OURO); doc.rect(M, 282.6, W, 0.45, 'F');
+      fonte('bold', 7.5, PRETO); doc.text(gcT(GC_EMPRESA.fantasia), M, 287.2);
+      var wf = doc.getTextWidth(gcT(GC_EMPRESA.fantasia));
+      fonte('normal', 7.5, CINZA); doc.text(gcT('  |  Contratação nº ' + (cod || '______________')), M + wf, 287.2);
+      doc.text(gcT('Página ' + pg + ' de ' + np), R, 287.2, {align: 'right'});
+    }
+    if(opts.retornar) return doc;
+    var nome = 'Contrato_' + (slug(cod) || 'sem-codigo') + (c.contratado.nome ? '_' + slug(c.contratado.nome).slice(0, 40) : '') + '.pdf';
+    doc.save(nome);
+    return doc;
+  }
+  // número por extenso (1 a 99) para os prazos em dias
+  function gcExtenso(n){
+    var u = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+    var d = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+    n = Math.round(+n || 0);
+    if(n < 20) return u[n];
+    if(n < 100) return d[Math.floor(n / 10)] + (n % 10 ? ' e ' + u[n % 10] : '');
+    return String(n);
+  }
+  /* ---------- telas da Gestão de Contratos ---------- */
+  function gcGet(o, path){ return String(path).split('.').reduce(function(a, k){ return a === null || a === undefined ? undefined : a[k]; }, o); }
+  function gcSetPath(o, path, v){
+    var ks = String(path).split('.'), a = o;
+    for(var i = 0; i < ks.length - 1; i++){
+      if(a[ks[i]] === null || a[ks[i]] === undefined || typeof a[ks[i]] !== 'object') a[ks[i]] = /^\d+$/.test(ks[i + 1]) ? [] : {};
+      a = a[ks[i]];
+    }
+    a[ks[ks.length - 1]] = v;
+  }
+  function gcTag(c){ var s = gcSit(c); return '<span class="ni-tag ' + s[2] + '">' + esc(s[1]) + '</span>'; }
+  function gcValorCampo(path, t){
+    var v = gcGet(GC.rasc, path);
+    if(v === null || v === undefined) return '';
+    if(t === 'money') return gcValBR(v);
+    if(t === 'num') return gcQtdBR(v);
+    return String(v);
+  }
+  // campo de texto/número/data ligado ao rascunho por data-gc
+  function gcInp(path, label, o){
+    o = o || {};
+    var t = o.t || 'txt', tipo = t === 'data' ? 'date' : 'text';
+    var im = t === 'money' || t === 'num' ? ' inputmode="decimal"' : t === 'int' ? ' inputmode="numeric"' : t === 'tel' ? ' inputmode="tel"' : t === 'doc' ? ' inputmode="numeric"' : '';
+    return '<div class="field gc-f' + (o.cls ? ' ' + o.cls : '') + '"' + (o.show ? ' data-gc-show="' + o.show + '"' : '') + '><label>' + esc(label) + (o.req ? ' <span class="req">*</span>' : '') + '</label>' +
+      (t === 'money' ? '<div class="gc-rs"><span>R$</span>' : '') +
+      '<input type="' + tipo + '" data-gc="' + esc(path) + '" data-t="' + t + '" value="' + esc(gcValorCampo(path, t)) + '"' + im +
+      (o.max ? ' maxlength="' + o.max + '"' : '') + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + (o.min ? ' min="' + esc(o.min) + '"' : '') + ' autocomplete="off">' +
+      (t === 'money' ? '</div>' : '') +
+      (o.dica ? '<small class="gc-dica">' + o.dica + '</small>' : '') + '<small class="gc-err" data-gc-err="' + esc(path) + '"></small></div>';
+  }
+  function gcArea(path, label, o){
+    o = o || {};
+    var v = gcGet(GC.rasc, path) || '', max = o.max || 1000;
+    return '<div class="field gc-f' + (o.cls ? ' ' + o.cls : '') + '"><label>' + esc(label) + (o.req ? ' <span class="req">*</span>' : '') +
+      (o.sug ? ' <button type="button" class="ni-lnk" data-gc-acao="sug" data-campo="' + esc(path) + '">inserir texto sugerido</button>' : '') + '</label>' +
+      '<textarea data-gc="' + esc(path) + '" data-t="txt" rows="' + (o.rows || 3) + '" maxlength="' + max + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(v) + '</textarea>' +
+      '<small class="gc-dica gc-cont"><span data-gc-cont="' + esc(path) + '">' + String(v).length + '</span>/' + max + (o.dica ? ' · ' + o.dica : '') + '</small></div>';
+  }
+  function gcChips(path, label, lista, o){
+    o = o || {}; var v = gcGet(GC.rasc, path) || '';
+    return '<div class="field gc-f' + (o.cls ? ' ' + o.cls : '') + '"><label>' + esc(label) + (o.req ? ' <span class="req">*</span>' : '') + '</label><div class="gc-chips" data-gc-grupo="' + esc(path) + '"' + (o.fixo ? ' data-gc-fixo="1"' : '') + '>' +
+      lista.map(function(x){ return '<button type="button" class="gc-chip' + (v === x[0] ? ' on' : '') + '" data-gc-chip="' + esc(path) + '" data-v="' + esc(x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') +
+      '</div>' + (o.dica ? '<small class="gc-dica">' + o.dica + '</small>' : '') + '</div>';
+  }
+  function gcSel(path, label, lista, o){
+    o = o || {}; var v = gcGet(GC.rasc, path) || '';
+    return '<div class="field gc-f' + (o.cls ? ' ' + o.cls : '') + '"><label>' + esc(label) + (o.req ? ' <span class="req">*</span>' : '') + '</label><select data-gc="' + esc(path) + '" data-t="sel">' +
+      (o.vazio !== undefined ? '<option value="">' + esc(o.vazio) + '</option>' : '') +
+      lista.map(function(x){ return '<option value="' + esc(x[0]) + '"' + (v === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></div>';
+  }
+  function gcCalcSpan(k, cls){ return '<span data-gc-calc="' + k + '"' + (cls ? ' class="' + cls + '"' : '') + '></span>'; }
+
+  /* ---------- abertura e navegação ---------- */
+  function gcAbrir(){ gcRender(); }
+  function gcRender(){
+    var raiz = gcEl('gcRaiz'); if(!raiz) return;
+    if(GC.modo === 'editor' && GC.rasc){ raiz.innerHTML = gcHtmlEditor(); gcAtualizar(); }
+    else { GC.modo = 'lista'; raiz.innerHTML = gcHtmlLista(); gcRenderLista(); }
+  }
+  function gcNovoContrato(){
+    if(!exigir('contratos')) return;
+    GC.rasc = gcNovo(); GC.baseVersao = null; GC.passo = 'partes'; GC.sujo = false; GC.aviso = ''; GC.simConclusao = ''; GC.modo = 'editor';
+    gcRender(); window.scrollTo(0, 0);
+    setTimeout(function(){ var el = document.querySelector('#gcRaiz [data-gc="servicoTitulo"]'); if(el) el.focus(); }, 30);
+  }
+  function gcAbrirContrato(id){
+    var c = GC.contratos.find(function(x){ return x.id === id; }); if(!c) return;
+    GC.rasc = gcNormalizar(c); GC.baseVersao = c.atualizadoEm || c.criadoEm || ''; GC.passo = 'partes'; GC.sujo = false; GC.aviso = ''; GC.simConclusao = ''; GC.modo = 'editor';
+    gcRender(); window.scrollTo(0, 0);
+  }
+  function gcDuplicar(id){
+    if(!exigir('contratos')) return;
+    var c = GC.contratos.find(function(x){ return x.id === id; }); if(!c) return;
+    var n = gcNormalizar(c);
+    ['id', 'criadoEm', 'criadoPor', 'criadoPorUid', 'atualizadoEm', 'atualizadoPor'].forEach(function(k){ delete n[k]; });
+    Object.assign(n, {id: '', codigo: gcProximoCodigo(), situacao: 'rascunho', pagamentos: [], dataConclusao: '', diasJustificados: null, dataComunicacao: '', multaConfirmada: false,
+      conferencia: GC_CONFERENCIA.map(function(){ return false; }), conferenciaObs: '', conferenciaData: '', prorrogado: false, prazoProrrogado: '', prorrogacaoData: '', prorrogacaoMotivo: '',
+      dataAssinatura: '', testemunhas: [{nome: '', cpf: ''}, {nome: '', cpf: ''}], regra: gcClone(GC_REGRA)});
+    n.cronograma = n.cronograma.map(function(e){ return Object.assign({}, e, {terminoReal: ''}); });
+    GC.rasc = n; GC.baseVersao = null; GC.passo = 'partes'; GC.sujo = true; GC.aviso = ''; GC.simConclusao = ''; GC.modo = 'editor';
+    gcRender(); window.scrollTo(0, 0); toast('Cópia criada com o código ' + n.codigo + '. Confira os dados e salve.');
+  }
+  function gcVoltarLista(){
+    if(GC.sujo && !confirm('Há alterações não salvas neste contrato. Sair sem salvar?')) return;
+    GC.modo = 'lista'; GC.rasc = null; GC.sujo = false; GC.aviso = ''; gcRender(); window.scrollTo(0, 0);
+  }
+  function gcIrPasso(p){
+    if(!GC_PASSOS.some(function(x){ return x[0] === p; })) return;
+    GC.passo = p; gcRenderPasso();
+    var f = gcEl('gcForm'); if(f){ var top = f.getBoundingClientRect().top + window.pageYOffset - 90; if(window.pageYOffset > top) window.scrollTo(0, Math.max(0, top)); }
+  }
+  function gcIrCampo(passo, campo){
+    if(GC.modo !== 'editor') return;
+    if(passo && passo !== GC.passo){ GC.passo = passo; gcRenderPasso(); }
+    if(!campo) return;
+    setTimeout(function(){
+      var el = document.querySelector('#gcForm [data-gc="' + campo + '"]') || document.querySelector('#gcForm [data-gc-chip="' + campo + '"]');
+      if(!el) return;
+      el.scrollIntoView({block: 'center', behavior: 'smooth'});
+      try{ el.focus({preventScroll: true}); }catch(e){ el.focus(); }
+      var box = el.closest('.gc-f') || el; box.classList.remove('gc-flash'); void box.offsetWidth; box.classList.add('gc-flash');
+    }, 40);
+  }
+
+  /* ---------- LISTA (tela inicial) ---------- */
+  function gcHtmlLista(){
+    if(!GC.carregado.contratos) return '<div class="ni-vazio-grande"><span class="ni-spin"></span><b>Carregando os contratos…</b></div>';
+    var cfg = GC.cfg || {}, tab = gcTabelaRegra(10000);
+    return '<div class="ni-card gc-hero"><div><h2>Contratos de prestação de serviço</h2>' +
+      '<p>Monte o contrato no padrão da NORTH FORTES: preencha as lacunas por etapas e gere o PDF pronto para imprimir e assinar. Prazo com <b>bonificação</b> por entrega antecipada e <b>multa</b> por atraso de <b>2,5% ao dia</b>, com <b>teto de 10%</b>.</p></div>' +
+      '<button class="btn-primary gc-novo" data-gc-acao="novo">+ Novo contrato de prestação de serviço</button></div>' +
+      '<div class="ni-kpis" id="gcKpis"></div>' +
+      '<div class="gc-cols"><div class="gc-main"><div class="ni-card"><div class="ni-card-h"><h3>Contratos</h3><div class="gc-filtros">' +
+      '<input type="search" id="gcBusca" placeholder="Buscar código, contratado, obra ou serviço" value="' + esc(GC.filtro.q) + '" autocomplete="off">' +
+      '<select id="gcFiltroSit"><option value="">Todas as situações</option>' + GC_SITUACOES.map(function(s){ return '<option value="' + s[0] + '"' + (GC.filtro.sit === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }).join('') + '<option value="vencido"' + (GC.filtro.sit === 'vencido' ? ' selected' : '') + '>Prazo vencido</option></select>' +
+      '</div></div><div id="gcLista"></div></div></div>' +
+      '<aside class="gc-side">' +
+      '<div class="ni-card"><h3>Regra de prazo do contrato</h3><p class="ni-nota" style="margin-top:0">Cada dia de atraso injustificado gera multa de 2,5% do valor total; cada dia de antecipação gera bonificação de 2,5%. As duas param em <b>10%</b>, que é atingido no <b>4º dia</b> (4 × 2,5%). A bonificação conta no máximo 5 dias, como no modelo.</p>' +
+      '<div class="ni-tabela-wrap"><table class="ni-tabela gc-regra"><thead><tr><th>Dias</th><th>%</th><th class="gc-r">Contrato de R$ 10.000</th></tr></thead><tbody>' +
+      tab.map(function(t){ return '<tr><td>' + t.dias + '</td><td>' + String(t.pctMulta).replace('.', ',') + '%</td><td class="gc-r">' + gcBRL(t.multa) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="ni-nota">A multa só entra no saldo depois de confirmada (prazo de justificativa da cláusula 5.4). A bonificação só entra com a conferência da Cláusula 9ª toda marcada.</p></div>' +
+      '<div class="ni-card"><h3>Dados fixos da contratante</h3><div class="gc-fixos">' +
+      '<div><small>Razão social</small><b>' + esc(GC_EMPRESA.razao) + '</b></div><div><small>CNPJ</small><b>' + esc(GC_EMPRESA.cnpj) + '</b></div>' +
+      '<div><small>Endereço</small><b>' + esc(GC_EMPRESA.endereco) + '</b></div><div><small>Representante legal</small><b>' + esc(GC_EMPRESA.representante) + '</b></div></div>' +
+      '<div class="field" style="margin:12px 0 6px"><label>CPF da representante legal (sai na assinatura)</label><div class="gc-linha"><input id="gcCfgCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" value="' + esc(cfg.repCpf || '') + '"><button class="btn-secondary btn-sm" data-gc-acao="salvar-cfg">Salvar</button></div></div>' +
+      '<p class="ni-nota" style="margin-top:4px">Esses dados são os mesmos do modelo e entram em todos os contratos. Só o CPF da representante fica aqui, porque não consta no modelo. Quando outro responsável da empresa for assinar, escolha isso no passo 1 do contrato.</p></div>' +
+      '</aside></div>';
+  }
+  function gcFiltrados(){
+    var q = (GC.filtro.q || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), sit = GC.filtro.sit;
+    return GC.contratos.filter(function(c){
+      var k = gcCalc(gcNormalizar(c));
+      if(sit === 'vencido'){ if(!(k.vencido > 0 && c.situacao !== 'concluido' && c.situacao !== 'rescindido')) return false; }
+      else if(sit && c.situacao !== sit) return false;
+      if(!q) return true;
+      var t = [c.codigo, c.servicoTitulo, c.contratado && c.contratado.nome, c.contratado && c.contratado.doc, c.obra && c.obra.nome, c.descricao].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return t.indexOf(q) !== -1;
+    }).sort(function(a, b){ return String(b.atualizadoEm || b.criadoEm || '').localeCompare(String(a.atualizadoEm || a.criadoEm || '')); });
+  }
+  function gcRenderLista(){
+    var box = gcEl('gcLista'), kp = gcEl('gcKpis'); if(!box) return;
+    var todos = GC.contratos.map(function(c){ var n = gcNormalizar(c); return {c: n, k: gcCalc(n)}; });
+    var ativos = todos.filter(function(x){ return x.c.situacao === 'em_execucao' || x.c.situacao === 'atrasado'; });
+    var vencidos = todos.filter(function(x){ return x.c.situacao !== 'concluido' && x.c.situacao !== 'rescindido' && x.c.situacao !== 'rascunho' && (x.k.vencido > 0 || x.c.situacao === 'atrasado'); });
+    if(kp) kp.innerHTML =
+      '<div class="ni-kpi"><small>Em execução</small><b>' + ativos.length + '</b><small>' + todos.filter(function(x){ return x.c.situacao === 'rascunho'; }).length + ' em elaboração</small></div>' +
+      '<div class="ni-kpi"><small>Valor dos contratos ativos</small><b>' + gcBRL(ativos.reduce(function(s, x){ return s + x.k.total; }, 0)) + '</b><small>em execução e atrasados</small></div>' +
+      '<div class="ni-kpi"><small>Saldo a pagar (ativos)</small><b>' + gcBRL(ativos.reduce(function(s, x){ return s + Math.max(0, x.k.saldo); }, 0)) + '</b><small>valor total menos pagamentos</small></div>' +
+      '<div class="ni-kpi' + (vencidos.length ? ' bad' : '') + '"><small>Prazos vencidos</small><b>' + vencidos.length + '</b><small>sem conclusão registrada</small></div>' +
+      '<div class="ni-kpi good"><small>Concluídos</small><b>' + todos.filter(function(x){ return x.c.situacao === 'concluido'; }).length + '</b><small>' + todos.length + ' contrato(s) no total</small></div>';
+    if(!GC.contratos.length){
+      box.innerHTML = '<div class="ni-vazio-grande"><b>Nenhum contrato ainda</b>Clique em “Novo contrato de prestação de serviço” para montar o primeiro. O sistema guia o preenchimento cláusula por cláusula.<button class="btn-primary" data-gc-acao="novo" style="margin-top:6px">+ Novo contrato de prestação de serviço</button></div>';
+      return;
+    }
+    var l = gcFiltrados();
+    if(!l.length){ box.innerHTML = '<div class="ni-vazio">Nenhum contrato encontrado com esse filtro.</div>'; return; }
+    box.innerHTML = l.map(function(c0){
+      var c = gcNormalizar(c0), k = gcCalc(c), pend = gcPendencias(c).pend.length;
+      var pct = k.total > 0 ? Math.min(100, Math.round(k.pago / k.total * 100)) : 0;
+      var prazoTxt = k.prazo ? 'Prazo final ' + gcDataBR(k.prazo) : 'Sem prazo final';
+      var st = k.entrega ? ' · ' + k.entrega : '';
+      var alerta = (k.vencido > 0 && c.situacao !== 'concluido' && c.situacao !== 'rescindido' && c.situacao !== 'rascunho') ? ' gc-alerta' : '';
+      var mb = '';
+      if(k.concl && (k.E > 0 || k.H > 0)) mb = '<span class="gc-mb ' + (k.E > 0 ? 'bad' : 'ok') + '">' + (k.E > 0 ? 'Multa ' + gcBRL(k.E) + (k.multaPendente ? ' (a confirmar)' : '') : 'Bonificação ' + gcBRL(k.H) + (k.bonusPendente ? ' (aguarda aceite)' : '')) + '</span>';
+      return '<div class="gc-item' + alerta + '"><div class="gc-item-a"><div class="gc-item-t"><b>' + esc(c.codigo || 'sem código') + '</b>' + gcTag(c) + (pend ? '<span class="ni-tag warn" title="campos obrigatórios em branco">' + pend + ' pendência' + (pend > 1 ? 's' : '') + '</span>' : '') + mb + '</div>' +
+        '<a href="#" class="gc-item-n" data-gc-abrir="' + esc(c.id) + '">' + esc(c.servicoTitulo || 'Serviço sem nome') + '</a>' +
+        '<small>' + esc(c.contratado.nome || 'Contratado não informado') + (c.obra.nome ? ' · ' + esc(c.obra.nome) : '') + '</small>' +
+        '<small class="gc-prazo">' + esc(prazoTxt + st) + '</small></div>' +
+        '<div class="gc-item-v"><b>' + (k.temTotal ? gcBRL(k.total) : '—') + '</b><div class="ni-barra"><i style="width:' + pct + '%"></i></div><small>' + (k.temTotal ? 'Pago ' + gcBRL(k.pago) + ' · saldo ' + gcBRL(k.saldo) : 'Valor não informado') + '</small></div>' +
+        '<div class="gc-item-ac"><button class="btn-secondary btn-sm" data-gc-abrir="' + esc(c.id) + '">Abrir</button><button class="btn-secondary btn-sm" data-gc-pdf="' + esc(c.id) + '">⇩ PDF</button>' +
+        '<button class="btn-secondary btn-sm" data-gc-dup="' + esc(c.id) + '" title="Criar um contrato novo a partir deste">Duplicar</button><button class="btn-danger btn-sm" data-gc-del="' + esc(c.id) + '">Excluir</button></div></div>';
+    }).join('');
+  }
+
+  /* ---------- EDITOR ---------- */
+  function gcHtmlEditor(){
+    var c = GC.rasc;
+    return '<div class="gc-barra"><button class="btn-secondary btn-sm" data-gc-acao="voltar">← Contratos</button>' +
+      '<div class="gc-barra-t"><b id="gcTitulo"></b><small id="gcSujo"></small></div>' +
+      '<div class="gc-barra-ac">' + (c.id ? '<button class="btn-danger btn-sm" data-gc-del="' + esc(c.id) + '">Excluir</button>' : '') +
+      '<button class="btn-secondary btn-sm" data-gc-acao="pdf">⇩ Gerar PDF</button><button class="btn-primary btn-sm" data-gc-acao="salvar">Salvar contrato</button></div></div>' +
+      '<div class="ni-alerta warn" id="gcAvisoFora" hidden></div>' +
+      '<div class="gc-ed"><nav class="gc-passos" id="gcPassos">' + GC_PASSOS.map(function(p){ return '<button class="gc-passo" data-gc-passo="' + p[0] + '"><span class="gc-num">' + p[1] + '</span><span><b>' + esc(p[2]) + '</b><small>' + esc(p[3]) + '</small></span><i hidden></i></button>'; }).join('') + '</nav>' +
+      '<div class="gc-form" id="gcForm">' + gcHtmlPasso() + '</div>' +
+      '<aside class="gc-resumo"><div class="ni-card"><h3>Quadro de controle</h3><div id="gcResumo"></div><div class="gc-rac"><button class="btn-primary" data-gc-acao="salvar">Salvar contrato</button><button class="btn-secondary" data-gc-acao="pdf">⇩ Gerar PDF</button></div></div></aside></div>';
+  }
+  function gcRenderPasso(){
+    var f = gcEl('gcForm'); if(!f){ gcRender(); return; }
+    f.innerHTML = gcHtmlPasso(); gcAtualizar();
+    // celular: a barra de passos rola de lado; mantém o passo atual visível
+    var nav = gcEl('gcPassos'), on = nav && nav.querySelector('.gc-passo.on');
+    if(nav && on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
+  }
+  function gcNavPasso(){
+    var i = GC_PASSOS.findIndex(function(p){ return p[0] === GC.passo; });
+    var ant = GC_PASSOS[i - 1], prox = GC_PASSOS[i + 1];
+    return '<div class="gc-nav">' + (ant ? '<button class="btn-secondary" data-gc-passo="' + ant[0] + '">← ' + esc(ant[2]) + '</button>' : '<span></span>') +
+      (prox ? '<button class="btn-primary" data-gc-passo="' + prox[0] + '">' + esc(prox[2]) + ' →</button>' : '<button class="btn-primary" data-gc-acao="pdf">⇩ Salvar e gerar o PDF</button>') + '</div>';
+  }
+  function gcCab(n, titulo, clausula, txt){
+    return '<div class="gc-cab"><span class="gc-num">' + n + '</span><div><h2>' + esc(titulo) + '</h2><small>' + esc(clausula) + (txt ? ' · ' + txt : '') + '</small></div></div>';
+  }
+  function gcHtmlPasso(){
+    var c = GC.rasc, p = GC.passo, h = '';
+    var info = GC_PASSOS.find(function(x){ return x[0] === p; }) || GC_PASSOS[0];
+    h += gcCab(info[1], info[2], info[3]);
+    if(p === 'partes'){
+      h += '<div class="ni-card"><h3>Identificação do contrato</h3><div class="form-grid gc-g3">' +
+        gcInp('codigo', 'Código da contratação', {req: true, max: 30, dica: 'Gerado em sequência; pode alterar.'}) +
+        gcInp('servicoTitulo', 'Serviço (nome curto)', {req: true, max: 120, ph: 'Ex.: Alvenaria e reboco do bloco B', cls: 'gc-span2', dica: 'Aparece no quadro de controle da 1ª página.'}) +
+        gcSel('situacao', 'Situação', GC_SITUACOES.map(function(s){ return [s[0], s[1]]; }), {}) +
+        '</div></div>';
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Contratante</h3><span class="ni-tag">dados fixos da empresa</span></div><div class="gc-fixos gc-fixos-2">' +
+        '<div><small>Razão social</small><b>' + esc(GC_EMPRESA.razao) + ' (' + esc(GC_EMPRESA.fantasia) + ')</b></div><div><small>CNPJ</small><b>' + esc(GC_EMPRESA.cnpj) + '</b></div>' +
+        '<div><small>Endereço</small><b>' + esc(GC_EMPRESA.endereco) + '</b></div><div><small>Representante legal</small><b>' + esc(GC_EMPRESA.representante) + '</b>' +
+        '<small>' + (GC.cfg && GC.cfg.repCpf ? 'CPF ' + esc(GC.cfg.repCpf) : 'CPF não cadastrado: cadastre na tela inicial dos contratos') + '</small></div></div>' +
+        '<div class="gc-sep"></div>' +
+        gcChips('contratante.tipo', 'Quem assina este contrato pela NORTH FORTES', [['legal', 'Representante legal (' + GC_EMPRESA.representante + ')'], ['outro', 'Outro responsável da empresa']], {fixo: true}) +
+        '<div data-gc-show="ctOutro">' + (function(){
+          var vistos = {}, ant = GC.contratos.map(function(x){ return x.contratante; }).filter(function(ct){ if(!ct || ct.tipo !== 'outro' || !ct.nome) return false; var k = String(ct.nome).toLowerCase() + '|' + gcDig(ct.cpf); if(vistos[k]) return false; vistos[k] = 1; return true; });
+          return ant.length ? '<div class="field gc-f"><select id="gcPuxarResp" class="gc-puxar"><option value="">Puxar de contratos anteriores…</option>' + ant.map(function(ct, i){ return '<option value="' + i + '">' + esc(ct.nome + (ct.cargo ? ' — ' + ct.cargo : '')) + '</option>'; }).join('') + '</select></div>' : '';
+        })() +
+        '<div class="form-grid gc-g3">' +
+        gcInp('contratante.nome', 'Nome completo do responsável', {req: true, max: 120}) +
+        gcInp('contratante.cpf', 'CPF', {req: true, t: 'doc', max: 14, ph: '000.000.000-00'}) +
+        gcInp('contratante.cargo', 'Cargo ou função', {max: 80, ph: 'Ex.: Engenheiro responsável, procurador'}) +
+        '</div><p class="ni-nota" style="margin-top:0">Razão social, CNPJ e endereço continuam os da empresa. Quem assina sem ser a representante legal precisa ter procuração ou autorização da empresa para isso.</p></div></div>';
+      var temEmp = typeof BP !== 'undefined' && podeVer('precos') && BP.empreiteiros && BP.empreiteiros.length;
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Contratado / empreiteiro</h3>' +
+        (temEmp ? '<select id="gcPuxarEmp" class="gc-puxar"><option value="">Puxar do cadastro de empreiteiros…</option>' + BP.empreiteiros.slice().sort(function(a, b){ return String(a.nome).localeCompare(String(b.nome), 'pt-BR'); }).map(function(e){ return '<option value="' + esc(e.id) + '"' + (c.contratado.empreiteiroId === e.id ? ' selected' : '') + '>' + esc(e.nome) + '</option>'; }).join('') + '</select>' : '') +
+        '</div><div class="form-grid gc-g2">' +
+        gcInp('contratado.nome', 'Nome completo (ou razão social)', {req: true, max: 160, cls: 'gc-span2'}) +
+        gcInp('contratado.doc', 'CPF/CNPJ', {req: true, t: 'doc', max: 18, ph: '000.000.000-00'}) +
+        gcInp('contratado.telefone', 'Telefone', {req: true, t: 'tel', max: 20, ph: '(69) 90000-0000'}) +
+        gcInp('contratado.endereco', 'Endereço', {req: true, max: 200, cls: 'gc-span2', ph: 'Rua, número, bairro, cidade/UF, CEP'}) +
+        gcInp('contratado.funcao', 'Função ou especialidade', {req: true, max: 120, cls: 'gc-span2', ph: 'Ex.: Pedreiro, eletricista, pintor, equipe de alvenaria'}) +
+        gcInp('contratado.repNome', 'Representante da empresa contratada (assina)', {req: true, max: 120, show: 'cnpj'}) +
+        gcInp('contratado.repCpf', 'CPF do representante', {req: true, t: 'doc', max: 14, show: 'cnpj', ph: '000.000.000-00'}) +
+        '</div></div>';
+    }
+    else if(p === 'servico'){
+      var obras = (state.obras || []).filter(function(o){ return o && o.nome; }), projs = (state.projetos || []).filter(function(x){ return x && (x.servico || x.nome); });
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Obra e local</h3>' +
+        ((obras.length || projs.length) ? '<select id="gcPuxarObra" class="gc-puxar"><option value="">Puxar de uma obra ou projeto…</option>' +
+          (obras.length ? '<optgroup label="Painel de Obras">' + obras.map(function(o){ return '<option value="ob:' + esc(o.id) + '"' + (c.obra.ref === 'ob:' + o.id ? ' selected' : '') + '>' + esc(o.nome) + '</option>'; }).join('') + '</optgroup>' : '') +
+          (projs.length ? '<optgroup label="Projetos">' + projs.map(function(x){ return '<option value="pj:' + esc(x.id) + '"' + (c.obra.ref === 'pj:' + x.id ? ' selected' : '') + '>' + esc((x.servico || x.nome) + (x.contratante ? ' — ' + x.contratante : '')) + '</option>'; }).join('') + '</optgroup>' : '') + '</select>' : '') +
+        '</div><div class="form-grid gc-g2">' +
+        gcInp('obra.nome', 'Nome da obra', {req: true, max: 160, cls: 'gc-span2'}) +
+        gcInp('obra.local', 'Local da execução', {req: true, max: 200, cls: 'gc-span2', ph: 'Endereço completo da obra'}) +
+        '</div></div>';
+      h += '<div class="ni-card"><h3>Serviço</h3>' +
+        gcArea('descricao', 'Descrição do serviço', {req: true, max: 1500, rows: 4, ph: 'O que será executado, com materiais, padrão e referências de projeto.'}) +
+        '<div class="form-grid gc-g3">' + gcInp('quantidade', 'Quantidade estimada', {req: true, t: 'num', max: 16, ph: 'Ex.: 850'}) +
+        gcChips('unidade', 'Unidade de medição', GC_UNIDADES, {req: true, cls: 'gc-span2'}) + '</div></div>';
+      var temOrc = typeof BP !== 'undefined' && podeVer('precos') && BP.orcamentos && BP.orcamentos.length && typeof bpOrcCalc === 'function';
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Etapas e atividades <span class="ni-cnt">' + (c.etapas.length || '') + '</span></h3>' +
+        (temOrc ? '<select id="gcPuxarOrc" class="gc-puxar"><option value="">Puxar etapas de um orçamento…</option>' + BP.orcamentos.slice().sort(function(a, b){ return String(b.data || '').localeCompare(String(a.data || '')); }).map(function(o){ return '<option value="' + esc(o.id) + '">' + esc((o.nome || 'Orçamento') + (o.cliente ? ' — ' + o.cliente : '')) + '</option>'; }).join('') + '</select>' : '') + '</div>' +
+        (c.etapas.length ? '<div class="gc-lista gc-l-et"><div class="gc-lh"><span>Nº</span><span>Etapa / atividade</span><span>Quantidade</span><span>Unidade</span><span></span></div>' +
+          c.etapas.map(function(e, i){
+            return '<div class="gc-lr"><span class="gc-n">' + (i + 1) + '</span>' +
+              '<input data-gc="etapas.' + i + '.atividade" data-t="txt" maxlength="200" value="' + esc(e.atividade || '') + '" placeholder="Descreva a etapa" aria-label="Etapa ' + (i + 1) + '">' +
+              '<input data-gc="etapas.' + i + '.quantidade" data-t="num" inputmode="decimal" maxlength="16" value="' + esc(gcQtdBR(e.quantidade)) + '" placeholder="Qtd." aria-label="Quantidade">' +
+              '<input data-gc="etapas.' + i + '.unidade" data-t="txt" maxlength="20" list="gcUnLista" value="' + esc(e.unidade || '') + '" placeholder="m², un…" aria-label="Unidade">' +
+              '<button class="gc-x" data-gc-rem="etapas" data-i="' + i + '" title="Remover">×</button></div>';
+          }).join('') + '</div>' : '<div class="ni-vazio">Opcional. Divida o serviço em etapas para o contrato mostrar o que será medido. O PDF sempre traz pelo menos 5 linhas.</div>') +
+        '<datalist id="gcUnLista"><option value="m²"><option value="m³"><option value="ml"><option value="un"><option value="diária"><option value="kg"><option value="vb"></datalist>' +
+        (c.etapas.length < GC_LIM.etapas ? '<button class="btn-secondary btn-sm" data-gc-acao="add-etapa">+ Adicionar etapa</button>' : '<small class="gc-dica">Limite de ' + GC_LIM.etapas + ' etapas.</small>') + '</div>';
+      h += '<div class="ni-card"><h3>Materiais, ferramentas e qualidade</h3><div class="form-grid gc-g2">' +
+        gcArea('materiais', 'Materiais fornecidos pela contratante', {max: 600, rows: 3, ph: 'Ex.: cimento, areia, blocos, argamassa…'}) +
+        gcArea('ferramentas', 'Ferramentas e equipamentos do contratado', {max: 600, rows: 3, ph: 'Ex.: ferramentas manuais, betoneira, andaimes…'}) + '</div>' +
+        gcChips('epi', 'Fornecimento dos EPIs', GC_EPI, {req: true}) +
+        gcArea('qualidade', 'Critérios de qualidade e aceitação', {req: true, max: 1000, rows: 3, sug: true}) + '</div>';
+    }
+    else if(p === 'valores'){
+      h += '<div class="ni-card"><h3>Valor total acordado</h3><div class="form-grid gc-g3">' + gcInp('valorTotal', 'Valor total acordado (preço integral do serviço)', {req: true, t: 'money', max: 18, ph: '0,00', cls: 'gc-span2'}) + '</div>' +
+        '<div class="gc-caixas"><div class="on"><small>Valor total acordado</small>' + gcCalcSpan('total') + '</div><div><small>Valor já recebido</small>' + gcCalcSpan('pago') + '</div><div><small>Saldo a receber</small>' + gcCalcSpan('saldo') + '</div></div>' +
+        '<p class="ni-nota">O saldo a receber é antes de multa (Cláusula 5ª) ou bonificação (Cláusula 6ª).</p></div>';
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Registro de pagamentos <span class="ni-cnt">' + (c.pagamentos.length || '') + '</span></h3><small class="gc-dica">O PDF sempre traz pelo menos 6 linhas para registrar à mão, com a rubrica do contratado.</small></div>' +
+        (c.pagamentos.length ? '<div class="gc-lista gc-l-pg"><div class="gc-lh"><span>Nº</span><span>Data</span><span>Tipo</span><span>Forma</span><span>Valor (R$)</span><span>Saldo após</span><span></span></div>' +
+          c.pagamentos.map(function(pg, i){
+            return '<div class="gc-lr"><span class="gc-n">' + (i + 1) + '</span>' +
+              '<input type="date" data-gc="pagamentos.' + i + '.data" data-t="data" value="' + esc(pg.data || '') + '" aria-label="Data">' +
+              '<select data-gc="pagamentos.' + i + '.tipo" data-t="sel" aria-label="Tipo"><option value="">Tipo…</option>' + GC_TIPOS_PG.map(function(x){ return '<option value="' + x[0] + '"' + (pg.tipo === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
+              '<select data-gc="pagamentos.' + i + '.forma" data-t="sel" aria-label="Forma"><option value="">Forma…</option>' + GC_FORMAS_PG.map(function(x){ return '<option value="' + x[0] + '"' + (pg.forma === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
+              '<input data-gc="pagamentos.' + i + '.valor" data-t="money" inputmode="decimal" maxlength="18" value="' + esc(gcValBR(pg.valor)) + '" placeholder="0,00" aria-label="Valor">' +
+              '<span class="gc-calc-c" data-gc-calc="pg-' + i + '"></span>' +
+              '<button class="gc-x" data-gc-rem="pagamentos" data-i="' + i + '" title="Remover">×</button></div>';
+          }).join('') + '</div>' : '<div class="ni-vazio">Nenhum pagamento registrado. Adiantamentos, parciais e o pagamento final entram aqui.</div>') +
+        (c.pagamentos.length < GC_LIM.pagamentos ? '<button class="btn-secondary btn-sm" data-gc-acao="add-pg">+ Registrar pagamento</button>' : '') + '</div>';
+      h += '<div class="ni-card">' + gcArea('condicoesSaldo', 'Condições para liberação do saldo', {req: true, max: 800, rows: 3, sug: true}) +
+        '<p class="ni-nota">Pela cláusula 3.3, os pagamentos observam as retenções tributárias e previdenciárias previstas em lei, e o contratado entrega recibo ou nota fiscal de cada valor.</p></div>';
+    }
+    else if(p === 'prazo'){
+      h += '<div class="ni-card"><h3>Prazo de execução</h3><div class="form-grid gc-g4">' +
+        gcInp('dataInicio', 'Data de início', {req: true, t: 'data'}) +
+        '<div class="field gc-f"><label>Prazo em dias corridos</label><input id="gcPrazoDias" inputmode="numeric" maxlength="4" placeholder="Ex.: 45" autocomplete="off" value="' + (gcDataOk(c.dataInicio) && gcDataOk(c.prazoFinal) && c.prazoFinal >= c.dataInicio ? gcDias(c.dataInicio, c.prazoFinal) + 1 : '') + '"><small class="gc-dica">Preenche o prazo final (conta o dia de início).</small></div>' +
+        gcInp('prazoFinal', 'Prazo final', {req: true, t: 'data'}) +
+        '<div class="field gc-f"><label>Prazo total</label><div class="gc-ro">' + gcCalcSpan('prazoTotal') + '</div><small class="gc-dica">Do início ao prazo vigente, contando os dois dias.</small></div>' +
+        '</div><div class="gc-status" data-gc-calc="entregaBox"></div></div>';
+      h += '<div class="ni-card"><div class="ni-card-h"><h3>Etapas intermediárias <span class="ni-cnt">' + (c.cronograma.length || '') + '</span></h3>' +
+        (c.etapas.length ? '<button class="ni-lnk" data-gc-acao="copiar-etapas">copiar as etapas da Cláusula 2ª</button>' : '') + '</div>' +
+        (c.cronograma.length ? '<div class="gc-lista gc-l-cr"><div class="gc-lh"><span>Nº</span><span>Etapa</span><span>Início</span><span>Término previsto</span><span>Término real</span><span></span></div>' +
+          c.cronograma.map(function(e, i){
+            return '<div class="gc-lr"><span class="gc-n">' + (i + 1) + '</span>' +
+              '<input data-gc="cronograma.' + i + '.etapa" data-t="txt" maxlength="160" value="' + esc(e.etapa || '') + '" placeholder="Etapa" aria-label="Etapa">' +
+              '<input type="date" data-gc="cronograma.' + i + '.inicio" data-t="data" value="' + esc(e.inicio || '') + '" aria-label="Início">' +
+              '<input type="date" data-gc="cronograma.' + i + '.termino" data-t="data" value="' + esc(e.termino || '') + '" aria-label="Término previsto">' +
+              '<input type="date" data-gc="cronograma.' + i + '.terminoReal" data-t="data" value="' + esc(e.terminoReal || '') + '" aria-label="Término real">' +
+              '<button class="gc-x" data-gc-rem="cronograma" data-i="' + i + '" title="Remover">×</button></div>';
+          }).join('') + '</div>' : '<div class="ni-vazio">Opcional. Marcos do cronograma com término previsto; o término real pode ser preenchido durante a obra. O PDF sempre traz pelo menos 5 linhas.</div>') +
+        (c.cronograma.length < GC_LIM.cronograma ? '<button class="btn-secondary btn-sm" data-gc-acao="add-cr">+ Adicionar etapa intermediária</button>' : '') + '</div>';
+      h += '<div class="ni-card"><h3>Conclusão e prorrogação</h3><div class="form-grid gc-g3">' +
+        gcInp('dataConclusao', 'Data efetiva de conclusão', {t: 'data', dica: 'Preencha quando o serviço terminar. Se houver pendências, vale a data em que forem corrigidas (6.2).'}) + '</div>' +
+        '<label class="gc-check"><input type="checkbox" data-gc="prorrogado" data-t="bool"' + (c.prorrogado ? ' checked' : '') + '> Houve prorrogação de prazo formalizada por escrito e aprovada pela contratante (cláusula 4.3)</label>' +
+        '<div class="form-grid gc-g3" data-gc-show="prorrogado">' +
+        gcInp('prazoProrrogado', 'Novo prazo final aprovado', {req: true, t: 'data', dica: 'Substitui o prazo final para multa e bonificação.'}) +
+        gcInp('prorrogacaoData', 'Data da aprovação por escrito', {t: 'data'}) +
+        gcInp('prorrogacaoMotivo', 'Motivo', {max: 300, ph: 'Ex.: chuvas, mudança de projeto'}) + '</div></div>';
+    }
+    else if(p === 'multa'){
+      h += '<div class="gc-faixa"><b>Multa de 2,5% do valor total por dia de atraso injustificado · Bonificação de 2,5% por dia de antecipação (até 5 dias)</b><small>As duas limitadas a 10% do valor total: o teto é atingido no 4º dia.</small></div>';
+      h += '<div class="ni-card"><h3>Valores para este contrato</h3><div id="gcTabRegra"></div></div>';
+      h += '<div class="ni-card"><h3>Cláusula 5ª · Penalidade por atraso</h3><div class="form-grid gc-g3">' +
+        gcInp('prazoJustificativa', 'Prazo para o contratado justificar o atraso (dias)', {req: true, t: 'int', max: 3, ph: 'Ex.: 5', dica: 'Lacuna da cláusula 5.4: “em até ___ dias, antes de qualquer desconto”.', cls: 'gc-span2'}) + '</div>' +
+        '<div data-gc-show="naoConcluido"><div class="ni-alerta">O serviço ainda não tem data de conclusão. A apuração é feita quando a data efetiva de conclusão for registrada (passo 4). Simule abaixo:</div>' +
+        '<div class="form-grid gc-g3"><div class="field gc-f"><label>Simular conclusão em</label><input type="date" id="gcSimData" value="' + esc(GC.simConclusao || '') + '"></div></div><div id="gcSim"></div></div>' +
+        '<div data-gc-show="concluido"><div class="gc-apur">' +
+        '<div><small>(A) Dias de atraso</small>' + gcCalcSpan('A') + '</div>' +
+        '<div class="gc-apur-in">' + gcInp('diasJustificados', '(B) Dias justificados', {t: 'int', max: 3, ph: '0', dica: 'Caso fortuito, força maior ou impedimento causado pela contratante (5.3).'}) + '</div>' +
+        '<div><small>(C) Dias injustificados (A – B)</small>' + gcCalcSpan('C') + '</div>' +
+        '<div><small>(D) Multa diária (2,5% do valor)</small>' + gcCalcSpan('D') + '</div>' +
+        '<div><small>(E) Multa (C × D, até 10%)</small>' + gcCalcSpan('E', 'gc-neg') + '</div>' +
+        '<div class="gc-apur-in">' + gcInp('dataComunicacao', 'Data da comunicação', {t: 'data'}) + '</div></div>' +
+        '<label class="gc-check" data-gc-show="atraso"><input type="checkbox" data-gc="multaConfirmada" data-t="bool"' + (c.multaConfirmada && !gcCalc(c).multaRecalculada ? ' checked' : '') + '> Confirmo a aplicação da multa: o contratado foi comunicado por escrito, o prazo de justificativa terminou e o atraso é injustificado e atribuível a ele (5.2 e 5.4).</label>' +
+        '</div></div>';
+      h += '<div class="ni-card"><h3>Cláusula 6ª · Bonificação e demonstrativo final</h3>' +
+        '<div data-gc-show="concluido"><div class="gc-apur">' +
+        '<div><small>(F) Dias de antecipação (até 5)</small>' + gcCalcSpan('F') + '</div>' +
+        '<div><small>(G) Bonificação diária (2,5% de I)</small>' + gcCalcSpan('G') + '</div>' +
+        '<div><small>(H) Bonificação (F × G, até 10%)</small>' + gcCalcSpan('H', 'gc-pos') + '</div></div>' +
+        '<div class="gc-status" data-gc-calc="aceiteBox"></div></div>' +
+        '<div class="gc-demo"><div><small>(I) Valor total contratado</small>' + gcCalcSpan('I') + '</div><div><small>(J) Total já recebido</small>' + gcCalcSpan('J') + '</div>' +
+        '<div><small>(K) Multa aplicada (E)</small>' + gcCalcSpan('K', 'gc-neg') + '</div><div><small>(L) Bonificação aplicada (H)</small>' + gcCalcSpan('L', 'gc-pos') + '</div>' +
+        '<div class="gc-demo-t"><small>Saldo final a pagar (I – J – K + L)</small>' + gcCalcSpan('saldoFinal') + '</div></div>' +
+        '<p class="ni-nota">A multa entra em (K) só depois de confirmada acima. A bonificação entra em (L) só com todos os itens da conferência (passo 6) marcados, como manda a cláusula 6.2.</p></div>';
+    }
+    else if(p === 'aceite'){
+      h += '<div class="ni-card"><h3>Conferência final</h3><p class="ni-nota" style="margin-top:0">Concluído o serviço, as partes fazem a conferência e registram o resultado (cláusula 9.1). Marque o que foi confirmado.</p><div class="gc-conf">' +
+        GC_CONFERENCIA.map(function(t, i){ return '<label class="gc-check"><input type="checkbox" data-gc="conferencia.' + i + '" data-t="bool"' + (c.conferencia[i] ? ' checked' : '') + '> ' + esc(t) + '</label>'; }).join('') +
+        '</div><div class="gc-status" data-gc-calc="confBox"></div>' +
+        gcArea('conferenciaObs', 'Observações e ressalvas', {max: 1000, rows: 3}) +
+        '<div class="form-grid gc-g3">' + gcInp('conferenciaData', 'Data da conferência', {t: 'data'}) + '</div>' +
+        '<p class="ni-nota">As rubricas da contratante e do contratado são feitas à mão no PDF impresso.</p></div>';
+    }
+    else if(p === 'assinaturas'){
+      h += '<div class="ni-card"><h3>Cláusula 10ª · Rescisão</h3><div class="form-grid gc-g3">' +
+        gcInp('prazoRegularizacao', 'Prazo para regularização antes da rescisão (dias)', {req: true, t: 'int', max: 3, ph: 'Ex.: 5', dica: 'Lacuna da cláusula 10.2: “com prazo de ___ dias para regularização”.', cls: 'gc-span2'}) + '</div>' +
+        '<p class="ni-nota">As hipóteses de rescisão (abandono, descumprimento do cronograma, execução inadequada sem correção e descumprimento das obrigações) e as disposições gerais da Cláusula 11ª, com foro em Porto Velho/RO, são fixas do modelo.</p></div>';
+      h += '<div class="ni-card"><h3>Cláusula 12ª · Assinaturas</h3><div class="form-grid gc-g3">' +
+        gcInp('dataAssinatura', 'Data da assinatura (Porto Velho/RO)', {t: 'data', dica: 'Em branco, sai a linha para preencher à mão.'}) + '</div>' +
+        '<div class="gc-ass"><div><b>Contratante</b><span data-gc-calc="sigNomeC"></span><small data-gc-calc="sigCpfC"></small><a href="#" class="ni-lnk" style="padding:0;margin-top:3px" data-gc-ir="partes|contratante.tipo">trocar quem assina</a></div>' +
+        '<div><b>Contratado</b><span data-gc-calc="sigNome"></span><small data-gc-calc="sigCpf"></small></div></div>' +
+        '<div class="form-grid gc-g2">' +
+        gcInp('testemunhas.0.nome', 'Testemunha 01 · nome', {max: 120}) + gcInp('testemunhas.0.cpf', 'Testemunha 01 · CPF', {t: 'doc', max: 14, ph: '000.000.000-00'}) +
+        gcInp('testemunhas.1.nome', 'Testemunha 02 · nome', {max: 120}) + gcInp('testemunhas.1.cpf', 'Testemunha 02 · CPF', {t: 'doc', max: 14, ph: '000.000.000-00'}) +
+        '</div><p class="ni-nota">Testemunhas em branco saem com as linhas para preencher à mão.</p></div>';
+      h += '<div class="ni-card">' + gcArea('obsInternas', 'Observações internas (não saem no PDF)', {max: 1500, rows: 3}) + '</div>';
+      h += '<div class="ni-card gc-final"><h3>Conferência antes de gerar</h3><div id="gcFinal"></div><div class="gc-rac"><button class="btn-primary" data-gc-acao="pdf">⇩ Salvar e gerar o PDF</button><button class="btn-secondary" data-gc-acao="salvar">Só salvar</button></div></div>';
+    }
+    return h + gcNavPasso();
+  }
+
+  /* ---------- resumo lateral e atualizações ao digitar ---------- */
+  function gcAtualizar(){
+    var c = GC.rasc; if(GC.modo !== 'editor' || !c) return;
+    var k = gcCalc(c), pv = gcPendencias(c), pend = pv.pend, avisos = pv.avisos;
+    var t = gcEl('gcTitulo'); if(t) t.textContent = (c.id ? (c.codigo || 'Contrato') : 'Novo contrato' + (c.codigo ? ' · ' + c.codigo : '')) + (c.contratado.nome ? ' — ' + c.contratado.nome : '');
+    var sj = gcEl('gcSujo'); if(sj){ sj.textContent = GC.sujo ? '● alterações não salvas' : (c.atualizadoEm ? 'salvo em ' + fmtDataHora(c.atualizadoEm) + (c.atualizadoPor ? ' por ' + c.atualizadoPor : '') : 'ainda não salvo'); sj.className = GC.sujo ? 'gc-sujo' : ''; }
+    var af = gcEl('gcAvisoFora'); if(af){ af.hidden = !GC.aviso; af.textContent = GC.aviso || ''; }
+    // passos
+    GC_PASSOS.forEach(function(p){
+      var bt = document.querySelector('#gcPassos [data-gc-passo="' + p[0] + '"]'); if(!bt) return;
+      var n = pend.filter(function(x){ return x.passo === p[0]; }).length;
+      bt.classList.toggle('on', GC.passo === p[0]); bt.classList.toggle('ok', !n);
+      bt.querySelector('.gc-num').textContent = n ? p[1] : '✓';
+      var bi = bt.querySelector('i'); bi.hidden = !n; bi.textContent = n || '';
+      bt.title = n ? n + ' campo(s) obrigatório(s) em branco' : 'Completo';
+    });
+    // campos calculados
+    var dias = function(n){ return n + ' dia' + (n === 1 ? '' : 's'); };
+    var concl = !!k.concl;
+    var vals = {
+      total: k.temTotal ? gcBRL(k.total) : '—', pago: gcBRL(k.pago), saldo: k.temTotal ? gcBRL(k.saldo) : '—',
+      prazoTotal: k.prazoTotal !== null && k.prazoTotal > 0 ? k.prazoTotal + ' dias corridos' : '—',
+      A: concl ? dias(k.A) : '—', C: concl ? dias(k.C) : '—', D: k.temTotal ? gcBRL(k.D) : '—', E: concl && k.temTotal ? gcBRL(k.E) : '—',
+      F: concl ? dias(k.F) : '—', G: k.temTotal ? gcBRL(k.G) : '—', H: concl && k.temTotal ? gcBRL(k.H) : '—',
+      I: k.temTotal ? gcBRL(k.total) : '—', J: gcBRL(k.pago), K: concl ? gcBRL(k.K) : '—', L: concl ? gcBRL(k.L) : '—',
+      saldoFinal: concl && k.temTotal ? gcBRL(k.saldoFinal) : 'após a conclusão'
+    };
+    var temCnpj = gcTipoDoc(c.contratado.doc) === 'cnpj';
+    var assC = gcAssinaContratante(c);
+    vals.sigNomeC = assC.outro ? (assC.nome || 'responsável não informado') + (assC.cargo ? ' (' + assC.cargo + ')' : '') : assC.nome;
+    vals.sigCpfC = assC.cpf ? 'CPF ' + assC.cpf : (assC.outro ? 'CPF não informado' : 'CPF não cadastrado');
+    vals.sigNome = (temCnpj || c.contratado.repNome) ? ((c.contratado.repNome || 'representante não informado') + (c.contratado.nome ? ', p/ ' + c.contratado.nome : '')) : (c.contratado.nome || 'nome não informado');
+    vals.sigCpf = temCnpj ? (c.contratado.repCpf ? 'CPF ' + c.contratado.repCpf : 'CPF do representante não informado') : (gcTipoDoc(c.contratado.doc) === 'cpf' ? 'CPF ' + c.contratado.doc : 'CPF não informado');
+    (c.pagamentos || []).forEach(function(pg, i){ vals['pg-' + i] = gcNum(pg.valor) !== null && k.temTotal ? gcBRL(k.saldos[i]) : '—'; });
+    Array.prototype.forEach.call(document.querySelectorAll('#gcRaiz [data-gc-calc]'), function(el){
+      var key = el.getAttribute('data-gc-calc');
+      if(key === 'entregaBox'){ el.textContent = k.entrega || (k.prazo ? '' : 'Informe a data de início e o prazo final.'); el.className = 'gc-status' + (k.vencido > 0 || (k.diff > 0) ? ' bad' : k.diff !== null && k.diff <= 0 ? ' ok' : ''); el.hidden = !el.textContent; return; }
+      if(key === 'aceiteBox'){ el.textContent = k.H > 0 ? (k.aceito ? 'Conferência completa: bonificação de ' + gcBRL(k.H) + ' aplicada.' : 'Bonificação de ' + gcBRL(k.H) + ' aguardando a conferência completa (passo 6).') : (concl ? (k.antecip > 0 ? '' : 'Sem antecipação: não há bonificação.') : ''); el.className = 'gc-status' + (k.H > 0 ? (k.aceito ? ' ok' : ' warn') : ''); el.hidden = !el.textContent; return; }
+      if(key === 'confBox'){ var f = c.conferencia.filter(function(x){ return !x; }).length; el.textContent = f ? 'Faltam ' + f + ' de ' + GC_CONFERENCIA.length + ' itens para o aceite completo.' : 'Aceite completo: serviço liberado para o pagamento final.'; el.className = 'gc-status' + (f ? ' warn' : ' ok'); return; }
+      if(vals[key] !== undefined) el.textContent = vals[key];
+    });
+    var mc = document.querySelector('#gcForm [data-gc="multaConfirmada"]'); if(mc) mc.checked = !!c.multaConfirmada && !k.multaRecalculada;
+    if(k.multaRecalculada && c.multaConfirmada){ c.multaConfirmada = false; c.multaConfirmadaValor = null; GC.sujo = true; }
+    // mostrar/ocultar por condição
+    var cond = {ctOutro: c.contratante.tipo === 'outro', cnpj: temCnpj, prorrogado: !!c.prorrogado, concluido: concl, naoConcluido: !concl, atraso: concl && k.A > 0};
+    Array.prototype.forEach.call(document.querySelectorAll('#gcRaiz [data-gc-show]'), function(el){ el.hidden = !cond[el.getAttribute('data-gc-show')]; });
+    // validação de documentos
+    var docMsg = function(path, soCpf){
+      var el = document.querySelector('#gcRaiz [data-gc-err="' + path + '"]'); if(!el) return;
+      var v = gcGet(c, path), d = gcDig(v);
+      if(!d){ el.textContent = ''; el.className = 'gc-err'; return; }
+      var tp = gcTipoDoc(v);
+      if(soCpf && tp !== 'cpf'){ el.textContent = d.length < 11 ? 'CPF incompleto' : 'CPF tem 11 números'; el.className = 'gc-err bad'; return; }
+      if(!tp){ el.textContent = d.length < 11 ? 'Incompleto' : d.length < 14 ? 'CNPJ incompleto' : 'Números demais'; el.className = 'gc-err bad'; return; }
+      var ok = tp === 'cpf' ? gcCpfValido(v) : gcCnpjValido(v);
+      el.textContent = (tp === 'cpf' ? 'CPF' : 'CNPJ') + (ok ? ' válido ✓' : ' não confere: verifique os números'); el.className = 'gc-err ' + (ok ? 'ok' : 'bad');
+    };
+    docMsg('contratado.doc'); docMsg('contratado.repCpf', true); docMsg('contratante.cpf', true); docMsg('testemunhas.0.cpf', true); docMsg('testemunhas.1.cpf', true);
+    // tabela da regra e simulação
+    var tr = gcEl('gcTabRegra');
+    if(tr){
+      var tab = gcTabelaRegra(k.temTotal ? k.total : 0, c.regra);
+      tr.innerHTML = k.temTotal ? '<div class="ni-tabela-wrap"><table class="ni-tabela gc-regra"><thead><tr><th>Dias</th><th class="gc-r">Multa por atraso</th><th class="gc-r">Bonificação por antecipação</th></tr></thead><tbody>' +
+        tab.map(function(x){ return '<tr><td>' + dias(x.dias) + '</td><td class="gc-r">' + gcBRL(x.multa) + ' <small>(' + String(x.pctMulta).replace('.', ',') + '%)</small></td><td class="gc-r">' + gcBRL(x.bonus) + ' <small>(' + String(x.pctBonus).replace('.', ',') + '%)</small></td></tr>'; }).join('') +
+        '<tr><td>6 ou mais</td><td class="gc-r">' + gcBRL(tab[3].multa) + ' <small>(teto)</small></td><td class="gc-r">' + gcBRL(tab[4].bonus) + ' <small>(máx. 5 dias)</small></td></tr></tbody></table></div>'
+        : '<div class="ni-vazio">Informe o valor total (passo 3) para ver os valores.</div>';
+    }
+    var sm = gcEl('gcSim');
+    if(sm){
+      if(!gcDataOk(GC.simConclusao)) sm.innerHTML = '';
+      else if(!k.prazo || !k.temTotal) sm.innerHTML = '<div class="ni-vazio">Para simular, informe o valor total e o prazo final.</div>';
+      else {
+        var s = gcCalc(c, GC.simConclusao);
+        sm.innerHTML = '<div class="gc-status ' + (s.diff > 0 ? 'bad' : 'ok') + '">' + esc(s.entrega) + ': ' +
+          (s.diff > 0 ? 'multa de ' + gcBRL(s.E) + ' (' + String(s.pctMulta).replace('.', ',') + '%)' + (s.B ? ', já descontados ' + s.B + ' dia(s) justificado(s)' : '') : s.H > 0 ? 'bonificação de ' + gcBRL(s.H) + ' (' + String(s.pctBonus).replace('.', ',') + '%), se a conferência estiver completa' : 'sem multa e sem bonificação') +
+          '. Saldo final seria ' + gcBRL(s.total - s.pago - (s.diff > 0 ? s.E : 0) + (s.diff < 0 ? s.H : 0)) + '.</div>';
+      }
+    }
+    // contador de caracteres
+    Array.prototype.forEach.call(document.querySelectorAll('#gcRaiz [data-gc-cont]'), function(el){ el.textContent = String(gcGet(c, el.getAttribute('data-gc-cont')) || '').length; });
+    // resumo
+    var rs = gcEl('gcResumo');
+    if(rs){
+      var linha = function(l, v){ return '<div class="gc-rl"><small>' + esc(l) + '</small><b>' + v + '</b></div>'; };
+      var pendHtml = pend.length ? '<div class="gc-pend"><b>' + pend.length + ' campo' + (pend.length > 1 ? 's' : '') + ' obrigatório' + (pend.length > 1 ? 's' : '') + ' em branco</b>' + pend.slice(0, 10).map(function(x){ return '<a href="#" data-gc-ir="' + x.passo + '|' + esc(x.campo) + '">' + esc(x.msg) + '</a>'; }).join('') + (pend.length > 10 ? '<small>e mais ' + (pend.length - 10) + '…</small>' : '') + '</div>'
+        : '<div class="gc-pend ok"><b>✓ Todas as lacunas obrigatórias preenchidas</b></div>';
+      var avHtml = avisos.length ? '<div class="gc-avisos">' + avisos.map(function(x){ return '<a href="#" data-gc-ir="' + x.passo + '|' + esc(x.campo) + '">⚠ ' + esc(x.msg) + '</a>'; }).join('') + '</div>' : '';
+      var mb = '';
+      if(concl && k.temTotal){
+        mb = '<div class="gc-rbox">' + linha('Entrega', esc(k.entrega)) + (k.E > 0 ? linha('Multa (E)', '<span class="gc-neg">' + gcBRL(k.E) + '</span>' + (k.multaPendente ? ' <small>a confirmar</small>' : '')) : '') +
+          (k.H > 0 ? linha('Bonificação (H)', '<span class="gc-pos">' + gcBRL(k.H) + '</span>' + (k.bonusPendente ? ' <small>aguarda aceite</small>' : '')) : '') + linha('Saldo final a pagar', '<span class="gc-big">' + gcBRL(k.saldoFinal) + '</span>') + '</div>';
+      } else if(k.entrega) mb = '<div class="gc-rbox">' + linha('Prazo', '<span class="' + (k.vencido > 0 ? 'gc-neg' : '') + '">' + esc(k.entrega) + '</span>') + '</div>';
+      var hr = linha('Código', esc(c.codigo || '—')) + linha('Contratado', esc(c.contratado.nome || '—')) + linha('Serviço', esc(c.servicoTitulo || '—')) +
+        linha('Valor contratado', k.temTotal ? gcBRL(k.total) : '—') + linha('Valor já recebido', gcBRL(k.pago)) + linha('Saldo a receber', k.temTotal ? gcBRL(k.saldo) : '—') +
+        linha('Prazo final', k.prazo ? gcDataBR(k.prazo) + (c.prorrogado && gcDataOk(c.prazoProrrogado) ? ' <small>(prorrogado)</small>' : '') : '—') + linha('Situação', gcTag(c)) +
+        mb + pendHtml + avHtml;
+      if(rs._h !== hr){ rs.innerHTML = hr; rs._h = hr; }
+    }
+    var fin = gcEl('gcFinal');
+    if(fin){
+      var hf = (pend.length ? '<div class="ni-alerta warn">Ainda há <b>' + pend.length + '</b> lacuna' + (pend.length > 1 ? 's' : '') + ' obrigatória' + (pend.length > 1 ? 's' : '') + ' em branco. O PDF pode ser gerado mesmo assim: elas saem com a linha para preencher à mão.</div>' : '<div class="ni-alerta" style="border-left-color:var(--green)">Tudo pronto: o PDF sai com todas as lacunas obrigatórias preenchidas.</div>') +
+        (avisos.length ? '<div class="gc-avisos">' + avisos.map(function(x){ return '<a href="#" data-gc-ir="' + x.passo + '|' + esc(x.campo) + '">⚠ ' + esc(x.msg) + '</a>'; }).join('') + '</div>' : '');
+      if(fin._h !== hf){ fin.innerHTML = hf; fin._h = hf; }
+    }
+  }
+
+  /* ---------- ações ---------- */
+  function gcGerarPdfEditor(){
+    if(!GC.rasc) return;
+    var pend = gcPendencias(GC.rasc).pend;
+    if(pend.length && !confirm('Há ' + pend.length + ' lacuna(s) obrigatória(s) em branco:\n\n• ' + pend.slice(0, 8).map(function(x){ return x.msg; }).join('\n• ') + (pend.length > 8 ? '\n• …' : '') + '\n\nElas sairão em branco no PDF para preencher à mão. Gerar assim mesmo?')) return;
+    if(!window.jspdf || !window.jspdf.jsPDF){ toast('A biblioteca de PDF ainda está carregando. Tente de novo em alguns segundos.'); return; }
+    var gerar = function(){ try{ gcPdf(GC.rasc); }catch(e){ console.error(e); toast('Não consegui gerar o PDF: ' + (e && e.message ? e.message : e)); } };
+    if(GC.sujo || !GC.rasc.id) gcSalvar().then(function(ok){ if(ok) gerar(); });
+    else gerar();
+  }
+  function gcPdfLista(id){
+    var c = GC.contratos.find(function(x){ return x.id === id; }); if(!c) return;
+    try{ gcPdf(c); }catch(e){ console.error(e); toast('Não consegui gerar o PDF: ' + (e && e.message ? e.message : e)); }
+  }
+  function gcPuxarEmp(id){
+    if(!id || typeof BP === 'undefined') return;
+    var e = (BP.empreiteiros || []).find(function(x){ return x.id === id; }); if(!e) return;
+    var k = GC.rasc.contratado;
+    var tem = [k.nome, k.doc, k.telefone, k.funcao].some(function(v){ return String(v || '').trim(); });
+    if(tem && !confirm('Substituir os dados do contratado pelos de “' + e.nome + '”?')) { gcRenderPasso(); return; }
+    var esp = (e.especialidades || []).map(function(i){ return typeof bpEtapaNome === 'function' ? bpEtapaNome(i) : ''; }).filter(Boolean).join(', ');
+    Object.assign(k, {nome: e.nome || '', doc: gcFmtDoc(e.documento || ''), telefone: gcFmtTel(e.telefone || e.whatsapp || ''), funcao: esp || k.funcao || '', empreiteiroId: e.id});
+    if(!String(k.endereco || '').trim() && e.cidade) k.endereco = e.cidade;
+    GC.sujo = true; gcRenderPasso(); toast('Dados de ' + e.nome + ' preenchidos. Confira o endereço e a função.');
+  }
+  function gcPuxarObra(v){
+    if(!v) return;
+    var o = GC.rasc.obra, nome = '', local = '';
+    if(v.indexOf('ob:') === 0){ var ob = (state.obras || []).find(function(x){ return 'ob:' + x.id === v; }); if(!ob) return; nome = ob.nome || ''; local = ob.endereco || ''; }
+    else { var pj = (state.projetos || []).find(function(x){ return 'pj:' + x.id === v; }); if(!pj) return; nome = pj.servico || pj.nome || ''; local = pj.endereco || pj.local || ''; }
+    o.ref = v; o.nome = nome; if(local || !String(o.local || '').trim()) o.local = local || o.local;
+    GC.sujo = true; gcRenderPasso();
+  }
+  function gcPuxarOrc(id){
+    if(!id || typeof BP === 'undefined' || typeof bpOrcCalc !== 'function') return;
+    var o = (BP.orcamentos || []).find(function(x){ return x.id === id; }); if(!o) return;
+    var itens = (bpOrcCalc(o).itens || []).filter(function(x){ return x.i; });
+    if(!itens.length){ toast('Esse orçamento não tem itens.'); gcRenderPasso(); return; }
+    if(GC.rasc.etapas.length && !confirm('Substituir as etapas atuais pelos ' + itens.length + ' itens do orçamento “' + (o.nome || '') + '”?')){ gcRenderPasso(); return; }
+    var livres = GC_LIM.etapas;
+    GC.rasc.etapas = itens.slice(0, livres).map(function(x){ return {atividade: x.i.s.servico, quantidade: gcNum(x.q), unidade: x.i.s.unidade || ''}; });
+    GC.sujo = true; gcRenderPasso();
+    toast(GC.rasc.etapas.length + ' etapa(s) trazidas do orçamento' + (itens.length > livres ? ' (limite de ' + livres + ')' : '') + '. O valor do contrato não foi alterado.');
+  }
+  function gcPuxarResp(i){
+    if(i === '') return;
+    var vistos = {}, ant = GC.contratos.map(function(x){ return x.contratante; }).filter(function(ct){ if(!ct || ct.tipo !== 'outro' || !ct.nome) return false; var k = String(ct.nome).toLowerCase() + '|' + gcDig(ct.cpf); if(vistos[k]) return false; vistos[k] = 1; return true; });
+    var ct = ant[+i]; if(!ct) return;
+    GC.rasc.contratante = {tipo: 'outro', nome: ct.nome || '', cpf: ct.cpf || '', cargo: ct.cargo || ''};
+    GC.sujo = true; gcRenderPasso();
+  }
+  function gcCopiarEtapas(){
+    var cr = GC.rasc.cronograma, ja = cr.map(function(e){ return String(e.etapa || '').trim().toLowerCase(); });
+    var novas = GC.rasc.etapas.filter(function(e){ var n = String(e.atividade || '').trim(); return n && ja.indexOf(n.toLowerCase()) === -1; });
+    if(!novas.length){ toast('As etapas da Cláusula 2ª já estão no cronograma.'); return; }
+    novas.slice(0, Math.max(0, GC_LIM.cronograma - cr.length)).forEach(function(e){ cr.push({etapa: e.atividade, inicio: '', termino: '', terminoReal: ''}); });
+    GC.sujo = true; gcRenderPasso();
+  }
+  function gcSugerir(campo){
+    var txt = GC_SUGESTAO[campo]; if(!txt) return;
+    var atual = String(gcGet(GC.rasc, campo) || '').trim();
+    if(atual && !confirm('Substituir o texto atual pelo texto sugerido?')) return;
+    gcSetPath(GC.rasc, campo, txt);
+    var el = document.querySelector('#gcForm [data-gc="' + campo + '"]'); if(el) el.value = txt;
+    GC.sujo = true; gcAtualizar();
+  }
+  function gcEntrada(el){
+    var path = el.getAttribute('data-gc'), t = el.getAttribute('data-t') || 'txt', v;
+    if(!GC.rasc || !path) return;
+    if(t === 'bool') v = !!el.checked;
+    else if(t === 'num' || t === 'money') v = gcNum(el.value);
+    else if(t === 'int') v = gcInt(el.value);
+    else v = el.value;
+    gcSetPath(GC.rasc, path, v);
+    if(path === 'multaConfirmada'){ GC.rasc.multaConfirmadaValor = v ? Math.round(gcCalc(Object.assign({}, GC.rasc, {multaConfirmada: false})).E * 100) / 100 : null; }
+    GC.sujo = true;
+    if(path === 'dataInicio' || path === 'prazoFinal'){ var pd = gcEl('gcPrazoDias'), k = gcCalc(GC.rasc); if(pd && document.activeElement !== pd) pd.value = gcDataOk(GC.rasc.dataInicio) && gcDataOk(GC.rasc.prazoFinal) && GC.rasc.prazoFinal >= GC.rasc.dataInicio ? gcDias(GC.rasc.dataInicio, GC.rasc.prazoFinal) + 1 : ''; }
+    if(path === 'dataConclusao' && gcDataOk(v) && GC.rasc.situacao === 'em_execucao') { /* só avisa: a situação é decisão de quem preenche */ }
+    gcAtualizar();
+  }
+  function gcSaida(el){
+    var path = el.getAttribute('data-gc'), t = el.getAttribute('data-t') || 'txt';
+    if(!GC.rasc || !path) return;
+    var v = gcGet(GC.rasc, path);
+    if(t === 'money' || t === 'num' || t === 'int'){
+      if((v === null || v === undefined) && String(el.value).trim()){ toast('Valor inválido: use só números, por exemplo 1.250,00.'); el.value = ''; return; }
+    }
+    if(t === 'money') el.value = v === null || v === undefined ? '' : gcValBR(v);
+    else if(t === 'num') el.value = v === null || v === undefined ? '' : gcQtdBR(v);
+    else if(t === 'int') el.value = v === null || v === undefined ? '' : String(v);
+    else if(t === 'doc'){ var f = gcFmtDoc(v); if(f !== v){ gcSetPath(GC.rasc, path, f); el.value = f; gcAtualizar(); } }
+    else if(t === 'tel'){ var tf = gcFmtTel(v); if(tf !== v){ gcSetPath(GC.rasc, path, tf); el.value = tf; } }
+  }
+  function gcWire(){
+    var v = gcEl('view-contratos'); if(!v || v._gcLigado) return; v._gcLigado = true;
+    v.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-gc-acao],[data-gc-abrir],[data-gc-pdf],[data-gc-dup],[data-gc-del],[data-gc-passo],[data-gc-chip],[data-gc-rem],[data-gc-ir]');
+      if(!b || !v.contains(b)) return;
+      if(b.tagName === 'A' || b.hasAttribute('data-gc-ir')) ev.preventDefault();
+      if(b.hasAttribute('data-gc-abrir')){ ev.preventDefault(); gcAbrirContrato(b.getAttribute('data-gc-abrir')); return; }
+      if(b.hasAttribute('data-gc-pdf')){ gcPdfLista(b.getAttribute('data-gc-pdf')); return; }
+      if(b.hasAttribute('data-gc-dup')){ gcDuplicar(b.getAttribute('data-gc-dup')); return; }
+      if(b.hasAttribute('data-gc-del')){ gcExcluir(b.getAttribute('data-gc-del')); return; }
+      if(b.hasAttribute('data-gc-passo')){ gcIrPasso(b.getAttribute('data-gc-passo')); return; }
+      if(b.hasAttribute('data-gc-ir')){ var pc = b.getAttribute('data-gc-ir').split('|'); gcIrCampo(pc[0], pc[1]); return; }
+      if(b.hasAttribute('data-gc-chip')){
+        var path = b.getAttribute('data-gc-chip'), val = b.getAttribute('data-v'), atual = gcGet(GC.rasc, path);
+        var fixo = b.parentNode.hasAttribute('data-gc-fixo'); // grupo que sempre tem uma opção marcada
+        if(fixo && atual === val) return;
+        gcSetPath(GC.rasc, path, atual === val ? '' : val);
+        Array.prototype.forEach.call(b.parentNode.querySelectorAll('.gc-chip'), function(x){ x.classList.toggle('on', x === b && (fixo || atual !== val)); });
+        GC.sujo = true; gcAtualizar(); return;
+      }
+      if(b.hasAttribute('data-gc-rem')){
+        var lista = GC.rasc[b.getAttribute('data-gc-rem')], i = +b.getAttribute('data-i');
+        if(Array.isArray(lista) && lista[i]){ var x = lista[i], cheia = Object.keys(x).some(function(kk){ return kk !== 'id' && x[kk] !== null && x[kk] !== undefined && String(x[kk]).trim(); }); if(cheia && !confirm('Remover a linha ' + (i + 1) + '?')) return; lista.splice(i, 1); GC.sujo = true; gcRenderPasso(); }
+        return;
+      }
+      var a = b.getAttribute('data-gc-acao');
+      if(a === 'novo') gcNovoContrato();
+      else if(a === 'voltar') gcVoltarLista();
+      else if(a === 'salvar') gcSalvar();
+      else if(a === 'pdf') gcGerarPdfEditor();
+      else if(a === 'salvar-cfg') gcSalvarCfg(val2('gcCfgCpf'));
+      else if(a === 'sug') gcSugerir(b.getAttribute('data-campo'));
+      else if(a === 'copiar-etapas') gcCopiarEtapas();
+      else if(a === 'add-etapa' || a === 'add-pg' || a === 'add-cr'){
+        var k = a === 'add-etapa' ? 'etapas' : a === 'add-pg' ? 'pagamentos' : 'cronograma';
+        if(GC.rasc[k].length >= GC_LIM[k]) return;
+        GC.rasc[k].push(k === 'etapas' ? {atividade: '', quantidade: null, unidade: GC.rasc.unidade ? gcOpc(GC_UNIDADES, GC.rasc.unidade) : ''} : k === 'pagamentos' ? {id: 'pg_' + Math.random().toString(36).slice(2, 9), data: hojeISO(), tipo: GC.rasc.pagamentos.length ? 'parcial' : 'adiantamento', forma: 'pix', valor: null, obs: ''} : {etapa: '', inicio: '', termino: '', terminoReal: ''});
+        GC.sujo = true; gcRenderPasso();
+        setTimeout(function(){ var sel = k === 'etapas' ? 'atividade' : k === 'pagamentos' ? 'valor' : 'etapa'; var el = document.querySelector('#gcForm [data-gc="' + k + '.' + (GC.rasc[k].length - 1) + '.' + sel + '"]'); if(el) el.focus(); }, 30);
+      }
+    });
+    function val2(id){ var e = gcEl(id); return e ? e.value : ''; }
+    v.addEventListener('input', function(ev){
+      var el = ev.target;
+      if(el.id === 'gcBusca'){ GC.filtro.q = el.value; gcRenderLista(); return; }
+      if(el.id === 'gcPrazoDias'){
+        var n = gcInt(el.value);
+        if(n && n > 0 && n <= 3650 && gcDataOk(GC.rasc.dataInicio)){ GC.rasc.prazoFinal = gcSomaDias(GC.rasc.dataInicio, n - 1); var pf = document.querySelector('#gcForm [data-gc="prazoFinal"]'); if(pf) pf.value = GC.rasc.prazoFinal; GC.sujo = true; gcAtualizar(); }
+        else if(n && !gcDataOk(GC.rasc.dataInicio)) toast('Informe primeiro a data de início.');
+        return;
+      }
+      if(el.id === 'gcSimData'){ GC.simConclusao = el.value; gcAtualizar(); return; }
+      if(el.hasAttribute('data-gc') && el.tagName !== 'SELECT' && el.type !== 'checkbox') gcEntrada(el);
+    });
+    v.addEventListener('change', function(ev){
+      var el = ev.target;
+      if(el.id === 'gcFiltroSit'){ GC.filtro.sit = el.value; gcRenderLista(); return; }
+      if(el.id === 'gcPuxarEmp'){ gcPuxarEmp(el.value); return; }
+      if(el.id === 'gcPuxarObra'){ gcPuxarObra(el.value); return; }
+      if(el.id === 'gcPuxarOrc'){ gcPuxarOrc(el.value); return; }
+      if(el.id === 'gcPuxarResp'){ gcPuxarResp(el.value); return; }
+      if(el.id === 'gcSimData'){ GC.simConclusao = el.value; gcAtualizar(); return; }
+      if(el.hasAttribute('data-gc')){ gcEntrada(el); if(el.type === 'date' || el.tagName === 'SELECT' || el.type === 'checkbox') return; }
+    });
+    v.addEventListener('focusout', function(ev){ var el = ev.target; if(el.hasAttribute && el.hasAttribute('data-gc')) gcSaida(el); });
+    v.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' && ev.target.id === 'gcCfgCpf'){ ev.preventDefault(); gcSalvarCfg(ev.target.value); }
+      if((ev.ctrlKey || ev.metaKey) && (ev.key === 's' || ev.key === 'S') && GC.modo === 'editor'){ ev.preventDefault(); gcSalvar(); }
+    });
+    window.addEventListener('beforeunload', function(ev){ if(GC.sujo && GC.modo === 'editor'){ ev.preventDefault(); ev.returnValue = ''; } });
+  }
+
   /* ---------- view switching ---------- */
   var VIEW_META = {
     dashboard:{title:'Dashboard', sub:'Visão geral de todos os projetos'},
@@ -13332,6 +14959,7 @@
     paineis:{title:'Painel de Obras', sub:'Cronograma, custos, receitas e dashboards de cada obra'},
     intel:{title:'North Intel — Inteligência de Licitações', sub:'Radar do PNCP, estudos de viabilidade, habilitação e concorrência'},
     precos:{title:'Banco de Preços · Cotações', sub:'Custo de mão de obra por serviço, cotações de empreiteiros e orçamentos'},
+    contratos:{title:'Gestão de Contratos', sub:'Contratos de prestação de serviço com bonificação e multa por prazo'},
     estrategico:{title:'Mapa Estratégico', sub:'Prospecção de fachadas, pontos de interesse, obras e planejamentos no mapa'},
     config:{title:'Configurações', sub:'Equipe, etapas do fluxo, dados da empresa e informações do sistema'}
   };
@@ -13343,7 +14971,7 @@
     closeDocModal();
     if(!podeVer(view)) view = viewPadrao();
     state.currentView = view;
-    ['dashboard','projetos','cronograma','financeiro','obras','paineis','estrategico','intel','precos','materiais','cautelas','documentos','mapa','usuarios','config'].forEach(function(v){
+    ['dashboard','projetos','cronograma','financeiro','obras','paineis','estrategico','intel','precos','contratos','materiais','cautelas','documentos','mapa','usuarios','config'].forEach(function(v){
       document.getElementById('view-'+v).hidden = view !== v;
     });
     document.getElementById('pageTitle').textContent = VIEW_META[view].title;
@@ -13365,6 +14993,7 @@
     if(view==='estrategico') meAbrir();
     if(view==='intel') niAbrir();
     if(view==='precos') bpAbrir();
+    if(view==='contratos') gcAbrir();
     if(view==='dashboard') renderDashAlmox();
     document.getElementById('newProjectBtn').style.display = (pode('projetos') && ['dashboard','projetos','cronograma','obras','mapa'].indexOf(view) !== -1) ? '' : 'none';
   }
@@ -13663,6 +15292,7 @@
     meWire();
     niWire();
     bpWire();
+    gcWire();
     if(MODO === 'firebase'){
       if(!initFirebase()){
         mostrarLogin();
